@@ -1,1 +1,2 @@
-from app.models.caso import CasoEstudio, ConsultaPaciente
+
+from app.models.caso import CasoEstudio, ConsultaPaciente, Examen
