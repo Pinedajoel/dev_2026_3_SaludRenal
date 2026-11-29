@@ -17,7 +17,7 @@ def get_casos_estudio(db: Session, skip: int = 0, limit: int = 100):
 
 
 def create_caso_estudio(db: Session, caso: CasoEstudioCreate):
-    db_caso = CasoEstudio(**caso.dict())
+    db_caso = CasoEstudio(**caso.model_dump())
     db.add(db_caso)
     db.commit()
     db.refresh(db_caso)
@@ -30,7 +30,7 @@ def update_caso_estudio(
     db_caso = db.query(CasoEstudio).filter(CasoEstudio.id == caso_id).first()
     if not db_caso:
         return None
-    update_data = caso_in.dict(exclude_unset=True)
+    update_data = caso_in.model_dump(exclude_unset=True)
     for key, value in update_data.items():
         setattr(db_caso, key, value)
     db.commit()
@@ -59,7 +59,7 @@ def get_consultas_paciente(db: Session, skip: int = 0, limit: int = 100):
 
 
 def create_consulta_paciente(db: Session, consulta: ConsultaPacienteCreate):
-    db_consulta = ConsultaPaciente(**consulta.dict())
+    db_consulta = ConsultaPaciente(**consulta.model_dump())
     db.add(db_consulta)
     db.commit()
     db.refresh(db_consulta)
@@ -76,7 +76,7 @@ def update_consulta_paciente(
     )
     if not db_consulta:
         return None
-    update_data = consulta_in.dict(exclude_unset=True)
+    update_data = consulta_in.model_dump(exclude_unset=True)
     for key, value in update_data.items():
         setattr(db_consulta, key, value)
     db.commit()
