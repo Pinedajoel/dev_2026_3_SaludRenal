@@ -1,1 +1,17 @@
-/* estilos base */
+/* Colores del mockup */
+:root {
+  --fondo: #fbf6f0;
+  --tinta: #1e2a38;
+  --terracota: #c4512a;
+  --amarillo: #e3b040;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+}
+
+.title {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--tinta);
+}
