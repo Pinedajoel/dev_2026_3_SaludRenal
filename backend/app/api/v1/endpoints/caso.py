@@ -10,6 +10,8 @@ from app.schemas.caso import (
     ConsultaPacienteCreate,
     ConsultaPacienteUpdate,
     ConsultaPacienteOut,
+    ExamenCreate,
+    ExamenOut,
 )
 from app.crud import caso as crud_caso
 
@@ -70,61 +72,23 @@ def eliminar_caso_estudio(caso_id: int, db: Session = Depends(get_db)):
     return None
 
 
+
 @router.post(
-    "/consulta/",
-    response_model=ConsultaPacienteOut,
+    "/estudio/{caso_id}/examenes/",
+    response_model=ExamenOut,
     status_code=status.HTTP_201_CREATED,
 )
-def crear_consulta_paciente(
-    consulta: ConsultaPacienteCreate, db: Session = Depends(get_db)
+def crear_examen(
+    caso_id: int, examen: ExamenCreate, db: Session = Depends(get_db)
 ):
-    return crud_caso.create_consulta_paciente(db=db, consulta=consulta)
-
-
-@router.get("/consulta/", response_model=List[ConsultaPacienteOut])
-def listar_consultas_paciente(
-    skip: int = 0, limit: int = 100, db: Session = Depends(get_db)
-):
-    return crud_caso.get_consultas_paciente(db=db, skip=skip, limit=limit)
-
-
-@router.get("/consulta/{consulta_id}", response_model=ConsultaPacienteOut)
-def obtener_consulta_paciente(consulta_id: int, db: Session = Depends(get_db)):
-    db_consulta = crud_caso.get_consulta_paciente(
-        db=db, consulta_id=consulta_id
-    )
-    if not db_consulta:
+    db_examen = crud_caso.create_examen(db=db, caso_id=caso_id, examen=examen)
+    if not db_examen:
         raise HTTPException(
-            status_code=404, detail="Consulta de paciente no encontrada"
+            status_code=404, detail="Caso de estudio no encontrado"
         )
-    return db_consulta
+    return db_examen
 
 
-@router.put("/consulta/{consulta_id}", response_model=ConsultaPacienteOut)
-def actualizar_consulta_paciente(
-    consulta_id: int,
-    consulta: ConsultaPacienteUpdate,
-    db: Session = Depends(get_db),
-):
-    db_consulta = crud_caso.update_consulta_paciente(
-        db=db, consulta_id=consulta_id, consulta_in=consulta
-    )
-    if not db_consulta:
-        raise HTTPException(
-            status_code=404,
-            detail="Consulta de paciente no encontrada para actualizar",
-        )
-    return db_consulta
-
-
-@router.delete("/consulta/{consulta_id}", status_code=status.HTTP_204_NO_CONTENT)
-def eliminar_consulta_paciente(consulta_id: int, db: Session = Depends(get_db)):
-    db_consulta = crud_caso.delete_consulta_paciente(
-        db=db, consulta_id=consulta_id
-    )
-    if not db_consulta:
-        raise HTTPException(
-            status_code=404,
-            detail="Consulta de paciente no encontrada para eliminar",
-        )
-    return None
+@router.get("/estudio/{caso_id}/examenes/", response_model=List[ExamenOut])
+def listar_examenes(caso_id: int, db: Session = Depends(get_db)):
+    return crud_caso.get_examenes_caso(db=db, caso_id=caso_id)
