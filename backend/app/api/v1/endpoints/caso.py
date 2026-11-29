@@ -21,6 +21,8 @@ router = APIRouter()
     response_model=CasoEstudioOut,
     status_code=status.HTTP_201_CREATED,
 )
+
+
 def crear_caso_estudio(caso: CasoEstudioCreate, db: Session = Depends(get_db)):
     return crud_caso.create_caso_estudio(db=db, caso=caso)
 
