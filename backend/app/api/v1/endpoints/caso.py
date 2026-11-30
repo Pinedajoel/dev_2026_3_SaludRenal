@@ -7,9 +7,6 @@ from app.schemas.caso import (
     CasoEstudioCreate,
     CasoEstudioUpdate,
     CasoEstudioOut,
-    ConsultaPacienteCreate,
-    ConsultaPacienteUpdate,
-    ConsultaPacienteOut,
     ExamenCreate,
     ExamenOut,
     EvaluacionIn,
@@ -20,13 +17,12 @@ from app.crud import caso as crud_caso
 router = APIRouter()
 
 
+# ---------- Casos de estudio ----------
 @router.post(
     "/estudio/",
     response_model=CasoEstudioOut,
     status_code=status.HTTP_201_CREATED,
 )
-
-
 def crear_caso_estudio(caso: CasoEstudioCreate, db: Session = Depends(get_db)):
     return crud_caso.create_caso_estudio(db=db, caso=caso)
 
@@ -74,7 +70,7 @@ def eliminar_caso_estudio(caso_id: int, db: Session = Depends(get_db)):
     return None
 
 
-
+# ---------- Examenes de un caso ----------
 @router.post(
     "/estudio/{caso_id}/examenes/",
     response_model=ExamenOut,
@@ -94,6 +90,9 @@ def crear_examen(
 @router.get("/estudio/{caso_id}/examenes/", response_model=List[ExamenOut])
 def listar_examenes(caso_id: int, db: Session = Depends(get_db)):
     return crud_caso.get_examenes_caso(db=db, caso_id=caso_id)
+
+
+# ---------- Evaluar un caso ----------
 @router.post("/estudio/{caso_id}/evaluar", response_model=EvaluacionOut)
 def evaluar_caso_estudio(
     caso_id: int, datos: EvaluacionIn, db: Session = Depends(get_db)
@@ -106,3 +105,14 @@ def evaluar_caso_estudio(
             status_code=404, detail="Caso de estudio no encontrado"
         )
     return resultado
+
+
+# ---------- Siguiente caso ----------
+@router.get("/estudio/{caso_id}/siguiente", response_model=CasoEstudioOut)
+def obtener_siguiente_caso(caso_id: int, db: Session = Depends(get_db)):
+    siguiente = crud_caso.get_siguiente_caso(db=db, caso_id=caso_id)
+    if not siguiente:
+        raise HTTPException(
+            status_code=404, detail="No hay casos de estudio registrados"
+        )
+    return siguiente
