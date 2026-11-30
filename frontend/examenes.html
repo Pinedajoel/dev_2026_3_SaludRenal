@@ -117,7 +117,15 @@
       contador.textContent = n + (n === 1 ? " estudio seleccionado" : " estudios seleccionados");
       boton.disabled = n === 0;
     }
+      const mensaje = document.getElementById("mensaje");
 
+    boton.addEventListener("click", () => {
+      const ids = seleccionados();
+      sessionStorage.setItem("examenes_seleccionados", JSON.stringify(ids));
+
+      mensaje.className = "has-text-success mt-3";
+      mensaje.textContent = "Se solicitaron " + ids.length + " estudios.";
+    });
   </script>
 </body>
 </html>
