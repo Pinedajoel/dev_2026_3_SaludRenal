@@ -9,11 +9,21 @@
   <link rel="stylesheet" href="css/base.css">
 
   <style>
-    h1.title,
-    p.subtitle {
+    /* Color general de los textos */
+    body {
+      color: #000000;
+    }
+
+    .title,
+    .subtitle,
+    #contador,
+    #mensaje,
+    .navbar-item {
       color: #000000 !important;
     }
-    {
+
+    /* Cuadros de los exámenes */
+    .exam-card {
       background-color: #EAF4FF;
       border: 1px solid #C5DDF5;
       border-radius: 12px;
@@ -21,16 +31,21 @@
       color: #000000;
     }
 
+    /* Textos dentro de los cuadros */
     .exam-card strong,
     .exam-card p,
     .exam-card span {
       color: #000000 !important;
     }
-    {
+
+    /* Cuadro seleccionado */
+    .exam-card.is-selected {
       background-color: #C9E2FF;
       border: 1px solid #8BBEF0;
     }
-    {
+
+    /* Efecto al pasar el cursor */
+    .exam-card:hover {
       background-color: #DCEEFF;
     }
   </style>
@@ -52,7 +67,9 @@
   <section class="section">
     <div class="container">
       <h1 class="title">Exámenes</h1>
-      <p class="subtitle">Seleccione los estudios que solicitaría para este paciente.</p>
+      <p class="subtitle">
+        Seleccione los estudios que solicitaría para este paciente.
+      </p>
 
       <div class="columns is-multiline" id="lista-examenes"></div>
 
@@ -157,12 +174,14 @@
     boton.addEventListener("click", () => {
       const ids = seleccionados();
 
-      sessionStorage.setItem("examenes_seleccionados", JSON.stringify(ids));
+      sessionStorage.setItem(
+        "examenes_seleccionados",
+        JSON.stringify(ids)
+      );
 
-      mensaje.className = "has-text-success mt-3";
+      mensaje.className = "mt-3";
       mensaje.textContent = "Se solicitaron " + ids.length + " estudios.";
     });
   </script>
 </body>
 </html>
-
