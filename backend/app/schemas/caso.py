@@ -94,16 +94,35 @@ class CasoEstudioOut(CasoEstudioBase):
     model_config = ConfigDict(from_attributes=True)
 
 
-# ---------- Evaluacion (version actual; se reemplaza en el paso 3) ----------
+# ---------- Evaluacion ----------
+class RespuestaIn(BaseModel):
+    pregunta_id: int
+    opcion_id: int
+
+
 class EvaluacionIn(BaseModel):
-    examenes_elegidos: List[int]
+    respuestas: List[RespuestaIn]
+
+
+class ResultadoPregunta(BaseModel):
+    pregunta_id: int
+    enunciado: str
+    es_correcta: bool
+    opcion_elegida_id: Optional[int] = None
+    retroalimentacion_elegida: Optional[str] = None
+    opcion_correcta_id: Optional[int] = None
+    retroalimentacion_correcta: Optional[str] = None
 
 
 class EvaluacionOut(BaseModel):
     puntaje: int
+    aprobado: bool
+    correctas: int
+    total: int
     mensaje: str
     explicacion: Optional[str] = None
     prevencion: Optional[str] = None
+    resultados: List[ResultadoPregunta] = []
 
 
 # ---------- Consulta de paciente ----------
