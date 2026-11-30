@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,7 +7,43 @@
   <title>VidaRenal</title>
   <link rel="stylesheet" href="css/bulma.min.css">
   <link rel="stylesheet" href="css/base.css">
+
+  <style>
+    /* Títulos principales en negro */
+    h1.title,
+    p.subtitle {
+      color: #000000 !important;
+    }
+
+    /* Cuadros de exámenes */
+    .exam-card {
+      background-color: #EAF4FF;
+      border: 1px solid #C5DDF5;
+      border-radius: 12px;
+      transition: background-color 0.2s ease;
+      color: #000000;
+    }
+
+    /* Todos los textos de los cuadros en negro */
+    .exam-card strong,
+    .exam-card p,
+    .exam-card span {
+      color: #000000 !important;
+    }
+
+    /* Cuadro seleccionado */
+    .exam-card.is-selected {
+      background-color: #C9E2FF;
+      border: 1px solid #8BBEF0;
+    }
+
+    /* Efecto al pasar el cursor */
+    .exam-card:hover {
+      background-color: #DCEEFF;
+    }
+  </style>
 </head>
+
 <body>
   <nav class="navbar">
     <div class="navbar-brand">
@@ -22,7 +59,7 @@
 
   <section class="section">
     <div class="container">
-            <h1 class="title">Exámenes</h1>
+      <h1 class="title">Exámenes</h1>
       <p class="subtitle">Seleccione los estudios que solicitaría para este paciente.</p>
 
       <div class="columns is-multiline" id="lista-examenes"></div>
@@ -32,13 +69,17 @@
           <span id="contador">0 estudios seleccionados</span>
         </div>
         <div class="level-right">
-          <button class="button is-link is-medium" id="btn-solicitar" disabled>Solicitar estudios</button>
+          <button class="button is-link is-medium" id="btn-solicitar" disabled>
+            Solicitar estudios
+          </button>
         </div>
       </div>
+
       <p id="mensaje"></p>
     </div>
   </section>
-    <script>
+
+  <script>
     const EXAMENES = [
       { id: "creatinina", nombre: "Creatinina sérica", tipo: "Función renal", ref: "H: 0.7-1.3 mg/dL · M: 0.6-1.1 mg/dL" },
       { id: "tfge", nombre: "TFGe", tipo: "Función renal", ref: ">90 mL/min/1.73 m²" },
@@ -62,7 +103,6 @@
       { id: "hematocrito", nombre: "Hematocrito", tipo: "Biometría hemática", ref: "H: 41-57% · M: 38-49%" },
     ];
 
-
     const lista = document.getElementById("lista-examenes");
 
     function crearTarjeta(examen) {
@@ -70,7 +110,7 @@
       columna.className = "column is-4";
 
       const tarjeta = document.createElement("label");
-      tarjeta.className = "box";
+      tarjeta.className = "box exam-card";
       tarjeta.style.cursor = "pointer";
       tarjeta.style.display = "block";
       tarjeta.style.height = "100%";
@@ -79,8 +119,9 @@
       check.type = "checkbox";
       check.value = examen.id;
       check.className = "mr-2";
+
       check.addEventListener("change", () => {
-        tarjeta.classList.toggle("has-background-link-light", check.checked);
+        tarjeta.classList.toggle("is-selected", check.checked);
         actualizarContador();
       });
 
@@ -97,36 +138,38 @@
 
       tarjeta.append(check, nombre, tipo, ref);
       columna.appendChild(tarjeta);
+
       return columna;
     }
 
     EXAMENES.forEach((e) => lista.appendChild(crearTarjeta(e)));
 
-        const contador = document.getElementById("contador");
+    const contador = document.getElementById("contador");
     const boton = document.getElementById("btn-solicitar");
-
+    const mensaje = document.getElementById("mensaje");
 
     function seleccionados() {
       return [...lista.querySelectorAll("input:checked")].map((c) => c.value);
     }
 
-
     function actualizarContador() {
       const n = seleccionados().length;
-      contador.textContent = n + (n === 1 ? " estudio seleccionado" : " estudios seleccionados");
+
+      contador.textContent = n + (n === 1
+        ? " estudio seleccionado"
+        : " estudios seleccionados");
+
       boton.disabled = n === 0;
     }
-      const mensaje = document.getElementById("mensaje");
-
 
     boton.addEventListener("click", () => {
       const ids = seleccionados();
+
       sessionStorage.setItem("examenes_seleccionados", JSON.stringify(ids));
 
       mensaje.className = "has-text-success mt-3";
       mensaje.textContent = "Se solicitaron " + ids.length + " estudios.";
     });
-
   </script>
 </body>
 </html>
