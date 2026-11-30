@@ -12,6 +12,8 @@ from app.schemas.caso import (
     ConsultaPacienteOut,
     ExamenCreate,
     ExamenOut,
+    EvaluacionIn,
+    EvaluacionOut,
 )
 from app.crud import caso as crud_caso
 
@@ -92,3 +94,15 @@ def crear_examen(
 @router.get("/estudio/{caso_id}/examenes/", response_model=List[ExamenOut])
 def listar_examenes(caso_id: int, db: Session = Depends(get_db)):
     return crud_caso.get_examenes_caso(db=db, caso_id=caso_id)
+@router.post("/estudio/{caso_id}/evaluar", response_model=EvaluacionOut)
+def evaluar_caso_estudio(
+    caso_id: int, datos: EvaluacionIn, db: Session = Depends(get_db)
+):
+    resultado = crud_caso.evaluar_caso(
+        db=db, caso_id=caso_id, elegidos=datos.examenes_elegidos
+    )
+    if not resultado:
+        raise HTTPException(
+            status_code=404, detail="Caso de estudio no encontrado"
+        )
+    return resultado
