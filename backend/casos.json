@@ -1,77 +1,224 @@
 [
   {
-    "titulo": "Hombre de 58 años con hipertensión de larga evolución y creatinina elevada",
-    "descripcion_clinica": "Paciente masculino de 58 años que consulta por cansancio progresivo, dolores de cabeza frecuentes y orina espumosa desde hace varios meses. Refiere que a veces olvida tomar su medicación para la presión.",
-    "antecedentes": "Hipertensión arterial diagnosticada hace 15 años, con control irregular. Fumador. Sin diabetes conocida. Antecedente familiar de hipertensión.",
-    "signos_sintomas": "PA 170/105 mmHg, FC 82 lpm. Edema leve en tobillos. Fondo de ojo con cambios por retinopatía hipertensiva.",
-    "dificultad": 1,
-    "explicacion": "La hipertensión mal controlada durante años daña las arteriolas del riñón (nefroesclerosis), lo que reduce la filtración y produce albuminuria. El cuadro (HTA larga, creatinina elevada, albuminuria leve a moderada, riñones pequeños y retinopatía) es típico de nefropatía hipertensiva.",
-    "prevencion": "Controlar la presión arterial de forma sostenida, tomar la medicación sin interrupciones, reducir el consumo de sal, dejar de fumar, mantener un peso saludable y hacer controles periódicos de creatinina y orina en personas hipertensas.",
+    "titulo": "Hombre de 58 años en revisión de rutina con fatiga leve e hipertensión de larga evolución",
+    "descripcion_clinica": "Hombre de 58 años que acude a consulta para una revisión de rutina. Refiere fatiga leve y ocasional en los últimos 6 meses. Niega dolor torácico, disnea, cefalea o cambios en el volumen urinario.",
+    "antecedentes": "Hipertensión arterial sistémica diagnosticada hace 14 años, con mal apego al tratamiento farmacológico (actualmente toma amlodipino 5 mg al día de forma intermitente). Niega diabetes mellitus, uso crónico de analgésicos (AINEs) y antecedentes familiares de enfermedad renal.",
+    "signos_sintomas": "PA 162/96 mmHg (brazo derecho, sentado). FC 74 lpm. Fondo de ojo: cruces arteriovenosos patológicos y manchas algodonosas. Cardiopulmonar: ápex desplazado 1 cm a la izquierda de la línea medioclavicular y cuarto ruido cardíaco (S4). Extremidades: edema leve de miembros inferiores (1+), bilateral y simétrico.",
+    "dificultad": 2,
+    "explicacion": "La nefropatía hipertensiva produce típicamente un daño crónico, lento y simétrico en ambos riñones, con tamaño renal normal o simétricamente disminuido. Una asimetría renal significativa (más de 1.5 cm de diferencia entre ambos riñones) sugiere una causa renovascular, específicamente estenosis de la arteria renal, que causa atrofia solo del riñón afectado.",
+    "prevencion": null,
     "examenes": [
       {
-        "nombre": "Creatinina sérica y TFGe",
-        "imagen": "img/examenes/creatinina.png",
-        "resultado": "Creatinina 1.9 mg/dL. TFGe 38 mL/min/1.73 m²."
+        "nombre": "Creatinina sérica",
+        "imagen": null,
+        "resultado": "1.8 mg/dL"
       },
       {
-        "nombre": "Relación albúmina/creatinina en orina",
-        "imagen": "img/examenes/rac.png",
-        "resultado": "RAC 180 mg/g (albuminuria moderadamente aumentada)."
+        "nombre": "Nitrógeno ureico en sangre (BUN)",
+        "imagen": null,
+        "resultado": "32 mg/dL"
       },
       {
-        "nombre": "Ecografía renal",
-        "imagen": "img/examenes/ecografia_renal.png",
-        "resultado": "Riñones de tamaño ligeramente reducido, con aumento de la ecogenicidad cortical. Sin hidronefrosis."
+        "nombre": "Electrolitos séricos",
+        "imagen": null,
+        "resultado": "Potasio 4.4 mEq/L; sodio 139 mEq/L"
+      },
+      {
+        "nombre": "Examen general de orina (EGO)",
+        "imagen": null,
+        "resultado": "Sin hematuria microscópica ni cilindros celulares"
+      },
+      {
+        "nombre": "Relación albúmina/creatinina en muestra aislada (UACR)",
+        "imagen": null,
+        "resultado": "180 mg/g"
+      },
+      {
+        "nombre": "Ultrasonido renal",
+        "imagen": null,
+        "resultado": "Riñones de tamaño simétrico, discretamente disminuidos (9.2 cm bilateralmente), con aumento leve de la ecogenicidad cortical"
       }
     ],
     "preguntas": [
       {
         "orden": 1,
-        "enunciado": "¿Cuál es el diagnóstico más probable?",
         "imagen": null,
+        "enunciado": "¿Cuál de los siguientes hallazgos clínicos o de laboratorio apoyaría de manera más DIRECTA cambiar la sospecha diagnóstica inicial de nefroesclerosis hipertensiva hacia otra etiología de enfermedad renal crónica?",
         "opciones": [
           {
             "letra": "A",
-            "texto": "Nefropatía hipertensiva",
-            "es_correcta": true,
-            "retroalimentacion": "Correcto: HTA de larga evolución mal controlada, creatinina elevada, albuminuria y riñones de tamaño reducido."
+            "texto": "Desviación del eje cardíaco hacia la izquierda en el electrocardiograma.",
+            "es_correcta": false,
+            "retroalimentacion": "Esta opción sugiere hipertrofia ventricular izquierda, una manifestación clásica del daño a órgano blanco por hipertensión crónica de larga evolución. No ayudaría a diferenciar una nefropatía hipertensiva de otro diagnóstico."
           },
           {
             "letra": "B",
-            "texto": "Infección urinaria baja",
-            "es_correcta": false,
-            "retroalimentacion": "No explica la pérdida de función renal ni los cambios en el fondo de ojo."
+            "texto": "Diferencia de tamaño entre el riñón derecho y el izquierdo en el ultrasonido.",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! La nefropatía hipertensiva típicamente causa un daño crónico, lento y simétrico en ambos riñones, lo que se refleja en un tamaño renal normal o simétricamente disminuido. Una asimetría renal significativa (>1.5 cm de diferencia entre ambos riñones) sugiere fuertemente una causa renovascular, específicamente estenosis de la arteria renal (isquemia renal crónica unilateral), la cual causa atrofia solamente del riñón afectado."
           },
           {
             "letra": "C",
-            "texto": "Cálculo renal",
+            "texto": "Cruces arteriovenosos patológicos y manchas algodonosas en el fondo de ojo.",
             "es_correcta": false,
-            "retroalimentacion": "Se esperaría dolor cólico y signos de obstrucción en la ecografía."
+            "retroalimentacion": "Esta opción sugiere hallazgos de una retinopatía hipertensiva grado II, un daño clásico por hipertensión de larga duración en la retina."
+          },
+          {
+            "letra": "D",
+            "texto": "Sedimento urinario que solo muestra cilindros hialinos.",
+            "es_correcta": false,
+            "retroalimentacion": "Esta opción describe un sedimento benigno. Los cilindros hialinos son inespecíficos y comunes en orinas concentradas o tras el ejercicio."
           }
         ]
+      }
+    ]
+  },
+  {
+    "titulo": "Hombre de 62 años con edema de miembros inferiores y enfermedad renal",
+    "descripcion_clinica": "Hombre de 62 años que acude al médico por fatiga e hinchazón de las extremidades inferiores desde hace 3 semanas.",
+    "antecedentes": "Hace un año presentó estenosis del 85% en la arteria descendente anterior izquierda y recibió 2 stents. Hepatitis C diagnosticada hace 5 años. Diabetes mellitus tipo 2 e hipertensión arterial. Medicamentos: aspirina, metformina y ramipril. No fuma ni consume alcohol.",
+    "signos_sintomas": "Edema pretibial bilateral 2+. El resto de la exploración sin alteraciones. Temperatura 37 °C, FC 92 lpm, PA 155/95 mmHg.",
+    "dificultad": 3,
+    "explicacion": "La nefroesclerosis hipertensiva es el resultado de una lesión vascular renal secundaria a hipertensión arterial de larga evolución. La esclerosis de los penachos capilares y la arterioloesclerosis hialina de la biopsia reflejan el daño crónico por aumento de la presión hidrostática capilar glomerular y por la isquemia debida al estrechamiento progresivo de las arteriolas renales. Suele haber elevación de BUN y creatinina, proteinuria (primero microalbuminuria y luego macroalbuminuria) y riñones pequeños y atróficos en la ecografía.",
+    "prevencion": null,
+    "examenes": [
+      {
+        "nombre": "Biometría hemática",
+        "imagen": null,
+        "resultado": "Hemoglobina 10.2 g/dL; leucocitos 6,500/mm³; plaquetas 188,000/mm³"
       },
       {
-        "orden": 2,
-        "enunciado": "¿Cuál es la medida terapéutica más importante para frenar el daño renal?",
+        "nombre": "Electrolitos séricos",
         "imagen": null,
+        "resultado": "Na+ 137 mEq/L; Cl- 105 mEq/L; K+ 5.2 mEq/L"
+      },
+      {
+        "nombre": "Función renal (BUN y creatinina)",
+        "imagen": null,
+        "resultado": "Nitrógeno ureico 60 mg/dL; creatinina 3.9 mg/dL"
+      },
+      {
+        "nombre": "Glucosa y hemoglobina glicosilada (HbA1c)",
+        "imagen": null,
+        "resultado": "Glucosa 110 mg/dL; HbA1c 6.5%"
+      },
+      {
+        "nombre": "Albúmina sérica",
+        "imagen": null,
+        "resultado": "3.6 g/dL"
+      },
+      {
+        "nombre": "Examen general de orina",
+        "imagen": null,
+        "resultado": "Sangre negativa; glucosa +1; proteínas +1; leucocitos 0-1 por campo de gran aumento"
+      },
+      {
+        "nombre": "Biopsia renal",
+        "imagen": null,
+        "resultado": "Esclerosis en los penachos capilares e hialinosis arteriolar"
+      }
+    ],
+    "preguntas": [
+      {
+        "orden": 1,
+        "imagen": null,
+        "enunciado": "¿Cuál de los siguientes mecanismos subyacentes explica con mayor probabilidad los hallazgos de este paciente?",
         "opciones": [
           {
             "letra": "A",
-            "texto": "Controlar la presión arterial, por ejemplo con un IECA o un ARA II",
-            "es_correcta": true,
-            "retroalimentacion": "Correcto: reducir la presión protege el riñón y los IECA/ARA II además disminuyen la albuminuria."
+            "texto": "Diabetes mellitus",
+            "es_correcta": false,
+            "retroalimentacion": "La nefropatía diabética es la principal causa de enfermedad renal terminal en regiones de ingresos altos. Aunque el paciente es diabético, su biopsia mostraría engrosamiento de la membrana basal glomerular, aumento de la matriz mesangial y nódulos de Kimmelstiel-Wilson, además de proteinuria importante. Su HbA1c menor de 7% indica diabetes bien controlada y la biopsia no muestra esos hallazgos."
           },
           {
             "letra": "B",
-            "texto": "Antibióticos de amplio espectro",
+            "texto": "Amiloidosis",
             "es_correcta": false,
-            "retroalimentacion": "No hay signos de infección; los antibióticos no tratan la causa."
+            "retroalimentacion": "La amiloidosis puede causar síndrome nefrótico, pero clásicamente se manifiesta con mieloma múltiple y afectación de órganos extrarrenales, como miocardiopatía restrictiva, y no con enfermedad arterial coronaria. Además, la biopsia mostraría birrefringencia verde con rojo Congo."
           },
           {
             "letra": "C",
-            "texto": "Aumentar la ingesta de sal para mantener el volumen",
+            "texto": "Nefroesclerosis hipertensiva",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! La nefroesclerosis hipertensiva es el resultado de una lesión vascular renal secundaria a hipertensión arterial de larga evolución. La esclerosis de los penachos capilares y la arterioloesclerosis hialina de la biopsia son causadas por el daño crónico por aumento de la presión hidrostática capilar glomerular y por el daño isquémico del estrechamiento progresivo de las arteriolas renales. Cursa con elevación de BUN y creatinina y proteinuria, y la ecografía suele mostrar riñones pequeños y atróficos. Inicialmente hay microalbuminuria y con la progresión aparece macroalbuminuria."
+          },
+          {
+            "letra": "D",
+            "texto": "Nefropatía membranosa",
             "es_correcta": false,
-            "retroalimentacion": "La sal empeora la hipertensión y acelera el daño renal."
+            "retroalimentacion": "La nefropatía membranosa es una causa frecuente de síndrome nefrótico en adultos y se asocia con hepatitis C, pero también produciría hipoalbuminemia y engrosamiento evidente de los capilares glomerulares y de la membrana basal en la microscopía óptica. Esos hallazgos no están presentes."
+          },
+          {
+            "letra": "E",
+            "texto": "Glomerulonefritis membranoproliferativa",
+            "es_correcta": false,
+            "retroalimentacion": "La GNMP se asocia con hepatitis C y causa proteinuria y edema, pero también produce hipoalbuminemia y engrosamiento y división de la membrana basal con depósitos de IgG o C3 (aspecto de «vías de tren»), evidentes en la microscopía electrónica."
+          },
+          {
+            "letra": "F",
+            "texto": "Estenosis de la arteria renal",
+            "es_correcta": false,
+            "retroalimentacion": "Es una posible causa de enfermedad renal crónica e hipertensión secundaria, y este paciente tiene varios factores de riesgo. Sin embargo, suele haber un soplo en el flanco o el abdomen, que aquí está ausente, y los hallazgos de la biopsia sugieren otro mecanismo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Hombre de 48 años con dolor en flanco derecho, hematuria y edema progresivo",
+    "descripcion_clinica": "Hombre de 48 años que acude a urgencias por dolor repentino en el flanco derecho de 3 horas de evolución. También ha notado sangre en la orina. En las últimas dos semanas ha presentado hinchazón progresiva en las extremidades inferiores y un aumento de peso de 4 kg.",
+    "antecedentes": null,
+    "signos_sintomas": "Edema con fóvea (grado 2+) en ambas extremidades inferiores.",
+    "dificultad": 2,
+    "explicacion": "El síndrome nefrótico se caracteriza por una pérdida renal masiva de proteínas por daño en la barrera de filtración glomerular. La proteinuria no selectiva conlleva la pérdida de antitrombina III, lo que produce un estado de hipercoagulabilidad. La pérdida de albúmina reduce la presión oncótica y favorece el edema y el aumento de peso. La reducción del volumen intravascular aumenta el riesgo de eventos tromboembólicos, como la trombosis de la vena renal de este paciente.",
+    "prevencion": null,
+    "examenes": [
+      {
+        "nombre": "Examen de orina con tira reactiva",
+        "imagen": null,
+        "resultado": "Proteinuria 4+; glucosa positiva; numerosos cilindros hemáticos y grasos"
+      },
+      {
+        "nombre": "Tomografía computarizada (TC) abdominal",
+        "imagen": null,
+        "resultado": "Riñón derecho agrandado con abundantes vasos colaterales y defecto de repleción en la vena renal derecha"
+      }
+    ],
+    "preguntas": [
+      {
+        "orden": 1,
+        "imagen": null,
+        "enunciado": "¿Cuál de las siguientes es la causa subyacente más probable de los síntomas de este paciente?",
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Factor V Leiden",
+            "es_correcta": false,
+            "retroalimentacion": null
+          },
+          {
+            "letra": "B",
+            "texto": "Incremento de la síntesis de lipoproteínas",
+            "es_correcta": false,
+            "retroalimentacion": null
+          },
+          {
+            "letra": "C",
+            "texto": "Pérdida de antitrombina III",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! El síndrome nefrótico se caracteriza por una pérdida renal masiva de proteínas, debida a un daño estructural en la barrera de filtración glomerular. Esta proteinuria no selectiva conlleva la pérdida de antitrombina III, lo que provoca un estado de hipercoagulabilidad al disminuir la inhibición de los factores IIa y Xa. La pérdida adicional de albúmina reduce la presión oncótica intravascular y lleva al desplazamiento de líquido al espacio extravascular, lo que se manifiesta con aumento de peso y edema en las extremidades inferiores. La reducción del volumen intravascular aumenta considerablemente el riesgo de hipercoagulabilidad y de eventos tromboembólicos, como la trombosis de la vena renal de este paciente."
+          },
+          {
+            "letra": "D",
+            "texto": "Producción maligna de eritropoyetina",
+            "es_correcta": false,
+            "retroalimentacion": null
+          },
+          {
+            "letra": "E",
+            "texto": "Anticuerpos antifosfolípidos",
+            "es_correcta": false,
+            "retroalimentacion": null
           }
         ]
       }
