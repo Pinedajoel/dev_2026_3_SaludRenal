@@ -1,3 +1,4 @@
+
 from sqlalchemy.orm import Session
 from app.models.caso import CasoEstudio, ConsultaPaciente
 from app.schemas.caso import (
@@ -5,6 +6,7 @@ from app.schemas.caso import (
     CasoEstudioUpdate,
     ConsultaPacienteCreate,
     ConsultaPacienteUpdate,
+    ExamenCreate,
 )
 
 
@@ -114,13 +116,50 @@ def update_caso(db: Session, caso_id: int, caso_in):
 
 def delete_caso(db: Session, caso_id: int):
     return delete_caso_estudio(db, caso_id)
-def get_siguiente_caso(db: Session, caso_id: int):
-    siguiente = (
-        db.query(CasoEstudio)
-        .filter(CasoEstudio.id > caso_id)
-        .order_by(CasoEstudio.id)
-        .first()
-    )
-    if not siguiente:
-        siguiente = db.query(CasoEstudio).order_by(CasoEstudio.id).first()
-    return siguiente
+def create_examen(db: Session, caso_id: int, examen: ExamenCreate):
+    db_caso = get_caso_estudio(db, caso_id)
+    if not db_caso:
+        return None
+    db_examen = Examen(**examen.model_dump(), caso_id=caso_id)
+    db.add(db_examen)
+    db.commit()
+    db.refresh(db_examen)
+    return db_examen
+
+
+def get_examenes_caso(db: Session, caso_id: int):
+    return db.query(Examen).filter(Examen.caso_id == caso_id).all()
+
+
+def evaluar_caso(db: Session, caso_id: int, elegidos: list):
+    db_caso = get_caso_estudio(db, caso_id)
+    if not db_caso:
+        return None
+
+    examenes = get_examenes_caso(db, caso_id)
+    validos = {e.id for e in examenes}
+    correctos = {e.id for e in examenes if e.es_correcto}
+    elegidos = set(elegidos) & validos
+
+    aciertos = len(elegidos & correctos)
+    errores = len(elegidos - correctos)
+
+    if correctos:
+        puntaje = round(100 * (aciertos - errores) / len(correctos))
+    else:
+        puntaje = 0
+    puntaje = max(0, min(100, puntaje))
+
+    if puntaje == 100:
+        mensaje = "¡Excelente! Elegiste todos los exámenes correctos."
+    elif puntaje >= 60:
+        mensaje = "Vas bien, pero faltaron exámenes o elegiste alguno innecesario."
+    else:
+        mensaje = "Revisa tu elección: faltaron exámenes importantes."
+
+    return {
+        "puntaje": puntaje,
+        "mensaje": mensaje,
+        "explicacion": db_caso.explicacion,
+        "prevencion": db_caso.prevencion,
+    }
