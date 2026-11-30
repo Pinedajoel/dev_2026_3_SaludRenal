@@ -1,17 +1,234 @@
-/* Colores del mockup */
+/* =========================================================
+   VidaRenal · estilos base compartidos
+   Se carga DESPUÉS de bulma.min.css en todas las páginas.
+   Colores y tipografía salen del mockup.
+   ========================================================= */
+
 :root {
+  /* Colores del mockup */
   --fondo: #fbf6f0;
+  --papel: #ffffff;
   --tinta: #1e2a38;
+  --tinta-suave: #5c564e;
   --terracota: #c4512a;
   --amarillo: #e3b040;
+  --arena: #e5ddd0;
+  --borde: #d9cfc0;
+  --verde: #3d7a52;
+
+  /* Tipografía: serif para títulos, sans para el resto */
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", Verdana, system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html {
+  background: var(--fondo);
 }
 
 body {
   background: var(--fondo);
   color: var(--tinta);
+  font-family: var(--sans);
+  line-height: 1.6;
 }
 
-.title {
-  font-family: Georgia, "Times New Roman", serif;
+a {
+  color: var(--terracota);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 2px;
+}
+
+/* Títulos */
+.title,
+.titulo-pagina {
+  font-family: var(--serif);
   color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.titulo-pagina {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin: 0.5rem 0 1.5rem;
+}
+
+.subtitle {
+  color: var(--tinta-suave);
+}
+
+/* ---------- Barra de navegación ---------- */
+/* Siempre en fila (Bulma la apila en pantallas pequeñas). */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  background: var(--fondo);
+  border-bottom: 1px solid var(--borde);
+  min-height: 4rem;
+}
+
+.navbar-brand,
+.navbar-end {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.navbar-end {
+  margin-left: auto;
+  gap: 0.25rem;
+}
+
+.navbar-item {
+  display: flex;
+  align-items: center;
+  color: var(--tinta-suave);
+  font-weight: 700;
+  padding: 0 0.9rem;
+  background: transparent;
+}
+
+a.navbar-item:hover,
+a.navbar-item:focus {
+  background: transparent;
+  color: var(--tinta);
+}
+
+/* Página actual: <a class="navbar-item is-active"> */
+a.navbar-item.is-active {
+  background: transparent;
+  color: var(--tinta);
+  box-shadow: inset 0 -3px 0 var(--terracota);
+}
+
+/* Logo: Vida.Renal con el punto en terracota */
+.navbar-brand .navbar-item {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--tinta);
+  padding-left: 0;
+}
+
+.logo-punto {
+  color: var(--terracota);
+}
+
+/* ---------- Componentes compartidos ---------- */
+
+/* Etiqueta amarilla inclinada ("Paso 1", "Paso 2"...) */
+.etiqueta-paso {
+  display: inline-block;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 2px;
+  transform: rotate(-2deg);
+}
+
+/* Recuadro blanco con borde oscuro (tarjetas del mockup) */
+.recuadro {
+  background: var(--papel);
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+}
+
+/* Marco para fotos o ilustraciones */
+.marco-imagen {
+  margin: 0;
+  background: var(--arena);
+  border: 1px solid var(--borde);
+  overflow: hidden;
+}
+
+.marco-imagen svg,
+.marco-imagen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Botones: .boton (relleno) y .boton.es-secundario (contorno) */
+.boton {
+  display: inline-block;
+  background: var(--tinta);
+  color: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: 4px;
+  padding: 0.7rem 1.5rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: #2d3d50;
+  border-color: #2d3d50;
+  color: #fff;
+}
+
+.boton.es-secundario {
+  background: transparent;
+  color: var(--tinta);
+}
+
+.boton.es-secundario:hover {
+  background: var(--tinta);
+  color: #fff;
+}
+
+/* Que los botones de Bulma (.button.is-link) se vean igual */
+.button.is-link {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.button.is-link:hover,
+.button.is-link:focus {
+  background: #2d3d50;
+}
+
+/* Mensajes de estado (cargando, error) */
+.mensaje-estado {
+  border: 2px dashed var(--borde);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  color: var(--tinta-suave);
+  background: var(--papel);
+}
+
+.mensaje-estado.es-error {
+  border-color: var(--terracota);
+  color: var(--tinta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0.5rem 1rem;
+  }
+  .navbar-brand .navbar-item {
+    padding-left: 0;
+  }
+  .navbar-item {
+    padding: 0.5rem 0.6rem;
+  }
 }
