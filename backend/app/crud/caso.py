@@ -114,3 +114,13 @@ def update_caso(db: Session, caso_id: int, caso_in):
 
 def delete_caso(db: Session, caso_id: int):
     return delete_caso_estudio(db, caso_id)
+def get_siguiente_caso(db: Session, caso_id: int):
+    siguiente = (
+        db.query(CasoEstudio)
+        .filter(CasoEstudio.id > caso_id)
+        .order_by(CasoEstudio.id)
+        .first()
+    )
+    if not siguiente:
+        siguiente = db.query(CasoEstudio).order_by(CasoEstudio.id).first()
+    return siguiente

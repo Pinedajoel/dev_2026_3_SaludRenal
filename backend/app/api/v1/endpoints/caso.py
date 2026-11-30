@@ -92,3 +92,12 @@ def crear_examen(
 @router.get("/estudio/{caso_id}/examenes/", response_model=List[ExamenOut])
 def listar_examenes(caso_id: int, db: Session = Depends(get_db)):
     return crud_caso.get_examenes_caso(db=db, caso_id=caso_id)
+
+@router.get("/estudio/{caso_id}/siguiente", response_model=CasoEstudioOut)
+def obtener_siguiente_caso(caso_id: int, db: Session = Depends(get_db)):
+    siguiente = crud_caso.get_siguiente_caso(db=db, caso_id=caso_id)
+    if not siguiente:
+        raise HTTPException(
+            status_code=404, detail="No hay casos de estudio registrados"
+        )
+    return siguiente
