@@ -119,23 +119,15 @@
     }
       const mensaje = document.getElementById("mensaje");
 
+
     boton.addEventListener("click", () => {
-    const ids = seleccionados();
+      const ids = seleccionados();
+      sessionStorage.setItem("examenes_seleccionados", JSON.stringify(ids));
 
-    sessionStorage.setItem(
-        "examenes_seleccionados",
-        JSON.stringify(ids)
-    );
+      mensaje.className = "has-text-success mt-3";
+      mensaje.textContent = "Se solicitaron " + ids.length + " estudios.";
+    });
 
-    const resultado = evaluarExamenes(ids);
-
-    sessionStorage.setItem(
-        "resultado_evaluacion",
-        JSON.stringify(resultado)
-    );
-
-    window.location.href = "resultado.html";
-});
   </script>
 </body>
 </html>
