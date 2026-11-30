@@ -22,7 +22,20 @@
 
   <section class="section">
     <div class="container">
-      <!-- Aqui va el contenido de la pantalla -->
+            <h1 class="title">Exámenes</h1>
+      <p class="subtitle">Seleccione los estudios que solicitaría para este paciente.</p>
+
+      <div class="columns is-multiline" id="lista-examenes"></div>
+
+      <div class="level mt-4">
+        <div class="level-left">
+          <span id="contador">0 estudios seleccionados</span>
+        </div>
+        <div class="level-right">
+          <button class="button is-link is-medium" id="btn-solicitar" disabled>Solicitar estudios</button>
+        </div>
+      </div>
+      <p id="mensaje"></p>
     </div>
   </section>
 </body>
