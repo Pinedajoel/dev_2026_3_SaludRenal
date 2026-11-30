@@ -62,6 +62,47 @@
       { id: "hemoglobina", nombre: "Hemoglobina", tipo: "Biometría hemática", ref: "H: 13.7-19.2 g/dL · M: 12.5-16.4 g/dL" },
       { id: "hematocrito", nombre: "Hematocrito", tipo: "Biometría hemática", ref: "H: 41-57% · M: 38-49%" },
     ];
+
+
+        const lista = document.getElementById("lista-examenes");
+
+    function crearTarjeta(examen) {
+      const columna = document.createElement("div");
+      columna.className = "column is-4";
+
+      const tarjeta = document.createElement("label");
+      tarjeta.className = "box";
+      tarjeta.style.cursor = "pointer";
+      tarjeta.style.display = "block";
+      tarjeta.style.height = "100%";
+
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.value = examen.id;
+      check.className = "mr-2";
+      check.addEventListener("change", () => {
+        tarjeta.classList.toggle("has-background-link-light", check.checked);
+          
+      });
+
+      const nombre = document.createElement("strong");
+      nombre.textContent = examen.nombre;
+
+      const tipo = document.createElement("p");
+      tipo.className = "is-size-7 has-text-grey";
+      tipo.textContent = examen.tipo;
+
+      const ref = document.createElement("p");
+      ref.className = "is-size-7 mt-2";
+      ref.textContent = "Referencia: " + examen.ref;
+
+      tarjeta.append(check, nombre, tipo, ref);
+      columna.appendChild(tarjeta);
+      return columna;
+    }
+
+    EXAMENES.forEach((e) => lista.appendChild(crearTarjeta(e)));
+
   </script>
 </body>
 </html>
