@@ -38,5 +38,30 @@
       <p id="mensaje"></p>
     </div>
   </section>
+    <script>
+    // Estudios y valores de referencia tomados del documento del grupo de medicina
+    const EXAMENES = [
+      { id: "creatinina", nombre: "Creatinina sérica", tipo: "Función renal", ref: "H: 0.7-1.3 mg/dL · M: 0.6-1.1 mg/dL" },
+      { id: "tfge", nombre: "TFGe", tipo: "Función renal", ref: ">90 mL/min/1.73 m²" },
+      { id: "cistatina", nombre: "Cistatina C", tipo: "Función renal", ref: "0.6-1 mg/L" },
+      { id: "bun", nombre: "Urea / BUN", tipo: "Función renal", ref: "5-20 mg/dL" },
+      { id: "albumina", nombre: "Albúmina", tipo: "Química sanguínea", ref: "3.4-5.5 g/dL" },
+      { id: "rac", nombre: "Relación albúmina/creatinina (RAC)", tipo: "Orina", ref: "<30 mg/g" },
+      { id: "rpc", nombre: "Relación proteína/creatinina", tipo: "Orina", ref: "<150-200 mg/g" },
+      { id: "sedimento", nombre: "Sedimento urinario", tipo: "Orina", ref: "Sin hematuria, leucocituria ni cilindros celulares" },
+      { id: "ecografia", nombre: "Ecografía renal", tipo: "Imagen", ref: "Riñones de tamaño y ecogenicidad normales, sin hidronefrosis, quistes ni asimetría" },
+      { id: "glucosa", nombre: "Glucosa en ayuno", tipo: "Metabólico", ref: "70-99 mg/dL" },
+      { id: "hba1c", nombre: "Hemoglobina glicosilada (HbA1c)", tipo: "Metabólico", ref: "<5.7%" },
+      { id: "acido_urico", nombre: "Ácido úrico", tipo: "Metabólico", ref: "H: 3.5-7.2 mg/dL · M: 2.6-6.0 mg/dL" },
+      { id: "sodio", nombre: "Sodio (Na⁺)", tipo: "Electrolitos", ref: "135-145 mEq/L" },
+      { id: "potasio", nombre: "Potasio (K⁺)", tipo: "Electrolitos", ref: "3.5-5.0 mEq/L" },
+      { id: "cloro", nombre: "Cloro (Cl⁻)", tipo: "Electrolitos", ref: "98-106 mEq/L" },
+      { id: "bicarbonato", nombre: "Bicarbonato (HCO₃⁻)", tipo: "Electrolitos", ref: "H: 24-31 mmol/L · M: 22-31 mmol/L" },
+      { id: "calcio", nombre: "Calcio (Ca)", tipo: "Electrolitos", ref: "8.5-10.5 mg/dL" },
+      { id: "fosforo", nombre: "Fósforo (P)", tipo: "Electrolitos", ref: "2.5-4.5 mg/dL" },
+      { id: "hemoglobina", nombre: "Hemoglobina", tipo: "Biometría hemática", ref: "H: 13.7-19.2 g/dL · M: 12.5-16.4 g/dL" },
+      { id: "hematocrito", nombre: "Hematocrito", tipo: "Biometría hemática", ref: "H: 41-57% · M: 38-49%" },
+    ];
+  </script>
 </body>
 </html>
