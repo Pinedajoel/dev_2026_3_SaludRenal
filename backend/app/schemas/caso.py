@@ -80,15 +80,13 @@ class ConsultaPacienteOut(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-    def create_examen(db: Session, caso_id: int, examen: ExamenCreate):
-        db_caso = get_caso_estudio(db, caso_id)
-        if not db_caso:
-            return None
-        db_examen = Examen(**examen.model_dump(), caso_id=caso_id)
-        db.add(db_examen)
-        db.commit()
-        db.refresh(db_examen)
-        return db_examen
+# ---------- Evaluacion ----------
+class EvaluacionIn(BaseModel):
+    examenes_elegidos: List[int]
 
-    def get_examenes_caso(db: Session, caso_id: int):
-        return db.query(Examen).filter(Examen.caso_id == caso_id).all()
+
+class EvaluacionOut(BaseModel):
+    puntaje: int
+    mensaje: str
+    explicacion: Optional[str] = None
+    prevencion: Optional[str] = None
