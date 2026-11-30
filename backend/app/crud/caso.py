@@ -1,11 +1,12 @@
 from sqlalchemy.orm import Session
-from app.models.caso import CasoEstudio, ConsultaPaciente, Examen
+from app.models.caso import CasoEstudio, ConsultaPaciente, Examen, Pregunta, Opcion
 from app.schemas.caso import (
     CasoEstudioCreate,
     CasoEstudioUpdate,
     ConsultaPacienteCreate,
     ConsultaPacienteUpdate,
     ExamenCreate,
+    PreguntaCreate,
 )
 
 
@@ -27,7 +28,7 @@ def create_caso_estudio(db: Session, caso: CasoEstudioCreate):
 
 
 def update_caso_estudio(
-    db: Session, caso_id: int, caso_in: CasoEstudioUpdate
+        db: Session, caso_id: int, caso_in: CasoEstudioUpdate
 ):
     db_caso = get_caso_estudio(db, caso_id)
     if not db_caso:
@@ -70,7 +71,7 @@ def create_consulta_paciente(db: Session, consulta: ConsultaPacienteCreate):
 
 
 def update_consulta_paciente(
-    db: Session, consulta_id: int, consulta_in: ConsultaPacienteUpdate
+        db: Session, consulta_id: int, consulta_in: ConsultaPacienteUpdate
 ):
     db_consulta = get_consulta_paciente(db, consulta_id)
     if not db_consulta:
@@ -107,7 +108,30 @@ def get_examenes_caso(db: Session, caso_id: int):
     return db.query(Examen).filter(Examen.caso_id == caso_id).all()
 
 
-# ---------- Evaluar un caso ----------
+# ---------- Preguntas y opciones ----------
+def create_pregunta(db: Session, caso_id: int, pregunta: PreguntaCreate):
+    db_caso = get_caso_estudio(db, caso_id)
+    if not db_caso:
+        return None
+    datos = pregunta.model_dump(exclude={"opciones"})
+    db_pregunta = Pregunta(**datos, caso_id=caso_id)
+    db_pregunta.opciones = [Opcion(**o.model_dump()) for o in pregunta.opciones]
+    db.add(db_pregunta)
+    db.commit()
+    db.refresh(db_pregunta)
+    return db_pregunta
+
+
+def get_preguntas_caso(db: Session, caso_id: int):
+    return (
+        db.query(Pregunta)
+        .filter(Pregunta.caso_id == caso_id)
+        .order_by(Pregunta.orden)
+        .all()
+    )
+
+
+# ---------- Evaluar un caso (version actual; se reemplaza en el paso 3) ----------
 def evaluar_caso(db: Session, caso_id: int, elegidos: list):
     db_caso = get_caso_estudio(db, caso_id)
     if not db_caso:
