@@ -1,0 +1,80 @@
+[
+  {
+    "titulo": "Hombre de 58 años con hipertensión de larga evolución y creatinina elevada",
+    "descripcion_clinica": "Paciente masculino de 58 años que consulta por cansancio progresivo, dolores de cabeza frecuentes y orina espumosa desde hace varios meses. Refiere que a veces olvida tomar su medicación para la presión.",
+    "antecedentes": "Hipertensión arterial diagnosticada hace 15 años, con control irregular. Fumador. Sin diabetes conocida. Antecedente familiar de hipertensión.",
+    "signos_sintomas": "PA 170/105 mmHg, FC 82 lpm. Edema leve en tobillos. Fondo de ojo con cambios por retinopatía hipertensiva.",
+    "dificultad": 1,
+    "explicacion": "La hipertensión mal controlada durante años daña las arteriolas del riñón (nefroesclerosis), lo que reduce la filtración y produce albuminuria. El cuadro (HTA larga, creatinina elevada, albuminuria leve a moderada, riñones pequeños y retinopatía) es típico de nefropatía hipertensiva.",
+    "prevencion": "Controlar la presión arterial de forma sostenida, tomar la medicación sin interrupciones, reducir el consumo de sal, dejar de fumar, mantener un peso saludable y hacer controles periódicos de creatinina y orina en personas hipertensas.",
+    "examenes": [
+      {
+        "nombre": "Creatinina sérica y TFGe",
+        "imagen": "img/examenes/creatinina.png",
+        "resultado": "Creatinina 1.9 mg/dL. TFGe 38 mL/min/1.73 m²."
+      },
+      {
+        "nombre": "Relación albúmina/creatinina en orina",
+        "imagen": "img/examenes/rac.png",
+        "resultado": "RAC 180 mg/g (albuminuria moderadamente aumentada)."
+      },
+      {
+        "nombre": "Ecografía renal",
+        "imagen": "img/examenes/ecografia_renal.png",
+        "resultado": "Riñones de tamaño ligeramente reducido, con aumento de la ecogenicidad cortical. Sin hidronefrosis."
+      }
+    ],
+    "preguntas": [
+      {
+        "orden": 1,
+        "enunciado": "¿Cuál es el diagnóstico más probable?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Nefropatía hipertensiva",
+            "es_correcta": true,
+            "retroalimentacion": "Correcto: HTA de larga evolución mal controlada, creatinina elevada, albuminuria y riñones de tamaño reducido."
+          },
+          {
+            "letra": "B",
+            "texto": "Infección urinaria baja",
+            "es_correcta": false,
+            "retroalimentacion": "No explica la pérdida de función renal ni los cambios en el fondo de ojo."
+          },
+          {
+            "letra": "C",
+            "texto": "Cálculo renal",
+            "es_correcta": false,
+            "retroalimentacion": "Se esperaría dolor cólico y signos de obstrucción en la ecografía."
+          }
+        ]
+      },
+      {
+        "orden": 2,
+        "enunciado": "¿Cuál es la medida terapéutica más importante para frenar el daño renal?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Controlar la presión arterial, por ejemplo con un IECA o un ARA II",
+            "es_correcta": true,
+            "retroalimentacion": "Correcto: reducir la presión protege el riñón y los IECA/ARA II además disminuyen la albuminuria."
+          },
+          {
+            "letra": "B",
+            "texto": "Antibióticos de amplio espectro",
+            "es_correcta": false,
+            "retroalimentacion": "No hay signos de infección; los antibióticos no tratan la causa."
+          },
+          {
+            "letra": "C",
+            "texto": "Aumentar la ingesta de sal para mantener el volumen",
+            "es_correcta": false,
+            "retroalimentacion": "La sal empeora la hipertensión y acelera el daño renal."
+          }
+        ]
+      }
+    ]
+  }
+]
