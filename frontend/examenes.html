@@ -64,7 +64,7 @@
     ];
 
 
-        const lista = document.getElementById("lista-examenes");
+    const lista = document.getElementById("lista-examenes");
 
     function crearTarjeta(examen) {
       const columna = document.createElement("div");
@@ -82,7 +82,7 @@
       check.className = "mr-2";
       check.addEventListener("change", () => {
         tarjeta.classList.toggle("has-background-link-light", check.checked);
-          
+        actualizarContador();
       });
 
       const nombre = document.createElement("strong");
@@ -103,6 +103,20 @@
 
     EXAMENES.forEach((e) => lista.appendChild(crearTarjeta(e)));
 
+        const contador = document.getElementById("contador");
+    const boton = document.getElementById("btn-solicitar");
+
+
+    function seleccionados() {
+      return [...lista.querySelectorAll("input:checked")].map((c) => c.value);
+    }
+
+
+    function actualizarContador() {
+      const n = seleccionados().length;
+      contador.textContent = n + (n === 1 ? " estudio seleccionado" : " estudios seleccionados");
+      boton.disabled = n === 0;
+    }
   </script>
 </body>
 </html>
