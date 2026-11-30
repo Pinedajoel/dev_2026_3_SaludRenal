@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VidaRenal · Paciente</title>
+  <link rel="stylesheet" href="css/bulma.min.css">
+  <link rel="stylesheet" href="css/base.css">
+
+  <style>
+    /* Estilos propios de la página de Paciente */
+    .retrato {
+      border-radius: 4px;
+    }
+
+    .ficha-titulo {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--terracota);
+      margin-bottom: 1rem;
+    }
+
+    .ficha dt {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--tinta-suave);
+      margin-top: 0.9rem;
+    }
+
+    .ficha dd {
+      margin: 0.15rem 0 0;
+      max-width: 60ch;
+    }
+
+    .ficha-dificultad {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      padding: 0.1rem 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      color: var(--tinta-suave);
+    }
+
+    .acciones {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="inicio.html">Vida<span class="logo-punto">.</span>Renal</a>
+    </div>
+    <div class="navbar-end">
+      <a class="navbar-item" href="inicio.html">Inicio</a>
+      <a class="navbar-item is-active" href="paciente.html" aria-current="page">Paciente</a>
+      <a class="navbar-item" href="examenes.html">Exámenes</a>
+      <a class="navbar-item" href="resultado.html">Resultado</a>
+    </div>
+  </nav>
+
+  <main class="section">
+    <div class="container">
+      <div class="columns is-variable is-8">
+        <div class="column is-4">
+          <!-- Retrato del paciente. Para usar una foto: reemplaza el <svg> por <img src="img/paciente.jpg" alt="Paciente"> -->
+          <figure class="marco-imagen retrato">
+            <svg viewBox="0 0 320 400" role="img" aria-label="Silueta del paciente">
+              <rect width="320" height="400" fill="#e5ddd0"/>
+              <circle cx="160" cy="150" r="62" fill="#fbf6f0"/>
+              <path d="M44 400 C44 300 100 250 160 250 C220 250 276 300 276 400 Z" fill="#fbf6f0"/>
+              <path d="M104 400 L160 316 L216 400" fill="none" stroke="#c4512a" stroke-width="6" stroke-linejoin="round"/>
+            </svg>
+          </figure>
+        </div>
+
+        <div class="column is-8">
+          <span class="etiqueta-paso">Paso 1</span>
+          <h1 class="titulo-pagina">Conoce al paciente</h1>
+
+          <div id="estado" class="mensaje-estado" role="status" aria-live="polite">Cargando el caso…</div>
+
+          <article id="caso" class="recuadro ficha" hidden>
+            <span class="ficha-dificultad" id="caso-dificultad"></span>
+            <h2 class="ficha-titulo" id="caso-titulo"></h2>
+            <dl id="caso-datos"></dl>
+          </article>
+
+          <div class="acciones">
+            <a class="boton" id="btn-siguiente" href="examenes.html" hidden>Siguiente: exámenes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    const DIFICULTAD = { 1: "Dificultad básica", 2: "Dificultad media", 3: "Dificultad alta" };
+
+    const estado = document.getElementById("estado");
+    const ficha = document.getElementById("caso");
+    const datos = document.getElementById("caso-datos");
+    const botonSiguiente = document.getElementById("btn-siguiente");
+
+    function mostrarEstado(texto, esError, conReintento) {
+      estado.hidden = false;
+      estado.className = "mensaje-estado" + (esError ? " es-error" : "");
+      estado.textContent = texto;
+      if (conReintento) {
+        const reintentar = document.createElement("button");
+        reintentar.type = "button";
+        reintentar.className = "boton es-secundario mt-3";
+        reintentar.textContent = "Reintentar";
+        reintentar.addEventListener("click", cargarCaso);
+        estado.append(document.createElement("br"), reintentar);
+      }
+    }
+
+    // Agrega un campo (etiqueta + texto) a la ficha; si no hay texto, no lo muestra
+    function agregarCampo(etiqueta, texto) {
+      if (!texto) return;
+      const dt = document.createElement("dt");
+      dt.textContent = etiqueta;
+      const dd = document.createElement("dd");
+      dd.textContent = texto;
+      datos.append(dt, dd);
+    }
+
+    function mostrarCaso(caso) {
+      document.getElementById("caso-titulo").textContent = caso.titulo;
+      document.getElementById("caso-dificultad").textContent = DIFICULTAD[caso.dificultad] || "";
+      document.getElementById("caso-dificultad").hidden = !DIFICULTAD[caso.dificultad];
+
+      datos.replaceChildren();
+      agregarCampo("Antecedentes", caso.antecedentes);
+      agregarCampo("Motivo de consulta", caso.descripcion_clinica);
+      agregarCampo("Signos y síntomas", caso.signos_sintomas);
+
+      estado.hidden = true;
+      ficha.hidden = false;
+      botonSiguiente.hidden = false;
+    }
+
+    async function cargarCaso() {
+      ficha.hidden = true;
+      botonSiguiente.hidden = true;
+      mostrarEstado("Cargando el caso…", false, false);
+      try {
+        const caso = await Api.obtenerCasoActual();
+        if (!caso) {
+          mostrarEstado("Todavía no hay casos cargados en el servidor.", true, false);
+          return;
+        }
+        mostrarCaso(caso);
+      } catch (error) {
+        console.error("No se pudo cargar el caso:", error);
+        mostrarEstado("No se pudo cargar el caso. Revisa que el servidor esté encendido e inténtalo de nuevo.", true, true);
+      }
+    }
+
+    cargarCaso();
+  </script>
+</body>
+</html>

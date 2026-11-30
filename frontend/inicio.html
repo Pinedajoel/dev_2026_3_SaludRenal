@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VidaRenal · Simulador de casos clínicos</title>
+  <link rel="stylesheet" href="css/bulma.min.css">
+  <link rel="stylesheet" href="css/base.css">
+
+  <style>
+    /* Estilos propios de la página de Inicio */
+    .portada {
+      padding-top: 3rem;
+      padding-bottom: 2rem;
+    }
+
+    .portada-texto {
+      max-width: 34rem;
+    }
+
+    .portada-texto .titulo-pagina {
+      margin-bottom: 1rem;
+    }
+
+    .portada-texto p {
+      font-size: 1.1rem;
+      color: var(--tinta-suave);
+      margin-bottom: 1.75rem;
+    }
+
+    .portada-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .portada .marco-imagen {
+      border-radius: 4px;
+    }
+
+    .pasos {
+      padding-top: 1rem;
+      padding-bottom: 4rem;
+    }
+
+    .paso-etiqueta {
+      color: var(--terracota);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .paso-titulo {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .recuadro.paso {
+      height: 100%;
+    }
+
+    .recuadro.paso p {
+      color: var(--tinta-suave);
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="inicio.html">Vida<span class="logo-punto">.</span>Renal</a>
+    </div>
+    <div class="navbar-end">
+      <a class="navbar-item is-active" href="inicio.html" aria-current="page">Inicio</a>
+      <a class="navbar-item" href="paciente.html">Paciente</a>
+      <a class="navbar-item" href="examenes.html">Exámenes</a>
+      <a class="navbar-item" href="resultado.html">Resultado</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section portada">
+      <div class="container">
+        <div class="columns is-vcentered is-variable is-8">
+          <div class="column is-6">
+            <div class="portada-texto">
+              <span class="etiqueta-paso">Simulador de casos clínicos</span>
+              <h1 class="titulo-pagina">Diagnostica la nefropatía hipertensiva paso a paso</h1>
+              <p>
+                Atiende a un paciente simulado, elige los exámenes que pedirías
+                y recibe un puntaje con la explicación del caso y cómo prevenirlo.
+              </p>
+              <div class="portada-botones">
+                <a class="boton" id="btn-empezar" href="paciente.html">Empezar</a>
+                <a class="boton es-secundario" href="#como-funciona">Saber más</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="column is-6">
+            <!-- Ilustración principal. Para usar una foto: reemplaza el <svg> por <img src="img/portada.jpg" alt="..."> -->
+            <figure class="marco-imagen">
+              <svg viewBox="0 0 480 360" role="img" aria-label="Ilustración de un riñón con sus vasos sanguíneos">
+                <rect width="480" height="360" fill="#e5ddd0"/>
+                <circle cx="258" cy="180" r="152" fill="#fbf6f0"/>
+                <!-- uréter -->
+                <path d="M222 238 C206 270 214 300 236 330" fill="none" stroke="#e3b040" stroke-width="9" stroke-linecap="round"/>
+                <!-- vasos del hilio -->
+                <path d="M206 168 C170 160 140 130 96 128" fill="none" stroke="#1e2a38" stroke-width="7" stroke-linecap="round"/>
+                <path d="M208 196 C168 204 136 232 92 236" fill="none" stroke="#1e2a38" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+                <!-- riñón -->
+                <path d="M262 62 C340 52 394 112 390 184 C386 256 334 304 268 298 C236 294 218 270 226 244 C233 222 214 210 198 198 C176 181 178 154 200 136 C220 120 244 112 244 92 C244 76 250 64 262 62 Z" fill="#c4512a"/>
+                <!-- corteza y médula -->
+                <path d="M262 92 C318 86 358 128 354 184 C350 238 314 270 272 266" fill="none" stroke="#fbf6f0" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+                <path d="M286 140 C312 146 324 170 318 196" fill="none" stroke="#fbf6f0" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pasos" id="como-funciona" aria-label="Cómo funciona">
+      <div class="container">
+        <div class="columns is-multiline">
+          <div class="column is-4">
+            <article class="recuadro paso">
+              <p class="paso-etiqueta">Paso 1</p>
+              <h2 class="paso-titulo">Conoce al paciente</h2>
+              <p>Lee la historia clínica: motivo de consulta, antecedentes, signos y síntomas.</p>
+            </article>
+          </div>
+          <div class="column is-4">
+            <article class="recuadro paso">
+              <p class="paso-etiqueta">Paso 2</p>
+              <h2 class="paso-titulo">Elige los exámenes</h2>
+              <p>Selecciona los estudios que solicitarías para llegar al diagnóstico.</p>
+            </article>
+          </div>
+          <div class="column is-4">
+            <article class="recuadro paso">
+              <p class="paso-etiqueta">Paso 3</p>
+              <h2 class="paso-titulo">Recibe tu resultado</h2>
+              <p>Responde las preguntas del caso y revisa tu puntaje, la explicación y la prevención.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    // "Empezar" arranca un caso desde cero
+    document.getElementById("btn-empezar").addEventListener("click", Api.reiniciarSesion);
+  </script>
+</body>
+</html>
