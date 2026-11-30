@@ -118,13 +118,13 @@ def listar_preguntas(caso_id: int, db: Session = Depends(get_db)):
     return crud_caso.get_preguntas_caso(db=db, caso_id=caso_id)
 
 
-# ---------- Evaluar un caso (version actual; se reemplaza en el paso 3) ----------
+# ---------- Evaluar un caso ----------
 @router.post("/estudio/{caso_id}/evaluar", response_model=EvaluacionOut)
 def evaluar_caso_estudio(
         caso_id: int, datos: EvaluacionIn, db: Session = Depends(get_db)
 ):
     resultado = crud_caso.evaluar_caso(
-        db=db, caso_id=caso_id, elegidos=datos.examenes_elegidos
+        db=db, caso_id=caso_id, respuestas=datos.respuestas
     )
     if not resultado:
         raise HTTPException(

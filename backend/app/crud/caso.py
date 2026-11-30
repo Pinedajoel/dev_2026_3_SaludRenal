@@ -131,38 +131,64 @@ def get_preguntas_caso(db: Session, caso_id: int):
     )
 
 
-# ---------- Evaluar un caso (version actual; se reemplaza en el paso 3) ----------
-def evaluar_caso(db: Session, caso_id: int, elegidos: list):
+# ---------- Evaluar un caso ----------
+def evaluar_caso(db: Session, caso_id: int, respuestas: list):
     db_caso = get_caso_estudio(db, caso_id)
     if not db_caso:
         return None
 
-    examenes = get_examenes_caso(db, caso_id)
-    validos = {e.id for e in examenes}
-    correctos = {e.id for e in examenes if e.es_correcto}
-    elegidos = set(elegidos) & validos
+    preguntas = get_preguntas_caso(db, caso_id)
+    # pregunta_id -> opcion_id elegida (si se repite, gana la ultima)
+    elegidas = {r.pregunta_id: r.opcion_id for r in respuestas}
 
-    aciertos = len(elegidos & correctos)
-    errores = len(elegidos - correctos)
+    resultados = []
+    correctas = 0
+    for p in preguntas:
+        opcion_elegida = next(
+            (o for o in p.opciones if o.id == elegidas.get(p.id)), None
+        )
+        opcion_correcta = next((o for o in p.opciones if o.es_correcta), None)
+        acierto = opcion_elegida is not None and opcion_elegida.es_correcta
+        if acierto:
+            correctas += 1
+        resultados.append(
+            {
+                "pregunta_id": p.id,
+                "enunciado": p.enunciado,
+                "es_correcta": acierto,
+                "opcion_elegida_id": opcion_elegida.id if opcion_elegida else None,
+                "retroalimentacion_elegida": (
+                    opcion_elegida.retroalimentacion if opcion_elegida else None
+                ),
+                "opcion_correcta_id": opcion_correcta.id if opcion_correcta else None,
+                "retroalimentacion_correcta": (
+                    opcion_correcta.retroalimentacion if opcion_correcta else None
+                ),
+            }
+        )
 
-    if correctos:
-        puntaje = round(100 * (aciertos - errores) / len(correctos))
+    total = len(preguntas)
+    incorrectas = total - correctas
+    puntaje = round(100 * correctas / total) if total else 0
+    # Regla de medicina: mas del 30% de respuestas incorrectas reprueba el caso
+    aprobado = total > 0 and incorrectas * 100 <= 30 * total
+
+    if total == 0:
+        mensaje = "Este caso todavía no tiene preguntas."
+    elif aprobado:
+        mensaje = "Caso aprobado. Revisa la explicación de cada pregunta."
     else:
-        puntaje = 0
-    puntaje = max(0, min(100, puntaje))
-
-    if puntaje == 100:
-        mensaje = "¡Excelente! Elegiste todos los exámenes correctos."
-    elif puntaje >= 60:
-        mensaje = "Vas bien, pero faltaron exámenes o elegiste alguno innecesario."
-    else:
-        mensaje = "Revisa tu elección: faltaron exámenes importantes."
+        mensaje = "Caso reprobado: más del 30% de las respuestas fueron incorrectas."
 
     return {
         "puntaje": puntaje,
+        "aprobado": aprobado,
+        "correctas": correctas,
+        "total": total,
         "mensaje": mensaje,
         "explicacion": db_caso.explicacion,
         "prevencion": db_caso.prevencion,
+        "resultados": resultados,
     }
 
 
