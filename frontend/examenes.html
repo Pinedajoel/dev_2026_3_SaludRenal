@@ -1,52 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VidaRenal</title>
+  <title>VidaRenal · Exámenes</title>
   <link rel="stylesheet" href="css/bulma.min.css">
   <link rel="stylesheet" href="css/base.css">
 
   <style>
-    /* Color general de los textos */
-    body {
-      color: #000000;
+    /* Estilos propios de la página de Exámenes */
+    .examen {
+      display: block;
+      cursor: pointer;
+      height: 100%;
     }
 
-    .title,
-    .subtitle,
-    #contador,
-    #mensaje,
-    .navbar-item {
-      color: #000000 !important;
+    .examen.es-seleccionado {
+      border-color: var(--terracota);
+      background: #fdf1ea;
     }
 
-    /* Cuadros de los exámenes */
-    .exam-card {
-      background-color: #EAF4FF;
-      border: 1px solid #C5DDF5;
-      border-radius: 12px;
-      transition: background-color 0.2s ease;
-      color: #000000;
+    .examen-nombre {
+      font-weight: 700;
     }
 
-    /* Textos dentro de los cuadros */
-    .exam-card strong,
-    .exam-card p,
-    .exam-card span {
-      color: #000000 !important;
+    .examen-resultado {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--borde);
+      color: var(--tinta);
     }
 
-    /* Cuadro seleccionado */
-    .exam-card.is-selected {
-      background-color: #C9E2FF;
-      border: 1px solid #8BBEF0;
+    .examen-resultado small {
+      display: block;
+      font-weight: 700;
+      color: var(--tinta-suave);
     }
 
-    /* Efecto al pasar el cursor */
-    .exam-card:hover {
-      background-color: #DCEEFF;
+    .examen-resultado img {
+      margin-top: 0.5rem;
+      max-width: 100%;
+    }
+
+    .barra {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
     }
   </style>
 </head>
@@ -54,134 +55,159 @@
 <body>
   <nav class="navbar">
     <div class="navbar-brand">
-      <a class="navbar-item" href="inicio.html">VidaRenal</a>
+      <a class="navbar-item" href="inicio.html">Vida<span class="logo-punto">.</span>Renal</a>
     </div>
     <div class="navbar-end">
       <a class="navbar-item" href="inicio.html">Inicio</a>
       <a class="navbar-item" href="paciente.html">Paciente</a>
-      <a class="navbar-item" href="examenes.html">Examenes</a>
+      <a class="navbar-item is-active" href="examenes.html" aria-current="page">Exámenes</a>
       <a class="navbar-item" href="resultado.html">Resultado</a>
     </div>
   </nav>
 
-  <section class="section">
+  <main class="section">
     <div class="container">
-      <h1 class="title">Exámenes</h1>
-      <p class="subtitle">
-        Seleccione los estudios que solicitaría para este paciente.
-      </p>
+      <span class="etiqueta-paso">Paso 2</span>
+      <h1 class="titulo-pagina">Elige los exámenes</h1>
+      <p class="subtitle" id="subtitulo">Selecciona los estudios que solicitarías para este paciente.</p>
+
+      <div id="estado" class="mensaje-estado" role="status" aria-live="polite">Cargando el caso…</div>
 
       <div class="columns is-multiline" id="lista-examenes"></div>
 
-      <div class="level mt-4">
-        <div class="level-left">
-          <span id="contador">0 estudios seleccionados</span>
-        </div>
-        <div class="level-right">
-          <button class="button is-link is-medium" id="btn-solicitar" disabled>
-            Solicitar estudios
-          </button>
-        </div>
+      <div class="barra" id="barra" hidden>
+        <span id="contador">0 estudios seleccionados</span>
+        <button type="button" class="boton" id="btn-solicitar" disabled>Solicitar estudios</button>
+        <a class="boton es-secundario" id="btn-siguiente" href="resultado.html" hidden>Siguiente: responder</a>
       </div>
-
-      <p id="mensaje"></p>
     </div>
-  </section>
+  </main>
 
+  <script src="js/api.js"></script>
   <script>
-    const EXAMENES = [
-      { id: "creatinina", nombre: "Creatinina sérica", tipo: "Función renal", ref: "H: 0.7-1.3 mg/dL · M: 0.6-1.1 mg/dL" },
-      { id: "tfge", nombre: "TFGe", tipo: "Función renal", ref: ">90 mL/min/1.73 m²" },
-      { id: "cistatina", nombre: "Cistatina C", tipo: "Función renal", ref: "0.6-1 mg/L" },
-      { id: "bun", nombre: "Urea / BUN", tipo: "Función renal", ref: "5-20 mg/dL" },
-      { id: "albumina", nombre: "Albúmina", tipo: "Química sanguínea", ref: "3.4-5.5 g/dL" },
-      { id: "rac", nombre: "Relación albúmina/creatinina (RAC)", tipo: "Orina", ref: "<30 mg/g" },
-      { id: "rpc", nombre: "Relación proteína/creatinina", tipo: "Orina", ref: "<150-200 mg/g" },
-      { id: "sedimento", nombre: "Sedimento urinario", tipo: "Orina", ref: "Sin hematuria, leucocituria ni cilindros celulares" },
-      { id: "ecografia", nombre: "Ecografía renal", tipo: "Imagen", ref: "Riñones de tamaño y ecogenicidad normales, sin hidronefrosis, quistes ni asimetría" },
-      { id: "glucosa", nombre: "Glucosa en ayuno", tipo: "Metabólico", ref: "70-99 mg/dL" },
-      { id: "hba1c", nombre: "Hemoglobina glicosilada (HbA1c)", tipo: "Metabólico", ref: "<5.7%" },
-      { id: "acido_urico", nombre: "Ácido úrico", tipo: "Metabólico", ref: "H: 3.5-7.2 mg/dL · M: 2.6-6.0 mg/dL" },
-      { id: "sodio", nombre: "Sodio (Na⁺)", tipo: "Electrolitos", ref: "135-145 mEq/L" },
-      { id: "potasio", nombre: "Potasio (K⁺)", tipo: "Electrolitos", ref: "3.5-5.0 mEq/L" },
-      { id: "cloro", nombre: "Cloro (Cl⁻)", tipo: "Electrolitos", ref: "98-106 mEq/L" },
-      { id: "bicarbonato", nombre: "Bicarbonato (HCO₃⁻)", tipo: "Electrolitos", ref: "H: 24-31 mmol/L · M: 22-31 mmol/L" },
-      { id: "calcio", nombre: "Calcio (Ca)", tipo: "Electrolitos", ref: "8.5-10.5 mg/dL" },
-      { id: "fosforo", nombre: "Fósforo (P)", tipo: "Electrolitos", ref: "2.5-4.5 mg/dL" },
-      { id: "hemoglobina", nombre: "Hemoglobina", tipo: "Biometría hemática", ref: "H: 13.7-19.2 g/dL · M: 12.5-16.4 g/dL" },
-      { id: "hematocrito", nombre: "Hematocrito", tipo: "Biometría hemática", ref: "H: 41-57% · M: 38-49%" },
-    ];
-
+    const estado = document.getElementById("estado");
     const lista = document.getElementById("lista-examenes");
+    const barra = document.getElementById("barra");
+    const contador = document.getElementById("contador");
+    const botonSolicitar = document.getElementById("btn-solicitar");
+    const botonSiguiente = document.getElementById("btn-siguiente");
+
+    let examenes = [];
+
+    function mostrarEstado(texto, esError, conReintento) {
+      estado.hidden = false;
+      estado.className = "mensaje-estado" + (esError ? " es-error" : "");
+      estado.textContent = texto;
+      if (conReintento) {
+        const reintentar = document.createElement("button");
+        reintentar.type = "button";
+        reintentar.className = "boton es-secundario mt-3";
+        reintentar.textContent = "Reintentar";
+        reintentar.addEventListener("click", iniciar);
+        estado.append(document.createElement("br"), reintentar);
+      }
+    }
+
+    function seleccionados() {
+      return [...lista.querySelectorAll("input:checked")].map((c) => Number(c.value));
+    }
+
+    function actualizarContador() {
+      const n = seleccionados().length;
+      contador.textContent = n + (n === 1 ? " estudio seleccionado" : " estudios seleccionados");
+      botonSolicitar.disabled = n === 0;
+    }
 
     function crearTarjeta(examen) {
       const columna = document.createElement("div");
       columna.className = "column is-4";
 
       const tarjeta = document.createElement("label");
-      tarjeta.className = "box exam-card";
-      tarjeta.style.cursor = "pointer";
-      tarjeta.style.display = "block";
-      tarjeta.style.height = "100%";
+      tarjeta.className = "recuadro examen";
+      tarjeta.id = "examen-" + examen.id;
 
       const check = document.createElement("input");
       check.type = "checkbox";
       check.value = examen.id;
       check.className = "mr-2";
-
       check.addEventListener("change", () => {
-        tarjeta.classList.toggle("is-selected", check.checked);
+        tarjeta.classList.toggle("es-seleccionado", check.checked);
         actualizarContador();
       });
 
-      const nombre = document.createElement("strong");
+      const nombre = document.createElement("span");
+      nombre.className = "examen-nombre";
       nombre.textContent = examen.nombre;
 
-      const tipo = document.createElement("p");
-      tipo.className = "is-size-7 has-text-grey";
-      tipo.textContent = examen.tipo;
-
-      const ref = document.createElement("p");
-      ref.className = "is-size-7 mt-2";
-      ref.textContent = "Referencia: " + examen.ref;
-
-      tarjeta.append(check, nombre, tipo, ref);
+      tarjeta.append(check, nombre);
       columna.appendChild(tarjeta);
-
       return columna;
     }
 
-    EXAMENES.forEach((e) => lista.appendChild(crearTarjeta(e)));
-
-    const contador = document.getElementById("contador");
-    const boton = document.getElementById("btn-solicitar");
-    const mensaje = document.getElementById("mensaje");
-
-    function seleccionados() {
-      return [...lista.querySelectorAll("input:checked")].map((c) => c.value);
-    }
-
-    function actualizarContador() {
-      const n = seleccionados().length;
-
-      contador.textContent = n + (n === 1
-        ? " estudio seleccionado"
-        : " estudios seleccionados");
-
-      boton.disabled = n === 0;
-    }
-
-    boton.addEventListener("click", () => {
+    // Muestra el resultado del caso dentro de cada examen solicitado
+    function mostrarResultados() {
       const ids = seleccionados();
+      ids.forEach((id) => {
+        const examen = examenes.find((e) => e.id === id);
+        const tarjeta = document.getElementById("examen-" + id);
+        if (!examen || !tarjeta || tarjeta.querySelector(".examen-resultado")) return;
 
-      sessionStorage.setItem(
-        "examenes_seleccionados",
-        JSON.stringify(ids)
-      );
+        const caja = document.createElement("div");
+        caja.className = "examen-resultado";
+        const titulo = document.createElement("small");
+        titulo.textContent = "Resultado";
+        const texto = document.createElement("span");
+        texto.textContent = examen.resultado || "Sin resultado registrado para este caso.";
+        caja.append(titulo, texto);
 
-      mensaje.className = "mt-3";
-      mensaje.textContent = "Se solicitaron " + ids.length + " estudios.";
-    });
+        if (examen.imagen) {
+          const img = document.createElement("img");
+          img.src = examen.imagen;
+          img.alt = "Imagen de " + examen.nombre;
+          caja.appendChild(img);
+        }
+        tarjeta.appendChild(caja);
+      });
+
+      try {
+        sessionStorage.setItem("examenes_seleccionados", JSON.stringify(ids));
+      } catch (e) { /* sin sessionStorage: el resultado se muestra igual */ }
+
+      botonSiguiente.hidden = false;
+    }
+
+    botonSolicitar.addEventListener("click", mostrarResultados);
+
+    async function iniciar() {
+      barra.hidden = true;
+      lista.replaceChildren();
+      mostrarEstado("Cargando el caso…", false, false);
+      try {
+        const caso = await Api.obtenerCasoActual();
+        if (!caso) {
+          mostrarEstado("Todavía no hay casos cargados en el servidor.", true, false);
+          return;
+        }
+        examenes = caso.examenes || [];
+        if (examenes.length === 0) {
+          mostrarEstado("Este caso no tiene exámenes disponibles. Puedes continuar con las preguntas.", false, false);
+          botonSiguiente.hidden = false;
+          barra.hidden = false;
+          botonSolicitar.hidden = true;
+          contador.hidden = true;
+          return;
+        }
+        examenes.forEach((e) => lista.appendChild(crearTarjeta(e)));
+        estado.hidden = true;
+        barra.hidden = false;
+        actualizarContador();
+      } catch (error) {
+        console.error("No se pudo cargar el caso:", error);
+        mostrarEstado("No se pudo cargar el caso. " + Api.mensajeDeError(error), true, true);
+      }
+    }
+
+    iniciar();
   </script>
 </body>
 </html>
