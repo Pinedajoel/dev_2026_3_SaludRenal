@@ -1,4 +1,3 @@
-// conexion con la API
 // Conexión con la API (FastAPI).
 // Script clásico (sin módulos) para que funcione también abriendo el HTML directo.
 // Uso en una página:  <script src="js/api.js"></script>  y luego  Api.obtenerCasoActual()
@@ -6,7 +5,15 @@
 const API_URL = "http://127.0.0.1:8000/api/v1/casos";
 
 async function pedirApi(ruta, opciones) {
-  const resp = await fetch(API_URL + ruta, opciones);
+  let resp;
+  try {
+    resp = await fetch(API_URL + ruta, opciones);
+  } catch (e) {
+    // El navegador no logró hablar con el servidor (apagado, otro puerto, bloqueado...)
+    const err = new Error("Sin conexión con el servidor");
+    err.sinConexion = true;
+    throw err;
+  }
   if (!resp.ok) {
     let detalle = "";
     try {
@@ -17,6 +24,15 @@ async function pedirApi(ruta, opciones) {
     throw new Error(detalle || "Error " + resp.status);
   }
   return resp.status === 204 ? null : resp.json();
+}
+
+// Texto para mostrarle al usuario cuando algo falla al hablar con la API.
+function mensajeDeError(error) {
+  if (error && error.sinConexion) {
+    return "No se pudo conectar con el servidor (" + API_URL + "). " +
+      "Revisa que el backend esté encendido: desde la carpeta backend, ejecuta uvicorn app.main:app --reload.";
+  }
+  return "El servidor respondió con un error: " + (error && error.message ? error.message : "desconocido") + ".";
 }
 
 // El caso que se está resolviendo se recuerda entre páginas con sessionStorage.
@@ -75,5 +91,6 @@ const Api = {
     }),
   guardarCasoActual,
   obtenerCasoActual,
+  mensajeDeError,
   reiniciarSesion,
 };
