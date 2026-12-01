@@ -83,4 +83,26 @@
     </div>
   </section>
 </body>
+  <script src="js/api.js"></script>
+  <script>
+    const circulo = document.getElementById("circulo");
+    const textoPuntaje = document.getElementById("puntaje");
+    const estado = document.getElementById("estado");
+    const explicacion = document.getElementById("explicacion");
+    const prevencion = document.getElementById("prevencion");
+
+    const datos = leerResultado();
+
+    if (!datos) {
+      estado.textContent = "Caso sin resolver";
+      explicacion.textContent = "La explicación aparecerá cuando termines de resolver el caso.";
+      prevencion.textContent = "La prevención aparecerá cuando termines de resolver el caso.";
+    } else {
+
+
+    }
+
+
+  </script>
+</body>
 </html>
