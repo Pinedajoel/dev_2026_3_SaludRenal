@@ -99,6 +99,21 @@
       prevencion.textContent = "La prevención aparecerá cuando termines de resolver el caso.";
     } else {
 
+      const resultado = {
+        puntaje: Math.max(0, Math.min(100, Math.round(Number(datos.puntaje ?? datos.score ?? 0)))),
+        explicacion: datos.explicacion ?? datos.explanation ?? "",
+        prevencion: datos.prevencion ?? datos.prevention ?? "",
+      };
+
+      resultado.aprobado = resultado.puntaje >= 70;
+
+      circulo.setAttribute("aria-label", "Puntaje: " + resultado.puntaje + "%");
+      circulo.style.setProperty("--color", resultado.aprobado ? "#48c774" : "#f14668");
+      estado.textContent = resultado.aprobado ? "Caso aprobado" : "Caso reprobado";
+
+      explicacion.textContent = resultado.explicacion || "Sin explicación disponible.";
+      prevencion.textContent = resultado.prevencion || "Sin información de prevención disponible.";
+
 
     }
 
