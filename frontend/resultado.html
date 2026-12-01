@@ -234,6 +234,19 @@
         leyenda.textContent = p.orden + ". " + p.enunciado;
         grupo.appendChild(leyenda);
 
+        // Imagen de la pregunta (por ejemplo, una biopsia), si el caso la trae
+        if (p.imagen) {
+          const figura = document.createElement("figure");
+          figura.className = "marco-imagen";
+          figura.style.maxWidth = "420px";
+          figura.style.marginBottom = "1rem";
+          const img = document.createElement("img");
+          img.src = p.imagen;
+          img.alt = "Imagen de la pregunta " + p.orden;
+          figura.appendChild(img);
+          grupo.appendChild(figura);
+        }
+
         p.opciones.forEach((o) => {
           const etiqueta = document.createElement("label");
           etiqueta.className = "opcion";
@@ -270,12 +283,17 @@
     }
 
     // ---------- Vista 2: resultado ----------
-    function filaDetalle(r) {
+    function filaDetalle(r, indice) {
+      // Busca la pregunta del caso para poder mostrar la letra y el texto de cada opción
+      const pregunta = casoActual.preguntas.find((p) => p.id === r.pregunta_id);
+      const opcionPorId = (id) => (pregunta ? pregunta.opciones.find((o) => o.id === id) : null);
+      const textoOpcion = (o) => (o ? o.letra + ". " + o.texto : "Sin responder");
+
       const fila = document.createElement("div");
       fila.className = "detalle-item";
 
       const enunciado = document.createElement("p");
-      enunciado.textContent = r.enunciado;
+      enunciado.textContent = (indice + 1) + ". " + r.enunciado;
 
       const veredicto = document.createElement("p");
       veredicto.className = "estado-pregunta " + (r.es_correcta ? "es-correcta" : "es-incorrecta");
@@ -283,16 +301,29 @@
 
       fila.append(enunciado, veredicto);
 
-      // Si falló, explica por qué su opción no era; siempre muestra la razón de la correcta
-      if (!r.es_correcta && r.retroalimentacion_elegida) {
+      const elegida = opcionPorId(r.opcion_elegida_id);
+      const correcta = opcionPorId(r.opcion_correcta_id);
+
+      // Si falló: qué eligió y por qué esa opción no era
+      if (!r.es_correcta) {
         const p = document.createElement("p");
-        p.textContent = "Tu respuesta: " + r.retroalimentacion_elegida;
+        p.textContent = "Tu respuesta: " + textoOpcion(elegida);
         fila.appendChild(p);
+        if (r.retroalimentacion_elegida) {
+          const por = document.createElement("p");
+          por.textContent = "Por qué no es correcta: " + r.retroalimentacion_elegida;
+          fila.appendChild(por);
+        }
       }
+
+      // Siempre: la respuesta correcta y la razón
+      const resp = document.createElement("p");
+      resp.textContent = "Respuesta correcta: " + textoOpcion(correcta);
+      fila.appendChild(resp);
       if (r.retroalimentacion_correcta) {
-        const p = document.createElement("p");
-        p.textContent = "La correcta: " + r.retroalimentacion_correcta;
-        fila.appendChild(p);
+        const por = document.createElement("p");
+        por.textContent = r.retroalimentacion_correcta;
+        fila.appendChild(por);
       }
       return fila;
     }
