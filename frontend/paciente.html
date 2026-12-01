@@ -6,6 +6,7 @@
   <title>VidaRenal · Paciente</title>
   <link rel="stylesheet" href="css/bulma.min.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/mejoras.css">
 
   <style>
     /* Estilos propios de la página de Paciente */
@@ -72,13 +73,27 @@
       <div class="columns is-variable is-8">
         <div class="column is-4">
           <!-- Retrato del paciente. Para usar una foto: reemplaza el <svg> por <img src="img/paciente.jpg" alt="Paciente"> -->
-          <figure class="marco-imagen retrato">
-            <svg viewBox="0 0 320 400" role="img" aria-label="Silueta del paciente">
-              <rect width="320" height="400" fill="#e5ddd0"/>
-              <circle cx="160" cy="150" r="62" fill="#fbf6f0"/>
-              <path d="M44 400 C44 300 100 250 160 250 C220 250 276 300 276 400 Z" fill="#fbf6f0"/>
-              <path d="M104 400 L160 316 L216 400" fill="none" stroke="#c4512a" stroke-width="6" stroke-linejoin="round"/>
+          <figure class="tarjeta-paciente">
+            <svg viewBox="0 0 320 380" role="img" aria-label="Retrato ilustrado del paciente">
+              <defs>
+                <linearGradient id="fp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3d6"/><stop offset="1" stop-color="#e3cdb8"/></linearGradient>
+                <linearGradient id="bata" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e5ddd0"/></linearGradient>
+              </defs>
+              <rect width="320" height="380" fill="url(#fp)"/>
+              <circle cx="260" cy="70" r="90" fill="#fff" opacity=".35"/><circle cx="40" cy="330" r="70" fill="#c4512a" opacity=".12"/>
+              <path d="M40 380 C40 300 96 262 160 262 C224 262 280 300 280 380 Z" fill="url(#bata)"/>
+              <path d="M126 268 L160 330 L194 268" fill="#c4512a"/>
+              <rect x="146" y="222" width="28" height="48" rx="12" fill="#e0b08c"/>
+              <ellipse cx="160" cy="160" rx="58" ry="68" fill="#efc29b"/>
+              <path d="M102 150 C100 96 140 82 164 84 C204 86 224 112 218 152 C206 128 190 116 160 116 C130 116 112 128 102 150 Z" fill="#b9b2a8"/>
+              <ellipse cx="104" cy="164" rx="8" ry="14" fill="#e0b08c"/><ellipse cx="216" cy="164" rx="8" ry="14" fill="#e0b08c"/>
+              <circle cx="140" cy="164" r="5" fill="#1e2a38"/><circle cx="180" cy="164" r="5" fill="#1e2a38"/>
+              <path d="M126 150 Q140 142 152 150 M168 150 Q180 142 194 150" fill="none" stroke="#8a8378" stroke-width="4" stroke-linecap="round"/>
+              <path d="M146 206 Q160 214 174 206" fill="none" stroke="#a65a3c" stroke-width="4" stroke-linecap="round"/>
+              <rect x="206" y="300" width="50" height="26" rx="4" fill="#fff" stroke="#c4512a" stroke-width="2"/><path d="M214 313 H248" stroke="#c4512a" stroke-width="3" stroke-linecap="round"/>
+              <path class="ecg" d="M0 360 H90 L106 336 L124 376 L140 346 L152 360 H320" fill="none" stroke="#c4512a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
+            <figcaption><span>Paciente simulado</span><span class="vivo">● Signos vitales</span></figcaption>
           </figure>
         </div>
 
@@ -169,5 +184,7 @@
 
     cargarCaso();
   </script>
+  <script src="js/casos_en.js"></script>
+  <script src="js/ajustes.js"></script>
 </body>
 </html>

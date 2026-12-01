@@ -6,6 +6,7 @@
   <title>VidaRenal · Simulador de casos clínicos</title>
   <link rel="stylesheet" href="css/bulma.min.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/mejoras.css">
 
   <style>
     /* Estilos propios de la página de Inicio */
@@ -100,22 +101,55 @@
           </div>
 
           <div class="column is-6">
-            <!-- Ilustración principal. Para usar una foto: reemplaza el <svg> por <img src="img/portada.jpg" alt="..."> -->
-            <figure class="marco-imagen">
-              <svg viewBox="0 0 480 360" role="img" aria-label="Ilustración de un riñón con sus vasos sanguíneos">
-                <rect width="480" height="360" fill="#e5ddd0"/>
-                <circle cx="258" cy="180" r="152" fill="#fbf6f0"/>
+            <figure class="rinon-flotante">
+              <svg class="rinon-svg" viewBox="0 0 480 360" role="img" aria-label="Corte anatómico de un riñón: pulsa una zona para conocerla">
+                <defs>
+                  <radialGradient id="cor" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#c2493a"/><stop offset=".5" stop-color="#8f2a24"/><stop offset="1" stop-color="#541413"/></radialGradient>
+                  <radialGradient id="gra" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#f6e6a8"/><stop offset="1" stop-color="#d9b45a"/></radialGradient>
+                  <filter id="humedo" x="-5%" y="-5%" width="110%" height="110%">
+                    <feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="3" seed="6" result="r"/>
+                    <feSpecularLighting in="r" surfaceScale="5" specularConstant=".85" specularExponent="24" lighting-color="#ffe3d3" result="s"><fePointLight x="190" y="10" z="150"/></feSpecularLighting>
+                    <feComposite in="s" in2="SourceAlpha" operator="in" result="sc"/>
+                    <feComposite in="SourceGraphic" in2="sc" operator="arithmetic" k1="0" k2="1" k3=".85" k4="0"/>
+                  </filter>
+                  <filter id="sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#3a0d0a" flood-opacity=".4"/></filter>
+                </defs>
+                <circle cx="280" cy="180" r="165" fill="#f6e3d6"/>
+                <!-- glándula suprarrenal y grasa perirrenal -->
+                <path d="M296 40 C312 12 352 14 366 38 C346 46 318 50 296 40 Z" fill="url(#gra)" stroke="#c9a24a" stroke-width="2"/>
+                <path d="M300 30 C372 28 432 90 432 176 C432 270 374 336 298 334 C246 332 218 300 228 266 C234 246 222 234 204 220 C176 200 180 162 208 144 C228 130 240 118 238 92 C236 56 262 32 300 30 Z" fill="url(#gra)" opacity=".7"/>
                 <!-- uréter -->
-                <path d="M222 238 C206 270 214 300 236 330" fill="none" stroke="#e3b040" stroke-width="9" stroke-linecap="round"/>
-                <!-- vasos del hilio -->
-                <path d="M206 168 C170 160 140 130 96 128" fill="none" stroke="#1e2a38" stroke-width="7" stroke-linecap="round"/>
-                <path d="M208 196 C168 204 136 232 92 236" fill="none" stroke="#1e2a38" stroke-width="7" stroke-linecap="round" opacity=".55"/>
-                <!-- riñón -->
-                <path d="M262 62 C340 52 394 112 390 184 C386 256 334 304 268 298 C236 294 218 270 226 244 C233 222 214 210 198 198 C176 181 178 154 200 136 C220 120 244 112 244 92 C244 76 250 64 262 62 Z" fill="#c4512a"/>
-                <!-- corteza y médula -->
-                <path d="M262 92 C318 86 358 128 354 184 C350 238 314 270 272 266" fill="none" stroke="#fbf6f0" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-                <path d="M286 140 C312 146 324 170 318 196" fill="none" stroke="#fbf6f0" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+                <path d="M262 224 C240 252 232 294 246 342" fill="none" stroke="#c98a78" stroke-width="13" stroke-linecap="round"/>
+                <path d="M262 224 C240 252 232 294 246 342" fill="none" stroke="#f0c3b2" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+                <!-- vasos -->
+                <path d="M214 172 C176 162 146 132 94 126" fill="none" stroke="#7a1612" stroke-width="12" stroke-linecap="round"/>
+                <path class="flujo" d="M214 172 C176 162 146 132 94 126" fill="none" stroke="#e0483a" stroke-width="5" stroke-linecap="round"/>
+                <path d="M216 198 C176 210 140 238 90 242" fill="none" stroke="#26385f" stroke-width="12" stroke-linecap="round"/>
+                <path class="flujo" d="M216 198 C176 210 140 238 90 242" fill="none" stroke="#6f8cc4" stroke-width="5" stroke-linecap="round" style="animation-direction:reverse"/>
+                <!-- riñón en corte coronal -->
+                <g class="rinon-cuerpo" filter="url(#sombra)">
+                  <g filter="url(#humedo)">
+                    <path d="M300 38 C372 36 420 96 420 176 C420 262 368 324 298 322 C256 320 232 296 240 266 C246 244 232 230 214 216 C190 198 192 166 216 150 C238 136 252 120 250 92 C248 62 268 40 300 38 Z" fill="url(#cor)"/>
+                  </g>
+                  <g fill="#6b1c19" stroke="#6b1c19" stroke-width="9" stroke-linejoin="round">
+                    <path d="M314 86 L364 112 L338 146 Z"/><path d="M396 152 L396 224 L354 190 Z"/><path d="M324 300 L376 270 L342 246 Z"/><path d="M274 98 L312 84 L306 130 Z"/>
+                  </g>
+                  <g fill="none" stroke="#f2cdb0" stroke-width="9" stroke-linecap="round">
+                    <path d="M298 172 C318 152 336 138 348 128"/><path d="M304 190 C330 190 348 190 360 192"/><path d="M296 212 C314 230 328 244 338 258"/><path d="M280 162 C288 140 298 120 306 108"/>
+                  </g>
+                  <path d="M252 178 C270 158 300 166 306 188 C310 206 292 226 270 226 C248 224 238 198 252 178 Z" fill="#f2cdb0"/>
+                  <path d="M296 50 C352 50 396 92 408 150" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".3"/>
+                </g>
+                <g id="zonas">
+                  <path class="zona" data-n="Corteza renal" data-t="Capa externa donde están los glomérulos. En la nefropatía hipertensiva la presión elevada daña glomérulos y arteriolas y produce esclerosis y fibrosis." d="M300 38 C372 36 420 96 420 176 C420 262 368 324 298 322"/>
+                  <path class="zona" data-n="Médula renal" data-t="Pirámides renales con los túbulos que concentran la orina. Su daño isquémico reduce la capacidad de concentración y favorece la nicturia." d="M314 86 L364 112 L338 146 Z M396 152 L396 224 L354 190 Z M324 300 L376 270 L342 246 Z M274 98 L312 84 L306 130 Z"/>
+                  <path class="zona" data-n="Pelvis renal" data-t="Cavidad que recoge la orina de los cálices y la conduce al uréter. En la ecografía no debe haber hidronefrosis, quistes ni asimetría entre ambos riñones." d="M252 178 C270 158 300 166 306 188 C310 206 292 226 270 226 C248 224 238 198 252 178 Z"/>
+                  <path class="zona" data-n="Arteria renal" data-t="Lleva la sangre al riñón. Una estenosis de la arteria renal causa hipertensión secundaria, asimetría renal y a veces un soplo abdominal." d="M214 172 C176 162 146 132 94 126"/>
+                  <path class="zona" data-n="Uréter" data-t="Conduce la orina del riñón a la vejiga. Su obstrucción causa hidronefrosis, un hallazgo que no corresponde a la nefropatía hipertensiva." d="M262 224 C240 252 232 294 246 342"/>
+                </g>
+                <circle class="punto" cx="410" cy="176" r="6"/><circle class="punto" cx="378" cy="190" r="6"/><circle class="punto" cx="278" cy="194" r="6"/><circle class="punto" cx="140" cy="146" r="6"/><circle class="punto" cx="240" cy="296" r="6"/>
               </svg>
+              <div class="info-rinon" id="info-rinon" aria-live="polite"><strong>Explora el riñón</strong>Toca una zona (corteza, médula, pelvis, arteria o uréter) para ver qué papel tiene en la nefropatía hipertensiva.</div>
             </figure>
           </div>
         </div>
@@ -155,6 +189,22 @@
   <script>
     // "Empezar" arranca un caso desde cero
     document.getElementById("btn-empezar").addEventListener("click", Api.reiniciarSesion);
+
+    // Riñón interactivo: muestra la información de la zona tocada
+    const info = document.getElementById("info-rinon");
+    document.querySelectorAll(".zona").forEach((z) => {
+      const mostrar = () => {
+        document.querySelectorAll(".zona").forEach((o) => o.classList.remove("activa"));
+        z.classList.add("activa");
+        info.replaceChildren();
+        const t = document.createElement("strong");
+        t.textContent = z.dataset.n;
+        info.append(t, z.dataset.t);
+      };
+      z.addEventListener("click", mostrar);
+      z.addEventListener("mouseenter", mostrar);
+    });
   </script>
+  <script src="js/ajustes.js"></script>
 </body>
 </html>
