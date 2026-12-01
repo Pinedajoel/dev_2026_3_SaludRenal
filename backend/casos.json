@@ -2,11 +2,11 @@
   {
     "titulo": "Hombre de 58 años en revisión de rutina con fatiga leve e hipertensión de larga evolución",
     "descripcion_clinica": "Hombre de 58 años que acude a consulta para una revisión de rutina. Refiere fatiga leve y ocasional en los últimos 6 meses. Niega dolor torácico, disnea, cefalea o cambios en el volumen urinario.",
-    "antecedentes": "Hipertensión arterial sistémica diagnosticada hace 14 años, con mal apego al tratamiento farmacológico (actualmente toma amlodipino 5 mg al día de forma intermitente). Niega diabetes mellitus, uso crónico de analgésicos (AINEs) y antecedentes familiares de enfermedad renal.",
+    "antecedentes": "Heredofamiliares: sin enfermedad renal conocida; madre con hipertensión. Patológicos: hipertensión arterial sistémica diagnosticada hace 14 años, con mal apego al tratamiento; niega diabetes mellitus y uso crónico de AINEs. No patológicos: sedentario, dieta con alto contenido de sodio, no fuma, alcohol ocasional. Medicamentos: amlodipino 5 mg al día, de forma intermitente.",
     "signos_sintomas": "PA 162/96 mmHg (brazo derecho, sentado). FC 74 lpm. Fondo de ojo: cruces arteriovenosos patológicos y manchas algodonosas. Cardiopulmonar: ápex desplazado 1 cm a la izquierda de la línea medioclavicular y cuarto ruido cardíaco (S4). Extremidades: edema leve de miembros inferiores (1+), bilateral y simétrico.",
     "dificultad": 2,
     "explicacion": "La nefropatía hipertensiva produce típicamente un daño crónico, lento y simétrico en ambos riñones, con tamaño renal normal o simétricamente disminuido. Una asimetría renal significativa (más de 1.5 cm de diferencia entre ambos riñones) sugiere una causa renovascular, específicamente estenosis de la arteria renal, que causa atrofia solo del riñón afectado.",
-    "prevencion": null,
+    "prevencion": "Control estricto de la presión arterial con buen apego al tratamiento, restricción de sodio, actividad física, evitar AINEs y vigilancia periódica de creatinina y relación albúmina/creatinina.",
     "examenes": [
       {
         "nombre": "Creatinina sérica",
@@ -17,6 +17,11 @@
         "nombre": "Nitrógeno ureico en sangre (BUN)",
         "imagen": null,
         "resultado": "32 mg/dL"
+      },
+      {
+        "nombre": "TFGe (CKD-EPI 2021)",
+        "imagen": null,
+        "resultado": "≈ 43 mL/min/1.73 m²"
       },
       {
         "nombre": "Electrolitos séricos",
@@ -61,7 +66,7 @@
             "letra": "C",
             "texto": "Cruces arteriovenosos patológicos y manchas algodonosas en el fondo de ojo.",
             "es_correcta": false,
-            "retroalimentacion": "Esta opción sugiere hallazgos de una retinopatía hipertensiva grado II, un daño clásico por hipertensión de larga duración en la retina."
+            "retroalimentacion": "Los cruces arteriovenosos patológicos corresponden a una retinopatía hipertensiva grado II y las manchas algodonosas a un grado III de la clasificación de Keith-Wagener-Barker. Ambos son daño clásico a órgano blanco por hipertensión de larga evolución, y no ayudan a distinguir la nefroesclerosis de otra causa de enfermedad renal crónica."
           },
           {
             "letra": "D",
@@ -70,17 +75,216 @@
             "retroalimentacion": "Esta opción describe un sedimento benigno. Los cilindros hialinos son inespecíficos y comunes en orinas concentradas o tras el ejercicio."
           }
         ]
+      },
+      {
+        "orden": 2,
+        "enunciado": "Con una TFGe estimada de 43 mL/min/1.73 m² y una relación albúmina/creatinina de 180 mg/g, ¿cuál es la clasificación de enfermedad renal crónica de este paciente?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "G2 A1",
+            "es_correcta": false,
+            "retroalimentacion": "Una TFGe de 60-89 con albuminuria <30 mg/g sería G2 A1. La TFGe de este paciente es menor de 45 y su albuminuria excede los 30 mg/g."
+          },
+          {
+            "letra": "B",
+            "texto": "G3a A2",
+            "es_correcta": false,
+            "retroalimentacion": "G3a corresponde a una TFGe de 45-59. La TFGe de este paciente (≈43) se ubica en el rango inferior."
+          },
+          {
+            "letra": "C",
+            "texto": "G3b A2",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! Una TFGe de 30-44 corresponde a G3b y una relación albúmina/creatinina de 30-300 mg/g corresponde a A2 (albuminuria moderadamente elevada)."
+          },
+          {
+            "letra": "D",
+            "texto": "G4 A3",
+            "es_correcta": false,
+            "retroalimentacion": "G4 requiere una TFGe de 15-29 y A3 una albuminuria mayor de 300 mg/g. Ninguno de los dos criterios se cumple."
+          }
+        ]
+      },
+      {
+        "orden": 3,
+        "enunciado": "¿Cuál es la conducta inicial más adecuada para este paciente?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Realizar una biopsia renal de inmediato",
+            "es_correcta": false,
+            "retroalimentacion": "Con antecedente de hipertensión de larga evolución, daño a órgano blanco, sedimento inactivo y riñones pequeños simétricos, el diagnóstico es clínico. La biopsia se reserva para datos atípicos."
+          },
+          {
+            "letra": "B",
+            "texto": "Optimizar el control de la presión arterial con un IECA o ARA II, reforzar el apego y restringir el sodio",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! Los IECA/ARA II reducen la presión intraglomerular y la albuminuria, y el control estricto de la presión arterial, el apego y la restricción de sodio son la base del manejo para frenar la progresión."
+          },
+          {
+            "letra": "C",
+            "texto": "Iniciar terapia de reemplazo renal",
+            "es_correcta": false,
+            "retroalimentacion": "La terapia de reemplazo renal se considera en estadios avanzados (G5) o con complicaciones urémicas, no en G3b."
+          },
+          {
+            "letra": "D",
+            "texto": "Suspender los antihipertensivos para evitar una mayor caída de la TFG",
+            "es_correcta": false,
+            "retroalimentacion": "Suspender el tratamiento empeora el daño renal y cardiovascular. El control de la presión arterial es el pilar para enlentecer la progresión."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Hombre de 53 años con cefalea, visión borrosa, confusión y oliguria de 24 horas",
+    "descripcion_clinica": "Hombre de 53 años llevado a urgencias por su esposa por un cuadro de un día de evolución con cefalea, visión borrosa y confusión. Su esposa refiere que no ha orinado en las últimas 24 horas.",
+    "antecedentes": "Heredofamiliares: padre con hipertensión arterial. Patológicos: hipertensión arterial de años de evolución sin seguimiento médico regular, según refiere su esposa. No patológicos: tabaquismo activo, dieta rica en sodio y alimentos procesados. Medicamentos: ninguno de forma regular.",
+    "signos_sintomas": "Cefalea, visión borrosa, confusión y ausencia de diuresis en las últimas 24 horas.",
+    "dificultad": 2,
+    "explicacion": "Los aumentos agudos y graves de la presión arterial (emergencia hipertensiva) producen arterioloesclerosis hiperplásica: engrosamiento concéntrico de la pared arteriolar en «capas de cebolla» (onion-skin), con daño isquémico en órganos blanco como una lesión renal aguda. La hipertensión crónica, en cambio, produce arterioloesclerosis hialina.",
+    "prevencion": "Tratamiento antihipertensivo continuo con control de la presión arterial, identificación temprana de la hipertensión no controlada y vigilancia de síntomas de alarma (cefalea intensa, alteraciones visuales, oliguria).",
+    "examenes": [
+      {
+        "nombre": "Creatinina sérica",
+        "imagen": null,
+        "resultado": "4.6 mg/dL"
+      },
+      {
+        "nombre": "BUN",
+        "imagen": null,
+        "resultado": "78 mg/dL"
+      },
+      {
+        "nombre": "Potasio sérico",
+        "imagen": null,
+        "resultado": "5.8 mEq/L"
+      },
+      {
+        "nombre": "Examen general de orina",
+        "imagen": null,
+        "resultado": "Proteinuria 2+; hematuria microscópica; sin cilindros celulares"
+      },
+      {
+        "nombre": "Fondo de ojo",
+        "imagen": null,
+        "resultado": "Papiledema, hemorragias en llama y manchas algodonosas"
+      }
+    ],
+    "preguntas": [
+      {
+        "orden": 1,
+        "enunciado": "A pesar de las medidas terapéuticas adecuadas, el paciente fallece poco después de su ingreso hospitalario. Se muestra una fotomicrografía de una sección del riñón obtenida durante la autopsia. ¿Cuál de las siguientes opciones explica con mayor probabilidad los hallazgos señalados por la flecha?",
+        "imagen": "img/caso2_biopsia.jpg",
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Aneurisma micótico",
+            "es_correcta": false,
+            "retroalimentacion": "El aneurisma micótico es una dilatación focal de una arteria por infección de su pared, típicamente secundaria a endocarditis infecciosa con émbolos sépticos. No produce el engrosamiento concéntrico laminar de una arteriola, y el paciente no tiene datos de infección."
+          },
+          {
+            "letra": "B",
+            "texto": "Hipertensión arterial grave",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! Este paciente presenta oliguria de inicio agudo, cefalea, visión borrosa y confusión, por lo que lo más probable es que haya desarrollado una emergencia hipertensiva. Los aumentos agudos de la presión arterial pueden provocar arterioloesclerosis hiperplásica. Por otro lado, la hipertensión crónica puede ocasionar arterioloesclerosis hialina, caracterizada por el depósito de material eosinofílico homogéneo en la pared de los vasos sanguíneos y cambios escleróticos en el parénquima renal, como el encogimiento de los glomérulos y la fibrosis periglomerular. Punto clave: la hipertensión arterial grave causa arterioloesclerosis hiperplásica, con engrosamiento concéntrico de las paredes de las arteriolas y aspecto de capas de cebolla («onion-skin»). Este cambio provoca daño isquémico en órganos blanco, como una lesión renal aguda."
+          },
+          {
+            "letra": "C",
+            "texto": "Hiperglucemia crónica",
+            "es_correcta": false,
+            "retroalimentacion": "La hiperglucemia crónica produce arterioloesclerosis hialina (afecta arteriolas aferente y eferente) y nefropatía diabética con glomeruloesclerosis nodular. Es un proceso de evolución crónica, no un cuadro agudo de un día, y no genera el aspecto de «capas de cebolla»."
+          },
+          {
+            "letra": "D",
+            "texto": "Vasculitis necrosante",
+            "es_correcta": false,
+            "retroalimentacion": "La vasculitis necrosante se caracteriza por necrosis fibrinoide e infiltrado inflamatorio transmural de la pared vascular, con datos sistémicos (fiebre, lesiones cutáneas, sedimento activo). La imagen muestra engrosamiento concéntrico laminar, no inflamación necrosante."
+          },
+          {
+            "letra": "E",
+            "texto": "Ruptura de una placa aterosclerótica",
+            "es_correcta": false,
+            "retroalimentacion": "La ruptura de una placa aterosclerótica afecta arterias de mediano y gran calibre y causa trombosis o ateroembolismo (cristales de colesterol). No explica el engrosamiento concéntrico de una arteriola."
+          }
+        ]
+      },
+      {
+        "orden": 2,
+        "enunciado": "¿Cuál es el manejo inicial más adecuado de la emergencia hipertensiva con daño a órgano blanco?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Nifedipino sublingual para normalizar la presión en minutos",
+            "es_correcta": false,
+            "retroalimentacion": "La caída brusca de la presión puede provocar isquemia cerebral, renal y miocárdica. Se evita el nifedipino sublingual."
+          },
+          {
+            "letra": "B",
+            "texto": "Antihipertensivo intravenoso titulable en cuidados intensivos, con reducción gradual de la presión arterial media (no más de 25% en la primera hora)",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! Se usan fármacos intravenosos titulables (labetalol, nicardipino, nitroprusiato) con monitoreo continuo y reducción controlada para no comprometer la perfusión de los órganos."
+          },
+          {
+            "letra": "C",
+            "texto": "Antihipertensivo oral y egreso con cita de control",
+            "es_correcta": false,
+            "retroalimentacion": "Una emergencia hipertensiva con encefalopatía y daño renal agudo requiere hospitalización y tratamiento intravenoso."
+          },
+          {
+            "letra": "D",
+            "texto": "Solo diurético intravenoso en dosis altas",
+            "es_correcta": false,
+            "retroalimentacion": "Un diurético por sí solo no controla la presión arterial y puede empeorar la hipoperfusión en un paciente con lesión renal aguda."
+          }
+        ]
+      },
+      {
+        "orden": 3,
+        "enunciado": "¿Cuál de los siguientes hallazgos en el fondo de ojo es el característico de una retinopatía hipertensiva grado IV, asociada a emergencia hipertensiva?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Estrechamiento arteriolar leve",
+            "es_correcta": false,
+            "retroalimentacion": "Corresponde a una retinopatía hipertensiva grado I."
+          },
+          {
+            "letra": "B",
+            "texto": "Cruces arteriovenosos patológicos aislados",
+            "es_correcta": false,
+            "retroalimentacion": "Corresponden a un grado II, daño de hipertensión sostenida, sin implicar por sí solos una emergencia."
+          },
+          {
+            "letra": "C",
+            "texto": "Papiledema",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! El edema de papila es el signo característico del grado IV y indica hipertensión maligna con daño a órgano blanco."
+          },
+          {
+            "letra": "D",
+            "texto": "Drusas del nervio óptico",
+            "es_correcta": false,
+            "retroalimentacion": "Las drusas son depósitos del nervio óptico no relacionados con la hipertensión."
+          }
+        ]
       }
     ]
   },
   {
     "titulo": "Hombre de 62 años con edema de miembros inferiores y enfermedad renal",
     "descripcion_clinica": "Hombre de 62 años que acude al médico por fatiga e hinchazón de las extremidades inferiores desde hace 3 semanas.",
-    "antecedentes": "Hace un año presentó estenosis del 85% en la arteria descendente anterior izquierda y recibió 2 stents. Hepatitis C diagnosticada hace 5 años. Diabetes mellitus tipo 2 e hipertensión arterial. Medicamentos: aspirina, metformina y ramipril. No fuma ni consume alcohol.",
+    "antecedentes": "Heredofamiliares: sin datos relevantes. Patológicos: estenosis del 85% de la arteria descendente anterior izquierda hace un año con colocación de 2 stents; hepatitis C diagnosticada hace 5 años; diabetes mellitus tipo 2 e hipertensión arterial. No patológicos: no fuma ni consume alcohol. Medicamentos: aspirina, metformina y ramipril.",
     "signos_sintomas": "Edema pretibial bilateral 2+. El resto de la exploración sin alteraciones. Temperatura 37 °C, FC 92 lpm, PA 155/95 mmHg.",
     "dificultad": 3,
     "explicacion": "La nefroesclerosis hipertensiva es el resultado de una lesión vascular renal secundaria a hipertensión arterial de larga evolución. La esclerosis de los penachos capilares y la arterioloesclerosis hialina de la biopsia reflejan el daño crónico por aumento de la presión hidrostática capilar glomerular y por la isquemia debida al estrechamiento progresivo de las arteriolas renales. Suele haber elevación de BUN y creatinina, proteinuria (primero microalbuminuria y luego macroalbuminuria) y riñones pequeños y atróficos en la ecografía.",
-    "prevencion": null,
+    "prevencion": "Control estricto de la presión arterial y de la glucemia, uso de IECA/ARA II con vigilancia de creatinina y potasio, restricción de sodio, control de factores de riesgo cardiovascular y seguimiento nefrológico periódico.",
     "examenes": [
       {
         "nombre": "Biometría hemática",
@@ -96,6 +300,11 @@
         "nombre": "Función renal (BUN y creatinina)",
         "imagen": null,
         "resultado": "Nitrógeno ureico 60 mg/dL; creatinina 3.9 mg/dL"
+      },
+      {
+        "nombre": "TFGe (CKD-EPI 2021)",
+        "imagen": null,
+        "resultado": "≈ 17 mL/min/1.73 m²"
       },
       {
         "nombre": "Glucosa y hemoglobina glicosilada (HbA1c)",
@@ -161,17 +370,216 @@
             "retroalimentacion": "Es una posible causa de enfermedad renal crónica e hipertensión secundaria, y este paciente tiene varios factores de riesgo. Sin embargo, suele haber un soplo en el flanco o el abdomen, que aquí está ausente, y los hallazgos de la biopsia sugieren otro mecanismo."
           }
         ]
+      },
+      {
+        "orden": 2,
+        "enunciado": "Con una creatinina de 3.9 mg/dL y una TFGe estimada de 17 mL/min/1.73 m², ¿en qué estadio de enfermedad renal crónica se encuentra este paciente?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "G3a",
+            "es_correcta": false,
+            "retroalimentacion": "G3a corresponde a una TFGe de 45-59 mL/min/1.73 m²."
+          },
+          {
+            "letra": "B",
+            "texto": "G3b",
+            "es_correcta": false,
+            "retroalimentacion": "G3b corresponde a una TFGe de 30-44 mL/min/1.73 m²."
+          },
+          {
+            "letra": "C",
+            "texto": "G4",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! Una TFGe de 15-29 mL/min/1.73 m² es G4, estadio en el que los síntomas como fatiga, edema, anemia e hiperpotasemia suelen hacerse evidentes."
+          },
+          {
+            "letra": "D",
+            "texto": "G5",
+            "es_correcta": false,
+            "retroalimentacion": "G5 se define por una TFGe menor de 15 mL/min/1.73 m² o por el uso de diálisis."
+          }
+        ]
+      },
+      {
+        "orden": 3,
+        "enunciado": "¿Qué ajuste del tratamiento farmacológico es prioritario en este paciente?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Suspender la aspirina por riesgo de sangrado urémico",
+            "es_correcta": false,
+            "retroalimentacion": "El paciente tiene stents coronarios y la aspirina es prevención secundaria. No se suspende por el estadio renal."
+          },
+          {
+            "letra": "B",
+            "texto": "Suspender la metformina",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! Con una TFGe menor de 30 mL/min/1.73 m² la metformina está contraindicada por el riesgo de acidosis láctica."
+          },
+          {
+            "letra": "C",
+            "texto": "Aumentar el ramipril a la dosis máxima sin control de laboratorio",
+            "es_correcta": false,
+            "retroalimentacion": "El potasio es 5.2 mEq/L y la función renal está muy reducida. Los IECA requieren vigilancia estrecha de creatinina y potasio antes de aumentar la dosis."
+          },
+          {
+            "letra": "D",
+            "texto": "Iniciar un AINE para el edema y la fatiga",
+            "es_correcta": false,
+            "retroalimentacion": "Los AINEs reducen la perfusión renal y empeoran la función renal; están contraindicados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Hombre de 67 años con fatiga, entumecimiento en ambos pies, náuseas y asterixis",
+    "descripcion_clinica": "Hombre de 67 años que acude a su médico de familia por un cuadro de 4 meses de evolución con fatiga progresiva, debilidad y entumecimiento en ambos pies. Más recientemente ha presentado náuseas intermitentes y pérdida de apetito.",
+    "antecedentes": "Heredofamiliares: padre con diabetes mellitus tipo 2. Patológicos: hipertensión arterial y diabetes mellitus tipo 2 con más de 10 años de evolución; dificultades para seguir su régimen farmacológico. No patológicos: extabaquismo, dieta no controlada. Medicamentos: ramipril y metformina.",
+    "signos_sintomas": "FC 80 lpm, PA 145/84 mmHg. Palidez conjuntival. Al extender las manos se aprecia temblor aleteante (asterixis).",
+    "dificultad": 3,
+    "explicacion": "El cuadro es compatible con enfermedad renal crónica avanzada con síndrome urémico (asterixis, náuseas, anorexia, anemia y neuropatía). Cuando la ecografía muestra atrofia renal asimétrica en un paciente con hipertensión y factores de riesgo aterosclerótico, la causa más probable es la estenosis aterosclerótica de la arteria renal, que se acompaña de hipertensión secundaria, diferencia de tamaño entre ambos riñones y un soplo abdominal. Las masas renales y suprarrenales se manifiestan en imagen como lesiones y no como atrofia.",
+    "prevencion": "Control de la presión arterial y de la glucemia, manejo del riesgo cardiovascular (estatinas, antiagregantes, abandono del tabaco), adherencia al tratamiento y vigilancia de la función renal y del potasio al usar IECA.",
+    "examenes": [
+      {
+        "nombre": "Química sanguínea (creatinina y BUN)",
+        "imagen": null,
+        "resultado": "Creatinina 5.8 mg/dL; BUN 92 mg/dL"
+      },
+      {
+        "nombre": "TFGe (CKD-EPI 2021)",
+        "imagen": null,
+        "resultado": "≈ 10 mL/min/1.73 m²"
+      },
+      {
+        "nombre": "Electrolitos séricos",
+        "imagen": null,
+        "resultado": "Potasio 5.4 mEq/L; sodio 138 mEq/L; bicarbonato 16 mmol/L"
+      },
+      {
+        "nombre": "Biometría hemática",
+        "imagen": null,
+        "resultado": "Hemoglobina 8.9 g/dL"
+      },
+      {
+        "nombre": "Ecografía renal",
+        "imagen": null,
+        "resultado": "Riñón izquierdo atrófico (8.0 cm) con riñón derecho de 11.2 cm; diferencia de tamaño significativa entre ambos riñones"
+      }
+    ],
+    "preguntas": [
+      {
+        "orden": 1,
+        "enunciado": "Con los análisis séricos y la ecografía renal que muestra atrofia de un riñón, ¿cuál de los siguientes hallazgos adicionales es más probable en este paciente?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Elevación de metanefrinas",
+            "es_correcta": false,
+            "retroalimentacion": "Las metanefrinas elevadas en orina son diagnósticas de feocromocitoma, que puede causar hipertensión y cefaleas. En imagen se manifiesta como una lesión sólida o quística suprarrenal, no como atrofia renal."
+          },
+          {
+            "letra": "B",
+            "texto": "Soplo abdominal",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! La estenosis aterosclerótica de la arteria renal suele manifestarse con hipertensión secundaria, asimetría en el tamaño renal en la ecografía y un soplo abdominal en la exploración física."
+          },
+          {
+            "letra": "C",
+            "texto": "Policitemia",
+            "es_correcta": false,
+            "retroalimentacion": "La policitemia (por producción de eritropoyetina) y la hipertensión de reciente aparición (por producción de renina) pueden ser fenómenos paraneoplásicos del carcinoma de células renales. Este suele verse en imagen como una masa y no como atrofia renal; además, el paciente está anémico."
+          },
+          {
+            "letra": "D",
+            "texto": "Hematuria",
+            "es_correcta": false,
+            "retroalimentacion": "La hematuria con hipertensión de reciente aparición puede aparecer en el carcinoma de células renales o en el síndrome nefrítico. Ninguna de estas afecciones provoca atrofia renal."
+          },
+          {
+            "letra": "E",
+            "texto": "Varicocele",
+            "es_correcta": false,
+            "retroalimentacion": "El varicocele puede deberse a compresión del drenaje venoso testicular (por ejemplo, por un carcinoma de células renales). Este puede causar hipertensión por producción de renina, pero en imagen se manifiesta como una masa y no como atrofia renal."
+          }
+        ]
+      },
+      {
+        "orden": 2,
+        "enunciado": "Con una creatinina de 5.8 mg/dL y una TFGe estimada de 10 mL/min/1.73 m², ¿en qué estadio de enfermedad renal crónica se encuentra este paciente?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "G3b",
+            "es_correcta": false,
+            "retroalimentacion": "G3b corresponde a una TFGe de 30-44 mL/min/1.73 m²."
+          },
+          {
+            "letra": "B",
+            "texto": "G4",
+            "es_correcta": false,
+            "retroalimentacion": "G4 corresponde a una TFGe de 15-29 mL/min/1.73 m². La TFGe de este paciente es menor."
+          },
+          {
+            "letra": "C",
+            "texto": "G5",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! Una TFGe menor de 15 mL/min/1.73 m² es G5 (insuficiencia renal). El paciente además tiene síntomas urémicos."
+          },
+          {
+            "letra": "D",
+            "texto": "G2",
+            "es_correcta": false,
+            "retroalimentacion": "G2 corresponde a una TFGe de 60-89 y no explicaría un síndrome urémico."
+          }
+        ]
+      },
+      {
+        "orden": 3,
+        "enunciado": "La presencia de temblor aleteante (asterixis), náuseas y anorexia en este paciente indica un síndrome urémico. ¿Cuál es la conducta más adecuada?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Aumentar la dosis de metformina para controlar la glucemia",
+            "es_correcta": false,
+            "retroalimentacion": "La metformina está contraindicada con una TFGe menor de 30 mL/min/1.73 m² por el riesgo de acidosis láctica."
+          },
+          {
+            "letra": "B",
+            "texto": "Esperar y repetir los estudios en 6 meses",
+            "es_correcta": false,
+            "retroalimentacion": "Un síndrome urémico sintomático no permite esperar; requiere atención inmediata."
+          },
+          {
+            "letra": "C",
+            "texto": "Referir a nefrología de forma urgente para valorar el inicio de terapia de reemplazo renal",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! La asterixis es un signo de encefalopatía urémica y, junto con náuseas y anorexia, es una indicación para valorar diálisis en G5 sintomático."
+          },
+          {
+            "letra": "D",
+            "texto": "Realizar una biopsia renal antes de cualquier otra medida",
+            "es_correcta": false,
+            "retroalimentacion": "Con riñones atróficos y enfermedad avanzada la biopsia aporta poco y conlleva riesgo; lo prioritario es tratar el síndrome urémico."
+          }
+        ]
       }
     ]
   },
   {
     "titulo": "Hombre de 48 años con dolor en flanco derecho, hematuria y edema progresivo",
     "descripcion_clinica": "Hombre de 48 años que acude a urgencias por dolor repentino en el flanco derecho de 3 horas de evolución. También ha notado sangre en la orina. En las últimas dos semanas ha presentado hinchazón progresiva en las extremidades inferiores y un aumento de peso de 4 kg.",
-    "antecedentes": null,
+    "antecedentes": "Heredofamiliares: sin antecedentes de enfermedad renal ni trombosis. Patológicos: sin enfermedades crónicas conocidas. No patológicos: no fuma, alcohol ocasional. Medicamentos: ninguno.",
     "signos_sintomas": "Edema con fóvea (grado 2+) en ambas extremidades inferiores.",
     "dificultad": 2,
     "explicacion": "El síndrome nefrótico se caracteriza por una pérdida renal masiva de proteínas por daño en la barrera de filtración glomerular. La proteinuria no selectiva conlleva la pérdida de antitrombina III, lo que produce un estado de hipercoagulabilidad. La pérdida de albúmina reduce la presión oncótica y favorece el edema y el aumento de peso. La reducción del volumen intravascular aumenta el riesgo de eventos tromboembólicos, como la trombosis de la vena renal de este paciente.",
-    "prevencion": null,
+    "prevencion": "Tratar la causa del síndrome nefrótico, controlar la presión arterial con IECA/ARA II y valorar anticoagulación profiláctica según el riesgo trombótico (por ejemplo, con albúmina sérica muy baja), junto con restricción de sodio y manejo de la hiperlipidemia.",
     "examenes": [
       {
         "nombre": "Examen de orina con tira reactiva",
@@ -182,6 +590,21 @@
         "nombre": "Tomografía computarizada (TC) abdominal",
         "imagen": null,
         "resultado": "Riñón derecho agrandado con abundantes vasos colaterales y defecto de repleción en la vena renal derecha"
+      },
+      {
+        "nombre": "Albúmina sérica",
+        "imagen": null,
+        "resultado": "2.1 g/dL"
+      },
+      {
+        "nombre": "Creatinina sérica",
+        "imagen": null,
+        "resultado": "1.1 mg/dL"
+      },
+      {
+        "nombre": "Relación proteína/creatinina",
+        "imagen": null,
+        "resultado": "6.8 g/g"
       }
     ],
     "preguntas": [
@@ -194,13 +617,13 @@
             "letra": "A",
             "texto": "Factor V Leiden",
             "es_correcta": false,
-            "retroalimentacion": null
+            "retroalimentacion": "El factor V Leiden es una trombofilia hereditaria que predispone a trombosis venosa. Sin embargo, no explica la proteinuria masiva, el edema ni los cilindros grasos; el cuadro nefrótico apunta a una pérdida adquirida de anticoagulantes por la orina."
           },
           {
             "letra": "B",
             "texto": "Incremento de la síntesis de lipoproteínas",
             "es_correcta": false,
-            "retroalimentacion": null
+            "retroalimentacion": "En el síndrome nefrótico el hígado aumenta la síntesis de lipoproteínas, lo que explica la hiperlipidemia y los cilindros grasos. Pero este mecanismo no produce el estado de hipercoagulabilidad responsable de la trombosis de la vena renal."
           },
           {
             "letra": "C",
@@ -212,13 +635,75 @@
             "letra": "D",
             "texto": "Producción maligna de eritropoyetina",
             "es_correcta": false,
-            "retroalimentacion": null
+            "retroalimentacion": "La producción maligna de eritropoyetina se asocia con carcinoma de células renales y policitemia. La TC muestra un riñón agrandado con trombosis de la vena renal, sin masa descrita, y el cuadro de proteinuria 4+ con edema indica síndrome nefrótico."
           },
           {
             "letra": "E",
             "texto": "Anticuerpos antifosfolípidos",
             "es_correcta": false,
-            "retroalimentacion": null
+            "retroalimentacion": "Los anticuerpos antifosfolípidos pueden causar trombosis, incluida la venosa renal, pero requerirían datos de síndrome antifosfolípido o lupus (trombosis recurrentes, pérdidas gestacionales, citopenias). Con proteinuria masiva y edema, la pérdida de antitrombina III explica mejor el cuadro."
+          }
+        ]
+      },
+      {
+        "orden": 2,
+        "enunciado": "¿Cuál es el tratamiento inicial de la trombosis de la vena renal de este paciente?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Nefrectomía derecha",
+            "es_correcta": false,
+            "retroalimentacion": "La trombosis de la vena renal se maneja con tratamiento médico; la cirugía no es el tratamiento inicial."
+          },
+          {
+            "letra": "B",
+            "texto": "Aspirina como único tratamiento",
+            "es_correcta": false,
+            "retroalimentacion": "La aspirina no es suficiente para tratar una trombosis venosa establecida."
+          },
+          {
+            "letra": "C",
+            "texto": "Anticoagulación (heparina y luego un anticoagulante oral)",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! El tratamiento es la anticoagulación, que se mantiene mientras persista el síndrome nefrótico."
+          },
+          {
+            "letra": "D",
+            "texto": "Trombólisis sistémica de rutina",
+            "es_correcta": false,
+            "retroalimentacion": "La trombólisis se reserva para casos seleccionados con compromiso grave; no es el manejo inicial."
+          }
+        ]
+      },
+      {
+        "orden": 3,
+        "enunciado": "Para establecer la causa del síndrome nefrótico de este paciente, ¿qué estudio es el más útil?",
+        "imagen": null,
+        "opciones": [
+          {
+            "letra": "A",
+            "texto": "Biopsia renal",
+            "es_correcta": true,
+            "retroalimentacion": "¡Correcto! En el adulto con síndrome nefrótico la biopsia define la lesión glomerular subyacente (por ejemplo, nefropatía membranosa) y orienta el tratamiento."
+          },
+          {
+            "letra": "B",
+            "texto": "Repetir la tira reactiva de orina",
+            "es_correcta": false,
+            "retroalimentacion": "No aporta información sobre la lesión glomerular."
+          },
+          {
+            "letra": "C",
+            "texto": "Cistatina C sérica",
+            "es_correcta": false,
+            "retroalimentacion": "Estima la función renal, pero no identifica la causa del síndrome nefrótico."
+          },
+          {
+            "letra": "D",
+            "texto": "Gammagrafía renal",
+            "es_correcta": false,
+            "retroalimentacion": "Evalúa función y perfusión, pero no define la lesión glomerular."
           }
         ]
       }
