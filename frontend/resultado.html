@@ -3,130 +3,380 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VidaRenal</title>
+  <title>VidaRenal · Resultado</title>
   <link rel="stylesheet" href="css/bulma.min.css">
   <link rel="stylesheet" href="css/base.css">
+
   <style>
-    .circulo {
-      --p: 0;
-      --color: #3273dc;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      margin: 0 auto;
-      background: conic-gradient(var(--color) calc(var(--p) * 1%), #dbdbdb 0);
-      display: grid;
-      place-items: center;
+    /* Estilos propios de la página de Resultado */
+    .pregunta {
+      margin-bottom: 1.25rem;
     }
-    .circulo-interior {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: #fff;
-      display: grid;
-      place-items: center;
+
+    .pregunta legend {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
     }
-    .puntaje {
-      font-size: 2.6rem;
+
+    .opcion {
+      display: block;
+      padding: 0.45rem 0.75rem;
+      margin-bottom: 0.4rem;
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .opcion:hover {
+      border-color: var(--tinta);
+    }
+
+    .opcion input {
+      margin-right: 0.5rem;
+    }
+
+    .marcador {
+      width: 11rem;
+      height: 11rem;
+      border-radius: 50%;
+      background: var(--terracota);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .marcador.es-aprobado {
+      background: var(--verde);
+    }
+
+    .marcador-numero {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .marcador-texto {
       font-weight: 700;
     }
-    .box {
-      background-color: #dbeafe;
+
+    .veredicto {
+      border: 2px dashed var(--terracota);
+      border-radius: 6px;
+      background: var(--papel);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
     }
-    .title,
-    .subtitle,
-    .puntaje,
-    .box p,
-    #estado {
-      color: #000;
+
+    .veredicto.es-aprobado {
+      border-color: var(--verde);
+    }
+
+    .veredicto-titulo {
+      font-weight: 700;
+      color: var(--terracota);
+    }
+
+    .veredicto.es-aprobado .veredicto-titulo {
+      color: var(--verde);
+    }
+
+    .recuadro h2 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .detalle-pregunta {
+      margin-top: 1.5rem;
+    }
+
+    .detalle-pregunta h2 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .detalle-item {
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--borde);
+    }
+
+    .detalle-item .estado-pregunta {
+      font-weight: 700;
+    }
+
+    .detalle-item .es-correcta {
+      color: var(--verde);
+    }
+
+    .detalle-item .es-incorrecta {
+      color: var(--terracota);
+    }
+
+    .acciones {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
   </style>
 </head>
+
 <body>
   <nav class="navbar">
     <div class="navbar-brand">
-      <a class="navbar-item" href="inicio.html">VidaRenal</a>
+      <a class="navbar-item" href="inicio.html">Vida<span class="logo-punto">.</span>Renal</a>
     </div>
     <div class="navbar-end">
       <a class="navbar-item" href="inicio.html">Inicio</a>
       <a class="navbar-item" href="paciente.html">Paciente</a>
-      <a class="navbar-item" href="examenes.html">Examenes</a>
-      <a class="navbar-item" href="resultado.html">Resultado</a>
+      <a class="navbar-item" href="examenes.html">Exámenes</a>
+      <a class="navbar-item is-active" href="resultado.html" aria-current="page">Resultado</a>
     </div>
   </nav>
 
-  <section class="section">
+  <main class="section">
     <div class="container">
-            <h1 class="title has-text-centered">Resultado</h1>
+      <span class="etiqueta-paso">Paso 3</span>
+      <h1 class="titulo-pagina" id="titulo">Tu resultado</h1>
 
-      <div class="circulo" id="circulo" role="img" aria-label="Puntaje">
-        <div class="circulo-interior">
-          <span class="puntaje" id="puntaje">0%</span>
+      <div id="estado" class="mensaje-estado" role="status" aria-live="polite">Cargando el caso…</div>
+
+      <!-- Vista 1: preguntas del caso -->
+      <form id="vista-preguntas" hidden>
+        <div id="lista-preguntas"></div>
+        <button type="submit" class="boton" id="btn-evaluar" disabled>Ver mi resultado</button>
+      </form>
+
+      <!-- Vista 2: resultado de la evaluación -->
+      <div id="vista-resultado" hidden>
+        <div class="columns is-variable is-8">
+          <div class="column is-4">
+            <div class="marcador" id="marcador" role="img" aria-label="Puntaje">
+              <span class="marcador-numero" id="puntaje">00</span>
+              <span class="marcador-texto">de 100</span>
+            </div>
+          </div>
+
+          <div class="column is-8">
+            <div class="veredicto" id="veredicto">
+              <p class="veredicto-titulo" id="veredicto-titulo"></p>
+              <p id="veredicto-texto"></p>
+            </div>
+
+            <div class="columns">
+              <div class="column is-6">
+                <article class="recuadro" style="height: 100%">
+                  <h2>Explicación</h2>
+                  <p id="explicacion"></p>
+                </article>
+              </div>
+              <div class="column is-6">
+                <article class="recuadro" style="height: 100%">
+                  <h2>Prevención</h2>
+                  <p id="prevencion"></p>
+                </article>
+              </div>
+            </div>
+
+            <section class="detalle-pregunta" aria-label="Detalle por pregunta">
+              <h2>Revisa tus respuestas</h2>
+              <div id="detalle"></div>
+            </section>
+
+            <div class="acciones">
+              <button type="button" class="boton" id="btn-reiniciar">Reiniciar caso</button>
+              <button type="button" class="boton es-secundario" id="btn-siguiente">Siguiente caso</button>
+            </div>
+          </div>
         </div>
       </div>
-      <p class="has-text-centered has-text-weight-bold mt-4 mb-5" id="estado"></p>
-
-            <div class="box">
-        <h2 class="subtitle">Explicación</h2>
-        <p id="explicacion"></p>
-      </div>
-      <div class="box">
-        <h2 class="subtitle">Prevención</h2>
-        <p id="prevencion"></p>
-      </div>
-
-      <div class="buttons is-centered mt-5">
-        <button class="button is-link is-outlined is-medium" id="btn-reiniciar">Reiniciar</button>
-        <button class="button is-link is-medium" id="btn-siguiente">Siguiente caso</button>
-      </div>
-
     </div>
-  </section>
-</body>
+  </main>
+
   <script src="js/api.js"></script>
   <script>
-    const circulo = document.getElementById("circulo");
-    const textoPuntaje = document.getElementById("puntaje");
     const estado = document.getElementById("estado");
-    const explicacion = document.getElementById("explicacion");
-    const prevencion = document.getElementById("prevencion");
+    const vistaPreguntas = document.getElementById("vista-preguntas");
+    const vistaResultado = document.getElementById("vista-resultado");
+    const listaPreguntas = document.getElementById("lista-preguntas");
+    const botonEvaluar = document.getElementById("btn-evaluar");
 
-    const datos = leerResultado();
+    let casoActual = null;
 
-    if (!datos) {
-      estado.textContent = "Caso sin resolver";
-      explicacion.textContent = "La explicación aparecerá cuando termines de resolver el caso.";
-      prevencion.textContent = "La prevención aparecerá cuando termines de resolver el caso.";
-    } else {
-
-      const resultado = {
-        puntaje: Math.max(0, Math.min(100, Math.round(Number(datos.puntaje ?? datos.score ?? 0)))),
-        explicacion: datos.explicacion ?? datos.explanation ?? "",
-        prevencion: datos.prevencion ?? datos.prevention ?? "",
-      };
-
-      resultado.aprobado = resultado.puntaje >= 70;
-
-      circulo.setAttribute("aria-label", "Puntaje: " + resultado.puntaje + "%");
-      circulo.style.setProperty("--color", resultado.aprobado ? "#48c774" : "#f14668");
-      estado.textContent = resultado.aprobado ? "Caso aprobado" : "Caso reprobado";
-
-      explicacion.textContent = resultado.explicacion || "Sin explicación disponible.";
-      prevencion.textContent = resultado.prevencion || "Sin información de prevención disponible.";
-
-      let actual = 0;
-      const paso = Math.max(1, Math.round(resultado.puntaje / 40));
-      const timer = setInterval(() => {
-        actual = Math.min(actual + paso, resultado.puntaje);
-        circulo.style.setProperty("--p", actual);
-        textoPuntaje.textContent = actual + "%";
-        if (actual >= resultado.puntaje) clearInterval(timer);
-
-      }, 20);
-
+    function mostrarEstado(texto, esError, conReintento) {
+      estado.hidden = false;
+      estado.className = "mensaje-estado" + (esError ? " es-error" : "");
+      estado.textContent = texto;
+      if (conReintento) {
+        const reintentar = document.createElement("button");
+        reintentar.type = "button";
+        reintentar.className = "boton es-secundario mt-3";
+        reintentar.textContent = "Reintentar";
+        reintentar.addEventListener("click", iniciar);
+        estado.append(document.createElement("br"), reintentar);
       }
-    document.getElementById("btn-reiniciar").addEventListener("click", reiniciar);
-    document.getElementById("btn-siguiente").addEventListener("click", siguienteCaso);
+    }
+
+    // ---------- Vista 1: preguntas ----------
+    function mostrarPreguntas(caso) {
+      listaPreguntas.replaceChildren();
+
+      caso.preguntas.forEach((p) => {
+        const grupo = document.createElement("fieldset");
+        grupo.className = "pregunta";
+
+        const leyenda = document.createElement("legend");
+        leyenda.textContent = p.orden + ". " + p.enunciado;
+        grupo.appendChild(leyenda);
+
+        p.opciones.forEach((o) => {
+          const etiqueta = document.createElement("label");
+          etiqueta.className = "opcion";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "pregunta-" + p.id;
+          radio.value = o.id;
+          radio.addEventListener("change", actualizarBoton);
+
+          etiqueta.append(radio, o.letra + ". " + o.texto);
+          grupo.appendChild(etiqueta);
+        });
+
+        listaPreguntas.appendChild(grupo);
+      });
+
+      actualizarBoton();
+      document.getElementById("titulo").textContent = "Responde y recibe tu resultado";
+      estado.hidden = true;
+      vistaResultado.hidden = true;
+      vistaPreguntas.hidden = false;
+    }
+
+    function respuestasElegidas() {
+      return [...listaPreguntas.querySelectorAll("input:checked")].map((r) => ({
+        pregunta_id: Number(r.name.replace("pregunta-", "")),
+        opcion_id: Number(r.value),
+      }));
+    }
+
+    function actualizarBoton() {
+      botonEvaluar.disabled = respuestasElegidas().length < casoActual.preguntas.length;
+    }
+
+    // ---------- Vista 2: resultado ----------
+    function filaDetalle(r) {
+      const fila = document.createElement("div");
+      fila.className = "detalle-item";
+
+      const enunciado = document.createElement("p");
+      enunciado.textContent = r.enunciado;
+
+      const veredicto = document.createElement("p");
+      veredicto.className = "estado-pregunta " + (r.es_correcta ? "es-correcta" : "es-incorrecta");
+      veredicto.textContent = r.es_correcta ? "Correcta" : "Incorrecta";
+
+      fila.append(enunciado, veredicto);
+
+      // Si falló, explica por qué su opción no era; siempre muestra la razón de la correcta
+      if (!r.es_correcta && r.retroalimentacion_elegida) {
+        const p = document.createElement("p");
+        p.textContent = "Tu respuesta: " + r.retroalimentacion_elegida;
+        fila.appendChild(p);
+      }
+      if (r.retroalimentacion_correcta) {
+        const p = document.createElement("p");
+        p.textContent = "La correcta: " + r.retroalimentacion_correcta;
+        fila.appendChild(p);
+      }
+      return fila;
+    }
+
+    function mostrarResultado(ev) {
+      const aprobado = ev.aprobado;
+
+      document.getElementById("puntaje").textContent = ev.puntaje;
+      document.getElementById("marcador").classList.toggle("es-aprobado", aprobado);
+      document.getElementById("marcador").setAttribute("aria-label", "Puntaje: " + ev.puntaje + " de 100");
+
+      document.getElementById("veredicto").classList.toggle("es-aprobado", aprobado);
+      document.getElementById("veredicto-titulo").textContent = aprobado ? "¡Caso aprobado!" : "Caso reprobado";
+      document.getElementById("veredicto-texto").textContent =
+        ev.mensaje + " (" + ev.correctas + " de " + ev.total + " correctas)";
+
+      document.getElementById("explicacion").textContent = ev.explicacion || "Sin explicación para este caso.";
+      document.getElementById("prevencion").textContent = ev.prevencion || "Sin recomendaciones para este caso.";
+
+      document.getElementById("detalle").replaceChildren(...ev.resultados.map(filaDetalle));
+
+      document.getElementById("titulo").textContent = "Tu resultado";
+      vistaPreguntas.hidden = true;
+      estado.hidden = true;
+      vistaResultado.hidden = false;
+    }
+
+    // ---------- Eventos ----------
+    vistaPreguntas.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      botonEvaluar.disabled = true;
+      try {
+        const ev = await Api.evaluar(casoActual.id, respuestasElegidas());
+        mostrarResultado(ev);
+      } catch (error) {
+        console.error("No se pudo evaluar:", error);
+        mostrarEstado("No se pudo calcular el resultado. Inténtalo de nuevo.", true, false);
+        botonEvaluar.disabled = false;
+      }
+    });
+
+    // Reiniciar: mismo caso, desde el paciente y sin exámenes marcados
+    document.getElementById("btn-reiniciar").addEventListener("click", () => {
+      try {
+        sessionStorage.removeItem("examenes_seleccionados");
+      } catch (e) { /* nada que limpiar */ }
+      window.location.href = "paciente.html";
+    });
+
+    // Siguiente caso: pide el siguiente al servidor y vuelve al paciente
+    document.getElementById("btn-siguiente").addEventListener("click", async () => {
+      try {
+        const siguiente = await Api.siguienteCaso(casoActual.id);
+        Api.guardarCasoActual(siguiente.id);
+        try {
+          sessionStorage.removeItem("examenes_seleccionados");
+        } catch (e) { /* nada que limpiar */ }
+        window.location.href = "paciente.html";
+      } catch (error) {
+        console.error("No se pudo cargar el siguiente caso:", error);
+        mostrarEstado("No se pudo cargar el siguiente caso.", true, false);
+      }
+    });
+
+    async function iniciar() {
+      vistaPreguntas.hidden = true;
+      vistaResultado.hidden = true;
+      mostrarEstado("Cargando el caso…", false, false);
+      try {
+        casoActual = await Api.obtenerCasoActual();
+        if (!casoActual) {
+          mostrarEstado("Todavía no hay casos cargados en el servidor.", true, false);
+        } else if (casoActual.preguntas.length === 0) {
+          mostrarEstado("Este caso todavía no tiene preguntas.", true, false);
+        } else {
+          mostrarPreguntas(casoActual);
+        }
+      } catch (error) {
+        console.error("No se pudo cargar el caso:", error);
+        mostrarEstado("No se pudo cargar el caso. Revisa que el servidor esté encendido e inténtalo de nuevo.", true, true);
+      }
+    }
+
+    iniciar();
   </script>
 </body>
 </html>
