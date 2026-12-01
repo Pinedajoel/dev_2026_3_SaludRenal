@@ -163,7 +163,7 @@
         mostrarCaso(caso);
       } catch (error) {
         console.error("No se pudo cargar el caso:", error);
-        mostrarEstado("No se pudo cargar el caso. Revisa que el servidor esté encendido e inténtalo de nuevo.", true, true);
+        mostrarEstado("No se pudo cargar el caso. " + Api.mensajeDeError(error), true, true);
       }
     }
 
