@@ -1,0 +1,54 @@
+/* Mejoras visuales compartidas por todas las páginas */
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes latido { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.035); } 28% { transform: scale(1); } 42% { transform: scale(1.025); } }
+@keyframes flujo { to { stroke-dashoffset: -28; } }
+@keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pulso { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+main .container > *, .paso, .recuadro { animation: aparecer .6s ease both; }
+.navbar { position: sticky; top: 0; z-index: 20; }
+.recuadro { transition: transform .2s ease, box-shadow .2s ease; }
+.paso:hover, .examen:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(30,42,56,.12); }
+.boton { transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.boton:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(30,42,56,.2); }
+.portada { background: radial-gradient(circle at 80% 20%, #f6e3d6 0, transparent 55%), radial-gradient(circle at 10% 90%, #f3ead8 0, transparent 50%); }
+
+/* Riñón interactivo */
+.rinon-svg { width: 100%; height: auto; display: block; }
+.rinon-cuerpo { transform-origin: 300px 180px; animation: latido 2.4s ease-in-out infinite; }
+.rinon-flotante { will-change: transform; animation: flotar 5s ease-in-out infinite; }
+.flujo { stroke-dasharray: 8 6; animation: flujo 1.2s linear infinite; }
+.zona { fill: transparent; stroke: transparent; stroke-width: 10; cursor: pointer; transition: fill .2s, stroke .2s; }
+.zona:hover, .zona.activa { fill: rgba(255,255,255,.28); stroke: #fff; }
+.punto { fill: #e3b040; stroke: #fff; stroke-width: 2; animation: pulso 1.6s ease-in-out infinite; pointer-events: none; }
+.info-rinon { margin-top: 1rem; padding: .9rem 1.1rem; background: var(--papel); border: 2px solid var(--tinta); border-radius: 6px; min-height: 5.2rem; }
+.info-rinon strong { color: var(--terracota); display: block; }
+
+/* Retrato del paciente */
+.tarjeta-paciente { border-radius: 14px; overflow: hidden; box-shadow: 0 14px 30px rgba(30,42,56,.18); border: 3px solid #fff; position: sticky; top: 5rem; }
+.tarjeta-paciente svg { display: block; width: 100%; height: auto; }
+.tarjeta-paciente figcaption { background: var(--tinta); color: #fff; padding: .7rem 1rem; display: flex; justify-content: space-between; font-weight: 700; font-size: .9rem; }
+.tarjeta-paciente .vivo { color: var(--amarillo); }
+.ecg { stroke-dasharray: 6 5; animation: flujo 1.4s linear infinite; }
+
+/* ---------- Ajustes: idioma y tema ---------- */
+.navbar { background: var(--fondo); }
+.ajuste { border: 2px solid var(--tinta); background: transparent; color: var(--tinta); border-radius: 999px; padding: .15rem .8rem; margin-left: .5rem; font-weight: 700; font-size: .85rem; cursor: pointer; align-self: center; }
+.ajuste:hover { background: var(--tinta); color: var(--fondo); }
+.examen.es-seleccionado { background: color-mix(in srgb, var(--terracota) 12%, var(--papel)); }
+
+:root[data-theme="dark"] {
+  --fondo: #151a22; --papel: #1f2630; --tinta: #eef0f3; --tinta-suave: #aab2bd;
+  --arena: #2a323d; --borde: #3a4452; --verde: #5fb37c; --terracota: #f0784c; color-scheme: dark;
+}
+:root[data-theme="dark"] .boton, :root[data-theme="dark"] .boton:hover { color: #151a22; }
+:root[data-theme="dark"] .boton.es-secundario { color: var(--tinta); }
+:root[data-theme="dark"] .boton.es-secundario:hover { color: #151a22; }
+:root[data-theme="dark"] .portada { background: radial-gradient(circle at 80% 20%, #3a2a2a 0, transparent 55%), radial-gradient(circle at 10% 90%, #26303a 0, transparent 50%); }
+:root[data-theme="dark"] .navbar-item { color: var(--tinta); }
+:root[data-theme="dark"] .marcador, :root[data-theme="dark"] .marcador-numero { color: #151a22; }
+:root[data-theme="dark"] .rinon-svg > circle:first-of-type { fill: #2a323d; }
+:root[data-theme="dark"] .tarjeta-paciente { border-color: var(--borde); }
