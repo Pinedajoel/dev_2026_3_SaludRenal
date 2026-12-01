@@ -113,9 +113,15 @@
 
       explicacion.textContent = resultado.explicacion || "Sin explicación disponible.";
       prevencion.textContent = resultado.prevencion || "Sin información de prevención disponible.";
-
-
     }
+      let actual = 0;
+      const paso = Math.max(1, Math.round(resultado.puntaje / 40));
+      const timer = setInterval(() => {
+        actual = Math.min(actual + paso, resultado.puntaje);
+        circulo.style.setProperty("--p", actual);
+        textoPuntaje.textContent = actual + "%";
+        if (actual >= resultado.puntaje) clearInterval(timer);
+      }, 20);
 
 
   </script>
