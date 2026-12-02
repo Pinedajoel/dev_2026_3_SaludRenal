@@ -9,8 +9,7 @@
   <link rel="stylesheet" href="css/mejoras.css">
 
   <style>
-    /* Estilos propios de la página de Paciente */
-    .retrato {
+  {
       border-radius: 4px;
     }
 
@@ -72,7 +71,6 @@
     <div class="container">
       <div class="columns is-variable is-8">
         <div class="column is-4">
-          <!-- Retrato del paciente. Para usar una foto: reemplaza el <svg> por <img src="img/paciente.jpg" alt="Paciente"> -->
           <figure class="tarjeta-paciente">
             <svg viewBox="0 0 320 380" role="img" aria-label="Retrato ilustrado del paciente">
               <defs>
@@ -140,7 +138,6 @@
       }
     }
 
-    // Agrega un campo (etiqueta + texto) a la ficha; si no hay texto, no lo muestra
     function agregarCampo(etiqueta, texto) {
       if (!texto) return;
       const dt = document.createElement("dt");

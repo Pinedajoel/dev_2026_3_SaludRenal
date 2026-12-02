@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/mejoras.css">
 
   <style>
-    /* Estilos propios de la página de Inicio */
+
     .portada {
       padding-top: 3rem;
       padding-bottom: 2rem;
@@ -35,7 +35,7 @@
       gap: 0.75rem;
     }
 
-    .portada .marco-imagen {
+    .portada {
       border-radius: 4px;
     }
 
@@ -187,10 +187,10 @@
 
   <script src="js/api.js"></script>
   <script>
-    // "Empezar" arranca un caso desde cero
+
     document.getElementById("btn-empezar").addEventListener("click", Api.reiniciarSesion);
 
-    // Riñón interactivo: muestra la información de la zona tocada
+
     const info = document.getElementById("info-rinon");
     document.querySelectorAll(".zona").forEach((z) => {
       const mostrar = () => {

@@ -1,9 +1,7 @@
-/* Idioma (ES/EN) y tema (claro/oscuro). Se carga al final de cada página. */
 (function () {
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
-  // ---------- Diccionario ES -> EN (el contenido de los casos viene del servidor) ----------
   const EN = {
     "Inicio": "Home", "Paciente": "Patient", "Exámenes": "Exams", "Resultado": "Results",
     "Simulador de casos clínicos": "Clinical case simulator",
@@ -95,7 +93,7 @@
     obs.observe(document.body, OPC);
   }
 
-  // ---------- Tema ----------
+
   let tema = leer("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   function aplicarTema() {
     document.documentElement.dataset.theme = tema;
@@ -105,7 +103,7 @@
     }
   }
 
-  // ---------- Botones en la barra ----------
+
   const barra = document.querySelector(".navbar-end");
   const crear = (clase) => { const b = document.createElement("button"); b.type = "button"; b.className = "ajuste"; b.id = clase; barra.appendChild(b); return b; };
   const btnIdioma = barra ? crear("btn-idioma") : null;

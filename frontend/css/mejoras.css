@@ -27,14 +27,12 @@ main .container > *, .paso, .recuadro { animation: aparecer .6s ease both; }
 .info-rinon { margin-top: 1rem; padding: .9rem 1.1rem; background: var(--papel); border: 2px solid var(--tinta); border-radius: 6px; min-height: 5.2rem; }
 .info-rinon strong { color: var(--terracota); display: block; }
 
-/* Retrato del paciente */
 .tarjeta-paciente { border-radius: 14px; overflow: hidden; box-shadow: 0 14px 30px rgba(30,42,56,.18); border: 3px solid #fff; position: sticky; top: 5rem; }
 .tarjeta-paciente svg { display: block; width: 100%; height: auto; }
 .tarjeta-paciente figcaption { background: var(--tinta); color: #fff; padding: .7rem 1rem; display: flex; justify-content: space-between; font-weight: 700; font-size: .9rem; }
 .tarjeta-paciente .vivo { color: var(--amarillo); }
 .ecg { stroke-dasharray: 6 5; animation: flujo 1.4s linear infinite; }
 
-/* ---------- Ajustes: idioma y tema ---------- */
 .navbar { background: var(--fondo); }
 .ajuste { border: 2px solid var(--tinta); background: transparent; color: var(--tinta); border-radius: 999px; padding: .15rem .8rem; margin-left: .5rem; font-weight: 700; font-size: .85rem; cursor: pointer; align-self: center; }
 .ajuste:hover { background: var(--tinta); color: var(--fondo); }
