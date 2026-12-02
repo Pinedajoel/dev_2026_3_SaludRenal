@@ -37,8 +37,8 @@
     }
 
     .marcador {
-      width: 11rem;
-      height: 11rem;
+      width: 14rem;
+      height: 14rem;
       border-radius: 50%;
       background: var(--terracota);
       color: #fff;
@@ -46,7 +46,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-top: 1rem;
+      margin: 1rem auto 0;
     }
 
     .marcador.es-aprobado {
@@ -55,7 +55,7 @@
 
     .marcador-numero {
       font-family: var(--serif);
-      font-size: 3.5rem;
+      font-size: 4.5rem;
       font-weight: 700;
       line-height: 1;
     }
@@ -123,12 +123,14 @@
     .columna-resumen {
       position: sticky;
       top: 1rem;
+      max-width: 26rem;
+      margin: 0 auto;
     }
 
     .resumen {
       margin-top: 1.5rem;
-    }
 
+    }
 
     .resumen h2 {
       font-family: var(--serif);
@@ -160,9 +162,9 @@
     .barra-meta {
       position: absolute;
       top: -0.3rem;
+
       bottom: -0.3rem;
       left: 70%;
-
       width: 2px;
       background: var(--tinta);
     }
@@ -193,9 +195,9 @@
 
     .conteo strong {
       display: block;
+
       font-family: var(--serif);
       font-size: 1.8rem;
-
       line-height: 1.1;
     }
 
@@ -226,9 +228,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+
       border-radius: 50%;
       font-weight: 700;
-
       color: #fff;
       text-decoration: none;
       background: var(--terracota);
@@ -259,9 +261,9 @@
   </style>
 </head>
 
+
 <body>
   <nav class="navbar">
-
     <div class="navbar-brand">
       <a class="navbar-item" href="inicio.html"><span data-en="Renal">Vida</span><span class="logo-punto">.</span><span data-en="Life">Renal</span></a>
     </div>
@@ -292,8 +294,8 @@
               <div class="marcador" id="marcador" role="img" aria-label="Puntaje">
                 <span class="marcador-numero" id="puntaje">00</span>
                 <span class="marcador-texto">de 100</span>
-              </div>
 
+              </div>
 
               <aside class="recuadro resumen" aria-label="Resumen">
                 <h2>Resumen</h2>
@@ -325,9 +327,9 @@
                   <h2>Explicación</h2>
                   <p id="explicacion"></p>
                 </article>
+
               </div>
               <div class="column is-6">
-
                 <article class="recuadro" style="height: 100%">
                   <h2>Prevención</h2>
                   <p id="prevencion"></p>
@@ -358,8 +360,8 @@
     const listaPreguntas = document.getElementById("lista-preguntas");
     const botonEvaluar = document.getElementById("btn-evaluar");
 
-    let casoActual = null;
 
+    let casoActual = null;
 
     function mostrarEstado(texto, esError, conReintento) {
       estado.hidden = false;
@@ -391,9 +393,9 @@
           figura.className = "marco-imagen";
           figura.style.maxWidth = "420px";
           figura.style.marginBottom = "1rem";
+
           const img = document.createElement("img");
           img.src = p.imagen;
-
           img.alt = "Imagen de la pregunta " + p.orden;
           figura.appendChild(img);
           grupo.appendChild(figura);
@@ -424,9 +426,9 @@
     }
 
     function respuestasElegidas() {
+
       return [...listaPreguntas.querySelectorAll("input:checked")].map((r) => ({
         pregunta_id: Number(r.name.replace("pregunta-", "")),
-
         opcion_id: Number(r.value),
       }));
     }
@@ -457,9 +459,9 @@
       const correcta = opcionPorId(r.opcion_correcta_id);
 
       if (!r.es_correcta) {
+
         const p = document.createElement("p");
         p.textContent = "Tu respuesta: " + textoOpcion(elegida);
-
         fila.appendChild(p);
         if (r.retroalimentacion_elegida) {
           const por = document.createElement("p");
@@ -491,8 +493,8 @@
       document.getElementById("veredicto-texto").textContent =
         ev.mensaje + " (" + ev.correctas + " de " + ev.total + " correctas)";
 
-      document.getElementById("explicacion").textContent = ev.explicacion || "Sin explicación para este caso.";
 
+      document.getElementById("explicacion").textContent = ev.explicacion || "Sin explicación para este caso.";
       document.getElementById("prevencion").textContent = ev.prevencion || "Sin recomendaciones para este caso.";
 
       document.getElementById("detalle").replaceChildren(...ev.resultados.map(filaDetalle));
@@ -523,9 +525,9 @@
       vistaResultado.hidden = false;
     }
 
+
     vistaPreguntas.addEventListener("submit", async (e) => {
       e.preventDefault();
-
       botonEvaluar.disabled = true;
       try {
         const ev = await Api.evaluar(casoActual.id, respuestasElegidas());
@@ -556,8 +558,8 @@
         console.error("No se pudo cargar el siguiente caso:", error);
         mostrarEstado("No se pudo cargar el siguiente caso.", true, false);
       }
-    });
 
+    });
 
     async function iniciar() {
       vistaPreguntas.hidden = true;
