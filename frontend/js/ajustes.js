@@ -82,8 +82,16 @@
     obs.observe(document.body, OPC);
   });
   function aplicarIdioma() {
+
+  function traducirAtributos(aEn) {
+    document.querySelectorAll("[data-en]").forEach((el) => {
+      if (aEn) { if (el.dataset.es === undefined) el.dataset.es = el.textContent; el.textContent = el.dataset.en; }
+      else if (el.dataset.es !== undefined) el.textContent = el.dataset.es;
+    });
+  }
     obs.disconnect();
     document.documentElement.lang = lang;
+    traducirAtributos(lang === "en");
     if (lang === "en") recorrer(document.body, traducirTexto);
     else recorrer(document.body, (n) => { if (originales.has(n)) { n.nodeValue = originales.get(n); originales.delete(n); } });
     document.title = lang === "en"
@@ -91,6 +99,7 @@
       : document.title.replace("Exams", "Exámenes").replace("Results", "Resultado").replace("Patient", "Paciente").replace("Home", "Inicio");
     if (btnIdioma) btnIdioma.textContent = lang === "en" ? "ES" : "EN";
     obs.observe(document.body, OPC);
+
   }
 
 

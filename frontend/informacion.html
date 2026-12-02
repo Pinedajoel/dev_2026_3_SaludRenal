@@ -11,7 +11,10 @@
   <style>
     /* Estilos propios de la página de Información */
     .intro { max-width: 46rem; font-size: 1.1rem; color: var(--tinta-suave); margin-bottom: 1.5rem; }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; align-items: start; }
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+    .info-grid .recuadro { box-sizing: border-box; height: 100%; margin: 0; }
+     .tablas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; overflow-x: auto; }
+     @media (max-width: 760px) { .info-grid, .tablas { grid-template-columns: 1fr; } }
     .info-grid h2 { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--terracota); margin-bottom: .5rem; }
     .info-grid ul { margin: 0 0 0 1.2rem; list-style: disc; }
     .info-grid li { margin-bottom: .3rem; }
@@ -37,11 +40,11 @@
     </div>
   </nav>
 
-  <main class="section">
+    <main class="section">
     <div class="container">
-      <span class="etiqueta-paso">Conoce la enfermedad</span>
-      <h1 class="titulo-pagina">Nefropatía hipertensiva</h1>
-      <p class="intro">
+      <span class="etiqueta-paso" data-en="Learn about the disease">Conoce la enfermedad</span>
+      <h1 class="titulo-pagina" data-en="Hypertensive nephropathy">Nefropatía hipertensiva</h1>
+      <p class="intro" data-en="Chronic kidney damage caused by sustained arterial hypertension, also called hypertensive nephrosclerosis. It is one of the leading causes of chronic kidney disease and often progresses silently for years.">
         Daño renal crónico causado por la hipertensión arterial sostenida, también llamado
         nefroesclerosis hipertensiva. Es una de las principales causas de enfermedad renal crónica
         y suele avanzar de forma silenciosa durante años.
@@ -49,100 +52,100 @@
 
       <div class="info-grid">
         <article class="recuadro">
-          <h2>Fisiopatología</h2>
+          <h2 data-en="Pathophysiology">Fisiopatología</h2>
           <ul>
-            <li>La presión elevada daña el endotelio y engrosa la pared de las arteriolas renales (arterioloesclerosis hialina).</li>
-            <li>El estrechamiento vascular produce isquemia, glomeruloesclerosis, atrofia tubular y fibrosis intersticial.</li>
-            <li>La hiperfiltración y la hipertensión intraglomerular aceleran la pérdida de nefronas.</li>
-            <li>En la hipertensión maligna aparece arterioloesclerosis hiperplásica («capas de cebolla») y lesión renal aguda.</li>
+            <li data-en="Elevated pressure damages the endothelium and thickens the wall of the renal arterioles (hyaline arteriolosclerosis).">La presión elevada daña el endotelio y engrosa la pared de las arteriolas renales (arterioloesclerosis hialina).</li>
+            <li data-en="Vascular narrowing causes ischemia, glomerulosclerosis, tubular atrophy and interstitial fibrosis.">El estrechamiento vascular produce isquemia, glomeruloesclerosis, atrofia tubular y fibrosis intersticial.</li>
+            <li data-en="Hyperfiltration and intraglomerular hypertension accelerate nephron loss.">La hiperfiltración y la hipertensión intraglomerular aceleran la pérdida de nefronas.</li>
+            <li data-en="In malignant hypertension, hyperplastic arteriolosclerosis (“onion-skin”) and acute kidney injury appear.">En la hipertensión maligna aparece arterioloesclerosis hiperplásica («capas de cebolla») y lesión renal aguda.</li>
           </ul>
         </article>
 
         <article class="recuadro">
-          <h2>Manifestaciones clínicas</h2>
+          <h2 data-en="Clinical manifestations">Manifestaciones clínicas</h2>
           <ul>
-            <li>Puede ser asintomática o con síntomas inespecíficos.</li>
-            <li>Frecuentes: edema de extremidades, disminución del volumen de orina, cefalea, náusea, fatiga y calambres.</li>
-            <li>Daño a otros órganos: retinopatía hipertensiva e hipertrofia ventricular izquierda.</li>
-            <li>Los síntomas suelen ser más evidentes en estadios avanzados (por ejemplo, G4).</li>
+            <li data-en="It may be asymptomatic or present with nonspecific symptoms.">Puede ser asintomática o con síntomas inespecíficos.</li>
+            <li data-en="Common: limb edema, decreased urine volume, headache, nausea, fatigue and cramps.">Frecuentes: edema de extremidades, disminución del volumen de orina, cefalea, náusea, fatiga y calambres.</li>
+            <li data-en="Damage to other organs: hypertensive retinopathy and left ventricular hypertrophy.">Daño a otros órganos: retinopatía hipertensiva e hipertrofia ventricular izquierda.</li>
+            <li data-en="Symptoms are usually more evident in advanced stages (for example, G4).">Los síntomas suelen ser más evidentes en estadios avanzados (por ejemplo, G4).</li>
           </ul>
         </article>
 
         <article class="recuadro">
-          <h2>Diagnóstico</h2>
+          <h2 data-en="Diagnosis">Diagnóstico</h2>
           <ul>
-            <li>Es principalmente clínico: hipertensión de larga evolución con daño a órgano blanco.</li>
-            <li>Albuminuria o proteinuria leve a moderada y TFGe disminuida.</li>
-            <li>Sedimento urinario sin hematuria ni cilindros celulares.</li>
-            <li>Ecografía: riñones de tamaño normal o simétricamente disminuidos, con ecogenicidad aumentada.</li>
-            <li>La biopsia se reserva para casos con datos atípicos.</li>
+            <li data-en="Mainly clinical: long-standing hypertension with target-organ damage.">Es principalmente clínico: hipertensión de larga evolución con daño a órgano blanco.</li>
+            <li data-en="Mild to moderate albuminuria or proteinuria and decreased eGFR.">Albuminuria o proteinuria leve a moderada y TFGe disminuida.</li>
+            <li data-en="Urinary sediment without hematuria or cellular casts.">Sedimento urinario sin hematuria ni cilindros celulares.</li>
+            <li data-en="Ultrasound: kidneys of normal size or symmetrically reduced, with increased echogenicity.">Ecografía: riñones de tamaño normal o simétricamente disminuidos, con ecogenicidad aumentada.</li>
+            <li data-en="Biopsy is reserved for cases with atypical findings.">La biopsia se reserva para casos con datos atípicos.</li>
           </ul>
         </article>
 
         <article class="recuadro">
-          <h2>Diagnóstico diferencial</h2>
+          <h2 data-en="Differential diagnosis">Diagnóstico diferencial</h2>
           <ul>
-            <li>Nefropatía diabética.</li>
-            <li>Nefropatía por IgA.</li>
-            <li>Estenosis de la arteria renal: asimetría renal, soplo abdominal, hipertensión resistente.</li>
-            <li>Vasculitis.</li>
-            <li>Varios diagnósticos pueden coexistir, por ejemplo diabetes e hipertensión.</li>
+            <li data-en="Diabetic nephropathy.">Nefropatía diabética.</li>
+            <li data-en="IgA nephropathy.">Nefropatía por IgA.</li>
+            <li data-en="Renal artery stenosis: renal asymmetry, abdominal bruit, resistant hypertension.">Estenosis de la arteria renal: asimetría renal, soplo abdominal, hipertensión resistente.</li>
+            <li data-en="Vasculitis.">Vasculitis.</li>
+            <li data-en="Several diagnoses can coexist, for example diabetes and hypertension.">Varios diagnósticos pueden coexistir, por ejemplo diabetes e hipertensión.</li>
           </ul>
         </article>
 
         <article class="recuadro ancho">
-          <h2>Clasificación de la enfermedad renal crónica</h2>
-          <div style="overflow-x:auto">
+          <h2 data-en="Classification of chronic kidney disease">Clasificación de la enfermedad renal crónica</h2>
+          <div class="tablas">
             <table class="tabla-info">
-              <thead><tr><th>Estadio por TFGe</th><th>TFGe (mL/min/1.73 m²)</th><th>Descripción</th></tr></thead>
+              <thead><tr><th data-en="Stage by eGFR">Estadio por TFGe</th><th data-en="eGFR (mL/min/1.73 m²)">TFGe (mL/min/1.73 m²)</th><th data-en="Description">Descripción</th></tr></thead>
               <tbody>
-                <tr><td>G1</td><td>≥ 90</td><td>Normal o alta</td></tr>
-                <tr><td>G2</td><td>60-89</td><td>Levemente disminuida</td></tr>
-                <tr><td>G3a</td><td>45-59</td><td>Leve a moderadamente disminuida</td></tr>
-                <tr><td>G3b</td><td>30-44</td><td>Moderada a gravemente disminuida</td></tr>
-                <tr><td>G4</td><td>15-29</td><td>Gravemente disminuida</td></tr>
-                <tr><td>G5</td><td>&lt; 15</td><td>Insuficiencia renal</td></tr>
+                <tr><td>G1</td><td>≥ 90</td><td data-en="Normal or high">Normal o alta</td></tr>
+                <tr><td>G2</td><td>60-89</td><td data-en="Mildly decreased">Levemente disminuida</td></tr>
+                <tr><td>G3a</td><td>45-59</td><td data-en="Mildly to moderately decreased">Leve a moderadamente disminuida</td></tr>
+                <tr><td>G3b</td><td>30-44</td><td data-en="Moderately to severely decreased">Moderada a gravemente disminuida</td></tr>
+                <tr><td>G4</td><td>15-29</td><td data-en="Severely decreased">Gravemente disminuida</td></tr>
+                <tr><td>G5</td><td>&lt; 15</td><td data-en="Kidney failure">Insuficiencia renal</td></tr>
               </tbody>
             </table>
-            <table class="tabla-info" style="margin-top:1rem">
-              <thead><tr><th>Categoría de albuminuria</th><th>RAC (mg/g)</th><th>Descripción</th></tr></thead>
+            <table class="tabla-info">
+              <thead><tr><th data-en="Albuminuria category">Categoría de albuminuria</th><th>RAC (mg/g)</th><th data-en="Description">Descripción</th></tr></thead>
               <tbody>
-                <tr><td>A1</td><td>&lt; 30</td><td>Normal o levemente aumentada</td></tr>
-                <tr><td>A2</td><td>30-300</td><td>Moderadamente aumentada</td></tr>
-                <tr><td>A3</td><td>&gt; 300</td><td>Gravemente aumentada</td></tr>
+                <tr><td>A1</td><td>&lt; 30</td><td data-en="Normal or mildly increased">Normal o levemente aumentada</td></tr>
+                <tr><td>A2</td><td>30-300</td><td data-en="Moderately increased">Moderadamente aumentada</td></tr>
+                <tr><td>A3</td><td>&gt; 300</td><td data-en="Severely increased">Gravemente aumentada</td></tr>
               </tbody>
             </table>
           </div>
         </article>
 
         <article class="recuadro">
-          <h2>Tratamiento</h2>
+          <h2 data-en="Treatment">Tratamiento</h2>
           <ul>
-            <li>Control de la presión arterial con metas individualizadas según las guías vigentes.</li>
-            <li>IECA o ARA II, sobre todo con albuminuria, vigilando creatinina y potasio.</li>
-            <li>Restricción de sodio, actividad física y control del peso.</li>
-            <li>Evitar los AINEs y otros fármacos nefrotóxicos.</li>
-            <li>Control de glucemia y lípidos; en diabetes con enfermedad renal, valorar inhibidores de SGLT2.</li>
-            <li>En estadios G4-G5, preparar el reemplazo de la función renal.</li>
+            <li data-en="Blood pressure control with individualized targets according to current guidelines.">Control de la presión arterial con metas individualizadas según las guías vigentes.</li>
+            <li data-en="ACE inhibitor or ARB, especially with albuminuria, monitoring creatinine and potassium.">IECA o ARA II, sobre todo con albuminuria, vigilando creatinina y potasio.</li>
+            <li data-en="Sodium restriction, physical activity and weight control.">Restricción de sodio, actividad física y control del peso.</li>
+            <li data-en="Avoid NSAIDs and other nephrotoxic drugs.">Evitar los AINEs y otros fármacos nefrotóxicos.</li>
+            <li data-en="Control of blood glucose and lipids; in diabetes with kidney disease, consider SGLT2 inhibitors.">Control de glucemia y lípidos; en diabetes con enfermedad renal, valorar inhibidores de SGLT2.</li>
+            <li data-en="In stages G4-G5, prepare for kidney replacement therapy.">En estadios G4-G5, preparar el reemplazo de la función renal.</li>
           </ul>
         </article>
 
         <article class="recuadro">
-          <h2>Prevención y seguimiento</h2>
+          <h2 data-en="Prevention and follow-up">Prevención y seguimiento</h2>
           <ul>
-            <li>Detectar y tratar la hipertensión a tiempo, con buen apego al tratamiento.</li>
-            <li>Tamizaje anual de creatinina, TFGe y albuminuria en personas hipertensas.</li>
-            <li>Referir a nefrología ante progresión, TFGe baja o dudas diagnósticas.</li>
-            <li>Complicaciones a vigilar: anemia, hiperpotasemia, acidosis y riesgo cardiovascular.</li>
+            <li data-en="Detect and treat hypertension early, with good adherence to treatment.">Detectar y tratar la hipertensión a tiempo, con buen apego al tratamiento.</li>
+            <li data-en="Annual screening of creatinine, eGFR and albuminuria in people with hypertension.">Tamizaje anual de creatinina, TFGe y albuminuria en personas hipertensas.</li>
+            <li data-en="Refer to nephrology for progression, low eGFR or diagnostic doubts.">Referir a nefrología ante progresión, TFGe baja o dudas diagnósticas.</li>
+            <li data-en="Complications to monitor: anemia, hyperkalemia, acidosis and cardiovascular risk.">Complicaciones a vigilar: anemia, hiperpotasemia, acidosis y riesgo cardiovascular.</li>
           </ul>
         </article>
       </div>
 
-      <p class="fuentes">Fuentes citadas por el grupo de medicina: Fervenza (2025); Qasim et al. (2025).</p>
+      <p class="fuentes" data-en="Sources cited by the medical group: Fervenza (2025); Qasim et al. (2025).">Fuentes citadas por el grupo de medicina: Fervenza (2025); Qasim et al. (2025).</p>
 
       <div class="acciones">
-        <a class="boton" id="btn-empezar" href="paciente.html">Empezar el simulador</a>
-        <a class="boton es-secundario" href="inicio.html">Volver al inicio</a>
+        <a class="boton" id="btn-empezar" href="paciente.html" data-en="Start the simulator">Empezar el simulador</a>
+        <a class="boton es-secundario" href="inicio.html" data-en="Back to home">Volver al inicio</a>
       </div>
     </div>
   </main>
