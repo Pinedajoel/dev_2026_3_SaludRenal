@@ -9,21 +9,31 @@
   <link rel="stylesheet" href="css/mejoras.css">
 
   <style>
-{
-      display: block;
-      cursor: pointer;
-      height: 100%;
+    /* Estilos propios de la página de Exámenes */
+    .lista-examenes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+      align-items: start;
     }
 
-{
+    .examen {
+      display: block;
+      box-sizing: border-box;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+
+    .examen.es-seleccionado {
       border-color: var(--terracota);
     }
 
-   {
+    .examen-nombre {
       font-weight: 700;
     }
 
-{
+    .examen-resultado {
       margin-top: 0.75rem;
       padding-top: 0.75rem;
       border-top: 1px solid var(--borde);
@@ -66,13 +76,13 @@
 
   <main class="section">
     <div class="container">
-      <span class="etiqueta-p    .examen-resultado aso">Paso 2</span>
+      <span class="etiqueta-paso">Paso 2</span>
       <h1 class="titulo-pagina">Elige los exámenes</h1>
       <p class="subtitle" id="subtitulo">Selecciona los estudios que solicitarías para este paciente.</p>
 
-      <div id="estado"git add . class="mensaje-estado" role="status" aria-live="polite">Cargando el caso…</div>
+      <div id="estado" class="mensaje-estado" role="status" aria-live="polite">Cargando el caso…</div>
 
-      <div class="columns is-multiline" id="lista-examenes"></div>
+      <div class="lista-examenes" id="lista-examenes"></div>
 
       <div class="barra" id="barra" hidden>
         <span id="contador">0 estudios seleccionados</span>
@@ -118,9 +128,6 @@
     }
 
     function crearTarjeta(examen) {
-      const columna = document.createElement("div");
-      columna.className = "column is-4";
-
       const tarjeta = document.createElement("label");
       tarjeta.className = "recuadro examen";
       tarjeta.id = "examen-" + examen.id;
@@ -139,8 +146,7 @@
       nombre.textContent = examen.nombre;
 
       tarjeta.append(check, nombre);
-      columna.appendChild(tarjeta);
-      return columna;
+      return tarjeta;
     }
 
     // Muestra el resultado del caso dentro de cada examen solicitado
@@ -208,8 +214,7 @@
 
     iniciar();
   </script>
-    <script src="js/casos_en.js"></script>
+  <script src="js/casos_en.js"></script>
   <script src="js/ajustes.js"></script>
-
 </body>
 </html>

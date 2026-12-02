@@ -50,3 +50,5 @@ main .container > *, .paso, .recuadro { animation: aparecer .6s ease both; }
 :root[data-theme="dark"] .marcador, :root[data-theme="dark"] .marcador-numero { color: #151a22; }
 :root[data-theme="dark"] .rinon-svg > circle:first-of-type { fill: #2a323d; }
 :root[data-theme="dark"] .tarjeta-paciente { border-color: var(--borde); }
+
+main .container > .etiqueta-paso { animation: none; }
