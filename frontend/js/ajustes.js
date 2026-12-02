@@ -56,6 +56,7 @@
     if ((m = t.match(/^([A-F]|\d+)\. (.+)$/))) { const r = buscar(m[2]); if (r !== null) return m[1] + ". " + r; }
     return null;
   }
+
   function traducirTexto(nodo) {
     const original = originales.has(nodo) ? originales.get(nodo) : nodo.nodeValue;
     const t = norm(original);
@@ -63,14 +64,25 @@
     const nuevo = buscar(t);
     if (nuevo === null) return;
     if (!originales.has(nodo)) originales.set(nodo, nodo.nodeValue);
-    nodo.nodeValue = original.replace(t, () => nuevo);
+    // Conserva los espacios y saltos de línea del inicio y del final del nodo
+    const ini = original.match(/^\s*/)[0], fin = original.match(/\s*$/)[0];
+    nodo.nodeValue = ini + nuevo + fin;
   }
+
   function recorrer(raiz, accion) {
     const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
     const nodos = []; let n;
     while ((n = w.nextNode())) nodos.push(n);
     nodos.forEach(accion);
   }
+
+  function traducirAtributos(aEn) {
+    document.querySelectorAll("[data-en]").forEach((el) => {
+      if (aEn) { if (el.dataset.es === undefined) el.dataset.es = el.textContent; el.textContent = el.dataset.en; }
+      else if (el.dataset.es !== undefined) el.textContent = el.dataset.es;
+    });
+  }
+
   const OPC = { childList: true, subtree: true, characterData: true };
   // El observador se pausa mientras traducimos para no reaccionar a nuestros propios cambios
   const obs = new MutationObserver((cambios) => {
@@ -81,27 +93,19 @@
     });
     obs.observe(document.body, OPC);
   });
-  function aplicarIdioma() {
 
-  function traducirAtributos(aEn) {
-    document.querySelectorAll("[data-en]").forEach((el) => {
-      if (aEn) { if (el.dataset.es === undefined) el.dataset.es = el.textContent; el.textContent = el.dataset.en; }
-      else if (el.dataset.es !== undefined) el.textContent = el.dataset.es;
-    });
-  }
+  function aplicarIdioma() {
     obs.disconnect();
     document.documentElement.lang = lang;
     traducirAtributos(lang === "en");
     if (lang === "en") recorrer(document.body, traducirTexto);
     else recorrer(document.body, (n) => { if (originales.has(n)) { n.nodeValue = originales.get(n); originales.delete(n); } });
     document.title = lang === "en"
-      ? document.title.replace("Exámenes", "Exams").replace("Resultado", "Results").replace("Paciente", "Patient").replace("Inicio", "Home")
-      : document.title.replace("Exams", "Exámenes").replace("Results", "Resultado").replace("Patient", "Paciente").replace("Home", "Inicio");
+      ? document.title.replace("VidaRenal", "RenalLife").replace("Exámenes", "Exams").replace("Resultado", "Results").replace("Paciente", "Patient").replace("Inicio", "Home")
+      : document.title.replace("RenalLife", "VidaRenal").replace("Exams", "Exámenes").replace("Results", "Resultado").replace("Patient", "Paciente").replace("Home", "Inicio");
     if (btnIdioma) btnIdioma.textContent = lang === "en" ? "ES" : "EN";
     obs.observe(document.body, OPC);
-
   }
-
 
   let tema = leer("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   function aplicarTema() {
@@ -111,7 +115,6 @@
       btnTema.setAttribute("aria-label", tema === "dark" ? "Modo claro / Light mode" : "Modo oscuro / Dark mode");
     }
   }
-
 
   const barra = document.querySelector(".navbar-end");
   const crear = (clase) => { const b = document.createElement("button"); b.type = "button"; b.className = "ajuste"; b.id = clase; barra.appendChild(b); return b; };

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/mejoras.css">
 
   <style>
- {
+    .pregunta {
       margin-bottom: 1.25rem;
     }
 
@@ -129,7 +129,7 @@
 <body>
   <nav class="navbar">
     <div class="navbar-brand">
-      <a class="navbar-item" href="inicio.html">Vida<span class="logo-punto">.</span>Renal</a>
+      <a class="navbar-item" href="inicio.html"><span data-en="Renal">Vida</span><span class="logo-punto">.</span><span data-en="Life">Renal</span></a>
     </div>
     <div class="navbar-end">
       <a class="navbar-item" href="inicio.html">Inicio</a>
@@ -254,6 +254,7 @@
           radio.addEventListener("change", actualizarBoton);
 
           etiqueta.append(radio, o.letra + ". " + o.texto);
+
           grupo.appendChild(etiqueta);
         });
 
@@ -278,9 +279,7 @@
       botonEvaluar.disabled = respuestasElegidas().length < casoActual.preguntas.length;
     }
 
-
     function filaDetalle(r, indice) {
-
       const pregunta = casoActual.preguntas.find((p) => p.id === r.pregunta_id);
       const opcionPorId = (id) => (pregunta ? pregunta.opciones.find((o) => o.id === id) : null);
       const textoOpcion = (o) => (o ? o.letra + ". " + o.texto : "Sin responder");
@@ -300,7 +299,6 @@
       const elegida = opcionPorId(r.opcion_elegida_id);
       const correcta = opcionPorId(r.opcion_correcta_id);
 
-
       if (!r.es_correcta) {
         const p = document.createElement("p");
         p.textContent = "Tu respuesta: " + textoOpcion(elegida);
@@ -311,7 +309,6 @@
           fila.appendChild(por);
         }
       }
-
 
       const resp = document.createElement("p");
       resp.textContent = "Respuesta correcta: " + textoOpcion(correcta);
@@ -347,9 +344,9 @@
       vistaResultado.hidden = false;
     }
 
-
     vistaPreguntas.addEventListener("submit", async (e) => {
       e.preventDefault();
+
       botonEvaluar.disabled = true;
       try {
         const ev = await Api.evaluar(casoActual.id, respuestasElegidas());
@@ -361,14 +358,12 @@
       }
     });
 
-
     document.getElementById("btn-reiniciar").addEventListener("click", () => {
       try {
         sessionStorage.removeItem("examenes_seleccionados");
       } catch (e) { /* nada que limpiar */ }
       window.location.href = "paciente.html";
     });
-
 
     document.getElementById("btn-siguiente").addEventListener("click", async () => {
       try {
@@ -405,7 +400,7 @@
 
     iniciar();
   </script>
-    <script src="js/casos_en.js"></script>
+  <script src="js/casos_en.js"></script>
   <script src="js/ajustes.js"></script>
 </body>
 </html>
