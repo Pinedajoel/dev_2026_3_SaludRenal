@@ -10,20 +10,21 @@
 <body>
   <nav class="navbar">
     <div class="navbar-brand">
-      <a class="navbar-item" href="inicio.html">Vida<span class="logo-punto">.</span>Renal</a>
+      <a class="navbar-item" href="inicio.html"><span data-i18n="logo.a">Vida</span><span class="logo-punto">.</span><span data-i18n="logo.b">Renal</span></a>
     </div>
     <div class="navbar-end">
-      <a class="navbar-item is-active" href="inicio.html" aria-current="page">Inicio</a>
-      <a class="navbar-item" href="paciente.html">Paciente</a>
-      <a class="navbar-item" href="examenes.html">Exámenes</a>
-      <a class="navbar-item" href="resultado.html">Resultado</a>
+      <a class="navbar-item is-active" href="inicio.html" aria-current="page" data-i18n="nav.inicio">Inicio</a>  <!-- mueve is-active a la página actual -->
+      <a class="navbar-item" href="paciente.html" data-i18n="nav.paciente">Paciente</a>
+      <a class="navbar-item" href="examenes.html" data-i18n="nav.examenes">Exámenes</a>
+      <a class="navbar-item" href="resultado.html" data-i18n="nav.resultado">Resultado</a>
     </div>
   </nav>
 
   <section class="section">
     <div class="container">
-
+      <!-- Aqui va el contenido de la pantalla -->
     </div>
   </section>
+  <script src="js/i18n.js"></script>
 </body>
 </html>

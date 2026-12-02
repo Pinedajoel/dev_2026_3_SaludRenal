@@ -1,14 +1,15 @@
+// Conexión con la API (FastAPI).
+// Script clásico (sin módulos) para que funcione también abriendo el HTML directo.
+// Uso en una página:  <script src="js/i18n.js"></script> <script src="js/api.js"></script>  y luego  Api.obtenerCasoActual()
 
-const API_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
-  ? "http://127.0.0.1:8000/api/v1/casos"
-  : "https://dev-2026-3-saludrenal.onrender.com/api/v1/casos";
+const API_URL = "http://127.0.0.1:8000/api/v1/casos";
 
 async function pedirApi(ruta, opciones) {
   let resp;
   try {
     resp = await fetch(API_URL + ruta, opciones);
   } catch (e) {
-
+    // El navegador no logró hablar con el servidor (apagado, otro puerto, bloqueado...)
     const err = new Error("Sin conexión con el servidor");
     err.sinConexion = true;
     throw err;
@@ -25,21 +26,21 @@ async function pedirApi(ruta, opciones) {
   return resp.status === 204 ? null : resp.json();
 }
 
-
+// Texto para mostrarle al usuario cuando algo falla al hablar con la API.
+// Usa t() de i18n.js (cárgalo antes que este archivo).
 function mensajeDeError(error) {
   if (error && error.sinConexion) {
-    return "No se pudo conectar con el servidor (" + API_URL + "). " +
-      "Revisa que el backend esté encendido: desde la carpeta backend, ejecuta uvicorn app.main:app --reload.";
+    return t("error.sinConexion", { url: API_URL });
   }
-  return "El servidor respondió con un error: " + (error && error.message ? error.message : "desconocido") + ".";
+  return t("error.servidor", { detalle: error && error.message ? error.message : t("error.desconocido") });
 }
 
-
+// El caso que se está resolviendo se recuerda entre páginas con sessionStorage.
 function guardarCasoActual(id) {
   try {
     sessionStorage.setItem("caso_id", String(id));
   } catch (e) {
-
+    /* sin sessionStorage: se cargará el primer caso cada vez */
   }
 }
 
@@ -51,13 +52,15 @@ function leerCasoActualId() {
   }
 }
 
+// Devuelve el caso en curso; si no hay ninguno, toma el primero de la lista.
+// Devuelve null si el servidor no tiene casos cargados.
 async function obtenerCasoActual() {
   const id = leerCasoActualId();
   if (id) {
     try {
       return await pedirApi("/estudio/" + id);
     } catch (e) {
-
+      /* el caso ya no existe: se busca otro */
     }
   }
   const casos = await pedirApi("/estudio/");
@@ -66,7 +69,7 @@ async function obtenerCasoActual() {
   return casos[0];
 }
 
-
+// Empezar de cero (lo usa el botón "Empezar" de Inicio).
 function reiniciarSesion() {
   try {
     sessionStorage.removeItem("caso_id");

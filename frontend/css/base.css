@@ -1,6 +1,11 @@
-
+/* =========================================================
+   VidaRenal · estilos base compartidos
+   Se carga DESPUÉS de bulma.min.css en todas las páginas.
+   Colores y tipografía salen del mockup.
+   ========================================================= */
 
 :root {
+  /* Colores del mockup */
   --fondo: #fbf6f0;
   --papel: #ffffff;
   --tinta: #1e2a38;
@@ -11,10 +16,12 @@
   --borde: #d9cfc0;
   --verde: #3d7a52;
 
+  /* Tipografía: serif para títulos, sans para el resto */
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", Verdana, system-ui, -apple-system, sans-serif;
 }
 
+/* ---------- Base ---------- */
 html {
   background: var(--fondo);
 }
@@ -35,6 +42,7 @@ a {
   outline-offset: 2px;
 }
 
+/* Títulos */
 .title,
 .titulo-pagina {
   font-family: var(--serif);
@@ -52,7 +60,8 @@ a {
   color: var(--tinta-suave);
 }
 
-
+/* ---------- Barra de navegación ---------- */
+/* Siempre en fila (Bulma la apila en pantallas pequeñas). */
 .navbar {
   display: flex;
   flex-wrap: wrap;
@@ -91,12 +100,14 @@ a.navbar-item:focus {
   color: var(--tinta);
 }
 
+/* Página actual: <a class="navbar-item is-active"> */
 a.navbar-item.is-active {
   background: transparent;
   color: var(--tinta);
   box-shadow: inset 0 -3px 0 var(--terracota);
 }
 
+/* Logo: Vida.Renal con el punto en terracota */
 .navbar-brand .navbar-item {
   font-family: var(--serif);
   font-size: 1.4rem;
@@ -108,7 +119,9 @@ a.navbar-item.is-active {
   color: var(--terracota);
 }
 
+/* ---------- Componentes compartidos ---------- */
 
+/* Etiqueta amarilla inclinada ("Paso 1", "Paso 2"...) */
 .etiqueta-paso {
   display: inline-block;
   background: var(--amarillo);
@@ -120,6 +133,7 @@ a.navbar-item.is-active {
   transform: rotate(-2deg);
 }
 
+/* Recuadro blanco con borde oscuro (tarjetas del mockup) */
 .recuadro {
   background: var(--papel);
   border: 2px solid var(--tinta);
@@ -127,6 +141,7 @@ a.navbar-item.is-active {
   padding: 1.25rem 1.5rem;
 }
 
+/* Marco para fotos o ilustraciones */
 .marco-imagen {
   margin: 0;
   background: var(--arena);
@@ -141,6 +156,7 @@ a.navbar-item.is-active {
   height: auto;
 }
 
+/* Botones: .boton (relleno) y .boton.es-secundario (contorno) */
 .boton {
   display: inline-block;
   background: var(--tinta);
@@ -171,6 +187,7 @@ a.navbar-item.is-active {
   color: #fff;
 }
 
+/* Que los botones de Bulma (.button.is-link) se vean igual */
 .button.is-link {
   background: var(--tinta);
   border-color: var(--tinta);
@@ -183,6 +200,7 @@ a.navbar-item.is-active {
   background: #2d3d50;
 }
 
+/* Mensajes de estado (cargando, error) */
 .mensaje-estado {
   border: 2px dashed var(--borde);
   border-radius: 6px;
@@ -213,4 +231,38 @@ a.navbar-item.is-active {
   .navbar-item {
     padding: 0.5rem 0.6rem;
   }
+}
+
+/* ---------- Selector de idioma (ES | EN) ---------- */
+.selector-idioma {
+  display: flex;
+  align-items: center;
+  margin-left: 0.75rem;
+  padding: 0;
+}
+
+.idioma-btn {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border: 2px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.idioma-btn:first-child {
+  border-radius: 4px 0 0 4px;
+  border-right-width: 1px;
+}
+
+.idioma-btn:last-child {
+  border-radius: 0 4px 4px 0;
+  border-left-width: 1px;
+}
+
+.idioma-btn[aria-pressed="true"] {
+  background: var(--tinta);
+  color: #fff;
 }

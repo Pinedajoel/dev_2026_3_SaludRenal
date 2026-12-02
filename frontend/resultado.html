@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VidaRenal · Resultado</title>
+  <title data-i18n="resultado.titulo">VidaRenal · Resultado</title>
   <link rel="stylesheet" href="css/bulma.min.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/mejoras.css">
 
   <style>
- {
+    /* Estilos propios de la página de Resultado */
+    .pregunta {
       margin-bottom: 1.25rem;
     }
 
@@ -129,34 +129,36 @@
 <body>
   <nav class="navbar">
     <div class="navbar-brand">
-      <a class="navbar-item" href="inicio.html">Vida<span class="logo-punto">.</span>Renal</a>
+      <a class="navbar-item" href="inicio.html"><span data-i18n="logo.a">Vida</span><span class="logo-punto">.</span><span data-i18n="logo.b">Renal</span></a>
     </div>
     <div class="navbar-end">
-      <a class="navbar-item" href="inicio.html">Inicio</a>
-      <a class="navbar-item" href="paciente.html">Paciente</a>
-      <a class="navbar-item" href="examenes.html">Exámenes</a>
-      <a class="navbar-item is-active" href="resultado.html" aria-current="page">Resultado</a>
+      <a class="navbar-item" href="inicio.html" data-i18n="nav.inicio">Inicio</a>
+      <a class="navbar-item" href="paciente.html" data-i18n="nav.paciente">Paciente</a>
+      <a class="navbar-item" href="examenes.html" data-i18n="nav.examenes">Exámenes</a>
+      <a class="navbar-item is-active" href="resultado.html" aria-current="page" data-i18n="nav.resultado">Resultado</a>
     </div>
   </nav>
 
   <main class="section">
     <div class="container">
-      <span class="etiqueta-paso">Paso 3</span>
-      <h1 class="titulo-pagina" id="titulo">Tu resultado</h1>
+      <span class="etiqueta-paso" data-i18n="paso.n3">Paso 3</span>
+      <h1 class="titulo-pagina" id="titulo" data-i18n="resultado.h1">Tu resultado</h1>
 
-      <div id="estado" class="mensaje-estado" role="status" aria-live="polite">Cargando el caso…</div>
+      <div id="estado" class="mensaje-estado" role="status" aria-live="polite" data-i18n="comun.cargando">Cargando el caso…</div>
 
+      <!-- Vista 1: preguntas del caso -->
       <form id="vista-preguntas" hidden>
         <div id="lista-preguntas"></div>
-        <button type="submit" class="boton" id="btn-evaluar" disabled>Ver mi resultado</button>
+        <button type="submit" class="boton" id="btn-evaluar" data-i18n="resultado.ver" disabled>Ver mi resultado</button>
       </form>
 
+      <!-- Vista 2: resultado de la evaluación -->
       <div id="vista-resultado" hidden>
         <div class="columns is-variable is-8">
           <div class="column is-4">
-            <div class="marcador" id="marcador" role="img" aria-label="Puntaje">
+            <div class="marcador" id="marcador" role="img" aria-label="Puntaje" data-i18n-aria="resultado.marcadorAria">
               <span class="marcador-numero" id="puntaje">00</span>
-              <span class="marcador-texto">de 100</span>
+              <span class="marcador-texto" data-i18n="resultado.de100">de 100</span>
             </div>
           </div>
 
@@ -169,26 +171,26 @@
             <div class="columns">
               <div class="column is-6">
                 <article class="recuadro" style="height: 100%">
-                  <h2>Explicación</h2>
+                  <h2 data-i18n="resultado.explicacion">Explicación</h2>
                   <p id="explicacion"></p>
                 </article>
               </div>
               <div class="column is-6">
                 <article class="recuadro" style="height: 100%">
-                  <h2>Prevención</h2>
+                  <h2 data-i18n="resultado.prevencion">Prevención</h2>
                   <p id="prevencion"></p>
                 </article>
               </div>
             </div>
 
-            <section class="detalle-pregunta" aria-label="Detalle por pregunta">
-              <h2>Revisa tus respuestas</h2>
+            <section class="detalle-pregunta" aria-label="Detalle por pregunta" data-i18n-aria="resultado.detalleAria">
+              <h2 data-i18n="resultado.revisaTitulo">Revisa tus respuestas</h2>
               <div id="detalle"></div>
             </section>
 
             <div class="acciones">
-              <button type="button" class="boton" id="btn-reiniciar">Reiniciar caso</button>
-              <button type="button" class="boton es-secundario" id="btn-siguiente">Siguiente caso</button>
+              <button type="button" class="boton" id="btn-reiniciar" data-i18n="resultado.reiniciar">Reiniciar caso</button>
+              <button type="button" class="boton es-secundario" id="btn-siguiente" data-i18n="resultado.siguiente">Siguiente caso</button>
             </div>
           </div>
         </div>
@@ -196,30 +198,36 @@
     </div>
   </main>
 
+  <script src="js/i18n.js"></script>
   <script src="js/api.js"></script>
   <script>
     const estado = document.getElementById("estado");
+    const titulo = document.getElementById("titulo");
     const vistaPreguntas = document.getElementById("vista-preguntas");
     const vistaResultado = document.getElementById("vista-resultado");
     const listaPreguntas = document.getElementById("lista-preguntas");
     const botonEvaluar = document.getElementById("btn-evaluar");
 
     let casoActual = null;
+    let ultimaEvaluacion = null;
 
+    // texto ya traducido; se quita data-i18n para que un cambio de idioma no lo pise
     function mostrarEstado(texto, esError, conReintento) {
       estado.hidden = false;
+      estado.removeAttribute("data-i18n");
       estado.className = "mensaje-estado" + (esError ? " es-error" : "");
       estado.textContent = texto;
       if (conReintento) {
         const reintentar = document.createElement("button");
         reintentar.type = "button";
         reintentar.className = "boton es-secundario mt-3";
-        reintentar.textContent = "Reintentar";
+        reintentar.textContent = t("comun.reintentar");
         reintentar.addEventListener("click", iniciar);
         estado.append(document.createElement("br"), reintentar);
       }
     }
 
+    // ---------- Vista 1: preguntas ----------
     function mostrarPreguntas(caso) {
       listaPreguntas.replaceChildren();
 
@@ -230,18 +238,6 @@
         const leyenda = document.createElement("legend");
         leyenda.textContent = p.orden + ". " + p.enunciado;
         grupo.appendChild(leyenda);
-
-        if (p.imagen) {
-          const figura = document.createElement("figure");
-          figura.className = "marco-imagen";
-          figura.style.maxWidth = "420px";
-          figura.style.marginBottom = "1rem";
-          const img = document.createElement("img");
-          img.src = p.imagen;
-          img.alt = "Imagen de la pregunta " + p.orden;
-          figura.appendChild(img);
-          grupo.appendChild(figura);
-        }
 
         p.opciones.forEach((o) => {
           const etiqueta = document.createElement("label");
@@ -261,7 +257,7 @@
       });
 
       actualizarBoton();
-      document.getElementById("titulo").textContent = "Responde y recibe tu resultado";
+      setTexto(titulo, "resultado.h1Preguntas");
       estado.hidden = true;
       vistaResultado.hidden = true;
       vistaPreguntas.hidden = false;
@@ -278,76 +274,62 @@
       botonEvaluar.disabled = respuestasElegidas().length < casoActual.preguntas.length;
     }
 
-
-    function filaDetalle(r, indice) {
-
-      const pregunta = casoActual.preguntas.find((p) => p.id === r.pregunta_id);
-      const opcionPorId = (id) => (pregunta ? pregunta.opciones.find((o) => o.id === id) : null);
-      const textoOpcion = (o) => (o ? o.letra + ". " + o.texto : "Sin responder");
-
+    // ---------- Vista 2: resultado ----------
+    function filaDetalle(r) {
       const fila = document.createElement("div");
       fila.className = "detalle-item";
 
       const enunciado = document.createElement("p");
-      enunciado.textContent = (indice + 1) + ". " + r.enunciado;
+      enunciado.textContent = r.enunciado;
 
       const veredicto = document.createElement("p");
       veredicto.className = "estado-pregunta " + (r.es_correcta ? "es-correcta" : "es-incorrecta");
-      veredicto.textContent = r.es_correcta ? "Correcta" : "Incorrecta";
+      veredicto.textContent = t(r.es_correcta ? "resultado.correcta" : "resultado.incorrecta");
 
       fila.append(enunciado, veredicto);
 
-      const elegida = opcionPorId(r.opcion_elegida_id);
-      const correcta = opcionPorId(r.opcion_correcta_id);
-
-
-      if (!r.es_correcta) {
+      // Si falló, explica por qué su opción no era; siempre muestra la razón de la correcta
+      if (!r.es_correcta && r.retroalimentacion_elegida) {
         const p = document.createElement("p");
-        p.textContent = "Tu respuesta: " + textoOpcion(elegida);
+        p.textContent = t("resultado.tuRespuesta") + r.retroalimentacion_elegida;
         fila.appendChild(p);
-        if (r.retroalimentacion_elegida) {
-          const por = document.createElement("p");
-          por.textContent = "Por qué no es correcta: " + r.retroalimentacion_elegida;
-          fila.appendChild(por);
-        }
       }
-
-
-      const resp = document.createElement("p");
-      resp.textContent = "Respuesta correcta: " + textoOpcion(correcta);
-      fila.appendChild(resp);
       if (r.retroalimentacion_correcta) {
-        const por = document.createElement("p");
-        por.textContent = r.retroalimentacion_correcta;
-        fila.appendChild(por);
+        const p = document.createElement("p");
+        p.textContent = t("resultado.laCorrecta") + r.retroalimentacion_correcta;
+        fila.appendChild(p);
       }
       return fila;
     }
 
     function mostrarResultado(ev) {
+      ultimaEvaluacion = ev;
       const aprobado = ev.aprobado;
+      const marcador = document.getElementById("marcador");
 
       document.getElementById("puntaje").textContent = ev.puntaje;
-      document.getElementById("marcador").classList.toggle("es-aprobado", aprobado);
-      document.getElementById("marcador").setAttribute("aria-label", "Puntaje: " + ev.puntaje + " de 100");
+      marcador.classList.toggle("es-aprobado", aprobado);
+      marcador.removeAttribute("data-i18n-aria");
+      marcador.setAttribute("aria-label", t("resultado.puntajeAria", { n: ev.puntaje }));
 
       document.getElementById("veredicto").classList.toggle("es-aprobado", aprobado);
-      document.getElementById("veredicto-titulo").textContent = aprobado ? "¡Caso aprobado!" : "Caso reprobado";
+      document.getElementById("veredicto-titulo").textContent = t(aprobado ? "resultado.aprobado" : "resultado.reprobado");
       document.getElementById("veredicto-texto").textContent =
-        ev.mensaje + " (" + ev.correctas + " de " + ev.total + " correctas)";
+        t("resultado.revisa") + " (" + t("resultado.correctasDe", { c: ev.correctas, n: ev.total }) + ")";
 
-      document.getElementById("explicacion").textContent = ev.explicacion || "Sin explicación para este caso.";
-      document.getElementById("prevencion").textContent = ev.prevencion || "Sin recomendaciones para este caso.";
+      // La explicación y la prevención vienen del servidor (en el idioma en que estén cargadas)
+      document.getElementById("explicacion").textContent = ev.explicacion || t("resultado.sinExplicacion");
+      document.getElementById("prevencion").textContent = ev.prevencion || t("resultado.sinPrevencion");
 
       document.getElementById("detalle").replaceChildren(...ev.resultados.map(filaDetalle));
 
-      document.getElementById("titulo").textContent = "Tu resultado";
+      setTexto(titulo, "resultado.h1");
       vistaPreguntas.hidden = true;
       estado.hidden = true;
       vistaResultado.hidden = false;
     }
 
-
+    // ---------- Eventos ----------
     vistaPreguntas.addEventListener("submit", async (e) => {
       e.preventDefault();
       botonEvaluar.disabled = true;
@@ -356,12 +338,12 @@
         mostrarResultado(ev);
       } catch (error) {
         console.error("No se pudo evaluar:", error);
-        mostrarEstado("No se pudo calcular el resultado. Inténtalo de nuevo.", true, false);
+        mostrarEstado(t("resultado.errorEvaluar"), true, false);
         botonEvaluar.disabled = false;
       }
     });
 
-
+    // Reiniciar: mismo caso, desde el paciente y sin exámenes marcados
     document.getElementById("btn-reiniciar").addEventListener("click", () => {
       try {
         sessionStorage.removeItem("examenes_seleccionados");
@@ -369,7 +351,7 @@
       window.location.href = "paciente.html";
     });
 
-
+    // Siguiente caso: pide el siguiente al servidor y vuelve al paciente
     document.getElementById("btn-siguiente").addEventListener("click", async () => {
       try {
         const siguiente = await Api.siguienteCaso(casoActual.id);
@@ -380,32 +362,37 @@
         window.location.href = "paciente.html";
       } catch (error) {
         console.error("No se pudo cargar el siguiente caso:", error);
-        mostrarEstado("No se pudo cargar el siguiente caso.", true, false);
+        mostrarEstado(t("resultado.errorSiguiente"), true, false);
       }
     });
 
     async function iniciar() {
       vistaPreguntas.hidden = true;
       vistaResultado.hidden = true;
-      mostrarEstado("Cargando el caso…", false, false);
+      mostrarEstado(t("comun.cargando"), false, false);
       try {
         casoActual = await Api.obtenerCasoActual();
         if (!casoActual) {
-          mostrarEstado("Todavía no hay casos cargados en el servidor.", true, false);
+          mostrarEstado(t("comun.sinCasos"), true, false);
         } else if (casoActual.preguntas.length === 0) {
-          mostrarEstado("Este caso todavía no tiene preguntas.", true, false);
+          mostrarEstado(t("resultado.sinPreguntas"), true, false);
         } else {
           mostrarPreguntas(casoActual);
         }
       } catch (error) {
         console.error("No se pudo cargar el caso:", error);
-        mostrarEstado("No se pudo cargar el caso. Revisa que el servidor esté encendido e inténtalo de nuevo.", true, true);
+        mostrarEstado(t("comun.errorCaso") + " " + Api.mensajeDeError(error), true, true);
       }
     }
 
+    // Al cambiar de idioma se vuelve a dibujar lo que genera JavaScript
+    window.addEventListener("idioma-cambiado", () => {
+      if (!vistaResultado.hidden && ultimaEvaluacion) mostrarResultado(ultimaEvaluacion);
+      else if (!vistaPreguntas.hidden) return;
+      else if (!estado.hidden) iniciar();
+    });
+
     iniciar();
   </script>
-    <script src="js/casos_en.js"></script>
-  <script src="js/ajustes.js"></script>
 </body>
 </html>

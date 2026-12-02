@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VidaRenal · Simulador de casos clínicos</title>
+  <title data-i18n="inicio.titulo">VidaRenal · Simulador de casos clínicos</title>
   <link rel="stylesheet" href="css/bulma.min.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/mejoras.css">
 
   <style>
-
+    /* Estilos propios de la página de Inicio */
     .portada {
       padding-top: 3rem;
       padding-bottom: 2rem;
@@ -35,7 +34,7 @@
       gap: 0.75rem;
     }
 
-    .portada {
+    .portada .marco-imagen {
       border-radius: 4px;
     }
 
@@ -71,13 +70,13 @@
 <body>
   <nav class="navbar">
     <div class="navbar-brand">
-      <a class="navbar-item" href="inicio.html">Vida<span class="logo-punto">.</span>Renal</a>
+      <a class="navbar-item" href="inicio.html"><span data-i18n="logo.a">Vida</span><span class="logo-punto">.</span><span data-i18n="logo.b">Renal</span></a>
     </div>
     <div class="navbar-end">
-      <a class="navbar-item is-active" href="inicio.html" aria-current="page">Inicio</a>
-      <a class="navbar-item" href="paciente.html">Paciente</a>
-      <a class="navbar-item" href="examenes.html">Exámenes</a>
-      <a class="navbar-item" href="resultado.html">Resultado</a>
+      <a class="navbar-item is-active" href="inicio.html" aria-current="page" data-i18n="nav.inicio">Inicio</a>
+      <a class="navbar-item" href="paciente.html" data-i18n="nav.paciente">Paciente</a>
+      <a class="navbar-item" href="examenes.html" data-i18n="nav.examenes">Exámenes</a>
+      <a class="navbar-item" href="resultado.html" data-i18n="nav.resultado">Resultado</a>
     </div>
   </nav>
 
@@ -87,97 +86,160 @@
         <div class="columns is-vcentered is-variable is-8">
           <div class="column is-6">
             <div class="portada-texto">
-              <span class="etiqueta-paso">Simulador de casos clínicos</span>
-              <h1 class="titulo-pagina">Diagnostica la nefropatía hipertensiva paso a paso</h1>
-              <p>
-                Atiende a un paciente simulado, elige los exámenes que pedirías
-                y recibe un puntaje con la explicación del caso y cómo prevenirlo.
-              </p>
+              <span class="etiqueta-paso" data-i18n="inicio.etiqueta">Simulador de casos clínicos</span>
+              <h1 class="titulo-pagina" data-i18n="inicio.h1">Diagnostica la nefropatía hipertensiva paso a paso</h1>
+              <p data-i18n="inicio.parrafo">Atiende a un paciente simulado, elige los exámenes que pedirías y recibe un puntaje con la explicación del caso y cómo prevenirlo.</p>
               <div class="portada-botones">
-                <a class="boton" id="btn-empezar" href="paciente.html">Empezar</a>
-                <a class="boton es-secundario" href="#como-funciona">Saber más</a>
+                <a class="boton" id="btn-empezar" href="paciente.html" data-i18n="inicio.empezar">Empezar</a>
+                <a class="boton es-secundario" href="#como-funciona" data-i18n="inicio.saberMas">Saber más</a>
               </div>
             </div>
           </div>
 
           <div class="column is-6">
-            <figure class="rinon-flotante">
-              <svg class="rinon-svg" viewBox="0 0 480 360" role="img" aria-label="Corte anatómico de un riñón: pulsa una zona para conocerla">
+            <!-- Ilustración principal. Para usar una foto: reemplaza el <svg> por <img src="img/portada.jpg" alt="..."> -->
+            <figure class="marco-imagen">
+              <svg viewBox="0 0 520 440" role="img" aria-label="Ilustración anatómica de un riñón en corte, con corteza, pirámides medulares, pelvis renal, arteria, vena y uréter, junto a tarjetas de presión arterial 170 sobre 105 y creatinina elevada" data-i18n-aria="hero.aria">
+                <style>
+                  @media (prefers-reduced-motion: no-preference) {
+                    .hero-rinon { transform-box: fill-box; transform-origin: center; animation: hero-latido 2.6s ease-in-out infinite; }
+                    .hero-tarjeta-a { animation: hero-flota 5s ease-in-out infinite; }
+                    .hero-tarjeta-b { animation: hero-flota 5s ease-in-out -2.5s infinite; }
+                    .hero-ecg { stroke-dasharray: 260; animation: hero-trazo 3s linear infinite; }
+                  }
+                  @keyframes hero-latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.018); } }
+                  @keyframes hero-flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+                  @keyframes hero-trazo { 0% { stroke-dashoffset: 260; } 60%, 100% { stroke-dashoffset: 0; } }
+                </style>
                 <defs>
-                  <radialGradient id="cor" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#c2493a"/><stop offset=".5" stop-color="#8f2a24"/><stop offset="1" stop-color="#541413"/></radialGradient>
-                  <radialGradient id="gra" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#f6e6a8"/><stop offset="1" stop-color="#d9b45a"/></radialGradient>
-                  <filter id="humedo" x="-5%" y="-5%" width="110%" height="110%">
-                    <feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="3" seed="6" result="r"/>
-                    <feSpecularLighting in="r" surfaceScale="5" specularConstant=".85" specularExponent="24" lighting-color="#ffe3d3" result="s"><fePointLight x="190" y="10" z="150"/></feSpecularLighting>
-                    <feComposite in="s" in2="SourceAlpha" operator="in" result="sc"/>
-                    <feComposite in="SourceGraphic" in2="sc" operator="arithmetic" k1="0" k2="1" k3=".85" k4="0"/>
-                  </filter>
-                  <filter id="sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#3a0d0a" flood-opacity=".4"/></filter>
+                  <radialGradient id="hero-corteza" cx="0.62" cy="0.3" r="0.85">
+                    <stop offset="0" stop-color="#d9674f"/>
+                    <stop offset="0.6" stop-color="#b8473a"/>
+                    <stop offset="1" stop-color="#8c2f28"/>
+                  </radialGradient>
+                  <linearGradient id="hero-medula" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#8f2f2a"/>
+                    <stop offset="1" stop-color="#6e2220"/>
+                  </linearGradient>
+                  <clipPath id="hero-clip-rinon">
+                    <path d="M300 58 C372 58 412 122 412 215 C412 312 366 372 296 372 C246 372 214 336 221 292 C226 262 238 247 238 230 C238 213 227 198 221 170 C213 110 246 58 300 58 Z"/>
+                  </clipPath>
                 </defs>
-                <circle cx="280" cy="180" r="165" fill="#f6e3d6"/>
-                <!-- glándula suprarrenal y grasa perirrenal -->
-                <path d="M296 40 C312 12 352 14 366 38 C346 46 318 50 296 40 Z" fill="url(#gra)" stroke="#c9a24a" stroke-width="2"/>
-                <path d="M300 30 C372 28 432 90 432 176 C432 270 374 336 298 334 C246 332 218 300 228 266 C234 246 222 234 204 220 C176 200 180 162 208 144 C228 130 240 118 238 92 C236 56 262 32 300 30 Z" fill="url(#gra)" opacity=".7"/>
+
+                <!-- fondo y formas decorativas -->
+                <rect width="520" height="440" fill="#e5ddd0"/>
+                <circle cx="290" cy="218" r="190" fill="#fbf6f0"/>
+                <circle cx="290" cy="218" r="208" fill="none" stroke="#c4512a" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round" opacity=".5"/>
+                <circle cx="474" cy="140" r="20" fill="#e3b040"/>
+                <circle cx="50" cy="300" r="13" fill="#c4512a" opacity=".85"/>
+                <circle cx="496" cy="262" r="7" fill="#1e2a38"/>
+
+                <!-- sombra suave bajo el órgano -->
+                <ellipse cx="300" cy="392" rx="100" ry="10" fill="#1e2a38" opacity=".08"/>
+
+                <!-- glándula suprarrenal -->
+                <path d="M234 74 C244 40 296 30 330 54 C304 54 270 62 234 74 Z" fill="#e3b040" stroke="#b98a1f" stroke-width="2" stroke-linejoin="round"/>
+
                 <!-- uréter -->
-                <path d="M262 224 C240 252 232 294 246 342" fill="none" stroke="#c98a78" stroke-width="13" stroke-linecap="round"/>
-                <path d="M262 224 C240 252 232 294 246 342" fill="none" stroke="#f0c3b2" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-                <!-- vasos -->
-                <path d="M214 172 C176 162 146 132 94 126" fill="none" stroke="#7a1612" stroke-width="12" stroke-linecap="round"/>
-                <path class="flujo" d="M214 172 C176 162 146 132 94 126" fill="none" stroke="#e0483a" stroke-width="5" stroke-linecap="round"/>
-                <path d="M216 198 C176 210 140 238 90 242" fill="none" stroke="#26385f" stroke-width="12" stroke-linecap="round"/>
-                <path class="flujo" d="M216 198 C176 210 140 238 90 242" fill="none" stroke="#6f8cc4" stroke-width="5" stroke-linecap="round" style="animation-direction:reverse"/>
-                <!-- riñón en corte coronal -->
-                <g class="rinon-cuerpo" filter="url(#sombra)">
-                  <g filter="url(#humedo)">
-                    <path d="M300 38 C372 36 420 96 420 176 C420 262 368 324 298 322 C256 320 232 296 240 266 C246 244 232 230 214 216 C190 198 192 166 216 150 C238 136 252 120 250 92 C248 62 268 40 300 38 Z" fill="url(#cor)"/>
+                <path d="M236 246 C212 280 222 330 238 372 C246 392 250 408 248 430" fill="none" stroke="#a6603f" stroke-width="18" stroke-linecap="round"/>
+                <path d="M236 246 C212 280 222 330 238 372 C246 392 250 408 248 430" fill="none" stroke="#e9b996" stroke-width="12" stroke-linecap="round"/>
+
+                <!-- vena renal (azul) y arteria renal (roja) -->
+                <path d="M232 238 C190 246 150 262 96 258" fill="none" stroke="#2f3f66" stroke-width="20" stroke-linecap="round"/>
+                <path d="M232 238 C190 246 150 262 96 258" fill="none" stroke="#5b73ad" stroke-width="14" stroke-linecap="round"/>
+                <path d="M230 192 C190 184 150 160 92 160" fill="none" stroke="#7a1d1b" stroke-width="16" stroke-linecap="round"/>
+                <path d="M230 192 C190 184 150 160 92 160" fill="none" stroke="#d6403a" stroke-width="10" stroke-linecap="round"/>
+
+                <g class="hero-rinon">
+                  <!-- riñón: corteza -->
+                  <path d="M300 58 C372 58 412 122 412 215 C412 312 366 372 296 372 C246 372 214 336 221 292 C226 262 238 247 238 230 C238 213 227 198 221 170 C213 110 246 58 300 58 Z" fill="url(#hero-corteza)"/>
+
+                  <g clip-path="url(#hero-clip-rinon)">
+                    <!-- pirámides medulares -->
+                    <g fill="url(#hero-medula)" opacity=".95">
+                    <path d="M285.9 159.8 L282.1 91.2 Q311.4 81.3 329.3 106.6 Z"/>
+                    <path d="M306.8 171.9 L328.1 113.0 Q357.9 115.1 363.2 144.6 Z"/>
+                    <path d="M321.0 191.4 L359.7 149.6 Q385.5 162.7 378.0 190.6 Z"/>
+                    <path d="M326.0 215.0 L376.2 193.0 Q394.4 215.0 376.2 237.0 Z"/>
+                    <path d="M321.0 238.6 L378.0 239.4 Q385.5 267.3 359.7 280.4 Z"/>
+                    <path d="M306.8 258.1 L363.2 285.4 Q357.9 314.9 328.1 317.0 Z"/>
+                    <path d="M285.9 270.2 L329.3 323.4 Q311.4 348.7 282.1 338.8 Z"/>
+                    </g>
+                    <!-- seno renal con grasa -->
+                    <path d="M214 196 C228 166 262 160 280 186 C294 210 280 252 250 260 C226 266 206 236 214 196 Z" fill="#f4dfb4"/>
+                    <!-- cálices y pelvis -->
+                    <path d="M260 215 L285.3 161.7 M260 215 L305.5 173.4 M260 215 L319.2 192.2 M260 215 L324.0 215.0 M260 215 L319.2 237.8 M260 215 L305.5 256.6 M260 215 L285.3 268.3" fill="none" stroke="#e8b48e" stroke-width="7" stroke-linecap="round"/>
+                    <g fill="#e8b48e">
+                    <ellipse cx="285.3" cy="161.7" rx="8" ry="12" transform="rotate(-72 285.3 161.7)"/>
+                    <ellipse cx="305.5" cy="173.4" rx="8" ry="12" transform="rotate(-48 305.5 173.4)"/>
+                    <ellipse cx="319.2" cy="192.2" rx="8" ry="12" transform="rotate(-24 319.2 192.2)"/>
+                    <ellipse cx="324.0" cy="215.0" rx="8" ry="12" transform="rotate(0 324.0 215.0)"/>
+                    <ellipse cx="319.2" cy="237.8" rx="8" ry="12" transform="rotate(24 319.2 237.8)"/>
+                    <ellipse cx="305.5" cy="256.6" rx="8" ry="12" transform="rotate(48 305.5 256.6)"/>
+                    <ellipse cx="285.3" cy="268.3" rx="8" ry="12" transform="rotate(72 285.3 268.3)"/>
+                    </g>
+                    <path d="M232 210 C246 198 268 202 272 218 C275 234 256 244 242 238 C228 232 224 220 232 210 Z" fill="#e8b48e"/>
                   </g>
-                  <g fill="#6b1c19" stroke="#6b1c19" stroke-width="9" stroke-linejoin="round">
-                    <path d="M314 86 L364 112 L338 146 Z"/><path d="M396 152 L396 224 L354 190 Z"/><path d="M324 300 L376 270 L342 246 Z"/><path d="M274 98 L312 84 L306 130 Z"/>
-                  </g>
-                  <g fill="none" stroke="#f2cdb0" stroke-width="9" stroke-linecap="round">
-                    <path d="M298 172 C318 152 336 138 348 128"/><path d="M304 190 C330 190 348 190 360 192"/><path d="M296 212 C314 230 328 244 338 258"/><path d="M280 162 C288 140 298 120 306 108"/>
-                  </g>
-                  <path d="M252 178 C270 158 300 166 306 188 C310 206 292 226 270 226 C248 224 238 198 252 178 Z" fill="#f2cdb0"/>
-                  <path d="M296 50 C352 50 396 92 408 150" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".3"/>
+
+                  <!-- cápsula renal -->
+                  <path d="M300 58 C372 58 412 122 412 215 C412 312 366 372 296 372 C246 372 214 336 221 292 C226 262 238 247 238 230 C238 213 227 198 221 170 C213 110 246 58 300 58 Z" fill="none" stroke="#6e2220" stroke-width="3"/>
+                  <!-- brillo -->
+                  <path d="M300 74 C356 76 392 118 396 176" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".3"/>
                 </g>
-                <g id="zonas">
-                  <path class="zona" data-n="Corteza renal" data-t="Capa externa donde están los glomérulos. En la nefropatía hipertensiva la presión elevada daña glomérulos y arteriolas y produce esclerosis y fibrosis." d="M300 38 C372 36 420 96 420 176 C420 262 368 324 298 322"/>
-                  <path class="zona" data-n="Médula renal" data-t="Pirámides renales con los túbulos que concentran la orina. Su daño isquémico reduce la capacidad de concentración y favorece la nicturia." d="M314 86 L364 112 L338 146 Z M396 152 L396 224 L354 190 Z M324 300 L376 270 L342 246 Z M274 98 L312 84 L306 130 Z"/>
-                  <path class="zona" data-n="Pelvis renal" data-t="Cavidad que recoge la orina de los cálices y la conduce al uréter. En la ecografía no debe haber hidronefrosis, quistes ni asimetría entre ambos riñones." d="M252 178 C270 158 300 166 306 188 C310 206 292 226 270 226 C248 224 238 198 252 178 Z"/>
-                  <path class="zona" data-n="Arteria renal" data-t="Lleva la sangre al riñón. Una estenosis de la arteria renal causa hipertensión secundaria, asimetría renal y a veces un soplo abdominal." d="M214 172 C176 162 146 132 94 126"/>
-                  <path class="zona" data-n="Uréter" data-t="Conduce la orina del riñón a la vejiga. Su obstrucción causa hidronefrosis, un hallazgo que no corresponde a la nefropatía hipertensiva." d="M262 224 C240 252 232 294 246 342"/>
+
+                <!-- latido -->
+                <path class="hero-ecg" d="M20 396 H78 l12 -22 l14 44 l12 -32 l9 10 H176" fill="none" stroke="#1e2a38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- etiqueta amarilla -->
+                <g transform="translate(366 30) rotate(-4)">
+                  <rect width="118" height="32" rx="2" fill="#e3b040"/>
+                  <text x="59" y="21" text-anchor="middle" font-family="Verdana, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1e2a38" data-i18n="hero.etiqueta">Caso clínico</text>
                 </g>
-                <circle class="punto" cx="410" cy="176" r="6"/><circle class="punto" cx="378" cy="190" r="6"/><circle class="punto" cx="278" cy="194" r="6"/><circle class="punto" cx="140" cy="146" r="6"/><circle class="punto" cx="240" cy="296" r="6"/>
+
+                <!-- tarjeta: presión arterial -->
+                <g class="hero-tarjeta-a">
+                  <rect x="20" y="40" width="168" height="68" rx="8" fill="#ffffff" stroke="#1e2a38" stroke-width="3"/>
+                  <text x="36" y="62" font-family="Verdana, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#5c564e" data-i18n="hero.presion">Presión (mmHg)</text>
+                  <text x="36" y="94" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#c4512a">170/105</text>
+                </g>
+
+                <!-- tarjeta: creatinina -->
+                <g class="hero-tarjeta-b">
+                  <rect x="320" y="352" width="180" height="68" rx="8" fill="#ffffff" stroke="#1e2a38" stroke-width="3"/>
+                  <text x="336" y="374" font-family="Verdana, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#5c564e" data-i18n="hero.creatinina">Creatinina</text>
+                  <text x="336" y="405" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#1e2a38" data-i18n="hero.elevada">Elevada</text>
+                  <circle cx="470" cy="394" r="14" fill="#e3b040"/>
+                  <path d="M470 402 V386 M463 393 L470 386 L477 393" fill="none" stroke="#1e2a38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
               </svg>
-              <div class="info-rinon" id="info-rinon" aria-live="polite"><strong>Explora el riñón</strong>Toca una zona (corteza, médula, pelvis, arteria o uréter) para ver qué papel tiene en la nefropatía hipertensiva.</div>
             </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section pasos" id="como-funciona" aria-label="Cómo funciona">
+    <section class="section pasos" id="como-funciona" aria-label="Cómo funciona" data-i18n-aria="pasos.aria">
       <div class="container">
         <div class="columns is-multiline">
           <div class="column is-4">
             <article class="recuadro paso">
-              <p class="paso-etiqueta">Paso 1</p>
-              <h2 class="paso-titulo">Conoce al paciente</h2>
-              <p>Lee la historia clínica: motivo de consulta, antecedentes, signos y síntomas.</p>
+              <p class="paso-etiqueta" data-i18n="paso.n1">Paso 1</p>
+              <h2 class="paso-titulo" data-i18n="paso1.titulo">Conoce al paciente</h2>
+              <p data-i18n="paso1.texto">Lee la historia clínica: motivo de consulta, antecedentes, signos y síntomas.</p>
             </article>
           </div>
           <div class="column is-4">
             <article class="recuadro paso">
-              <p class="paso-etiqueta">Paso 2</p>
-              <h2 class="paso-titulo">Elige los exámenes</h2>
-              <p>Selecciona los estudios que solicitarías para llegar al diagnóstico.</p>
+              <p class="paso-etiqueta" data-i18n="paso.n2">Paso 2</p>
+              <h2 class="paso-titulo" data-i18n="paso2.titulo">Elige los exámenes</h2>
+              <p data-i18n="paso2.texto">Selecciona los estudios que solicitarías para llegar al diagnóstico.</p>
             </article>
           </div>
           <div class="column is-4">
             <article class="recuadro paso">
-              <p class="paso-etiqueta">Paso 3</p>
-              <h2 class="paso-titulo">Recibe tu resultado</h2>
-              <p>Responde las preguntas del caso y revisa tu puntaje, la explicación y la prevención.</p>
+              <p class="paso-etiqueta" data-i18n="paso.n3">Paso 3</p>
+              <h2 class="paso-titulo" data-i18n="paso3.titulo">Recibe tu resultado</h2>
+              <p data-i18n="paso3.texto">Responde las preguntas del caso y revisa tu puntaje, la explicación y la prevención.</p>
             </article>
           </div>
         </div>
@@ -185,26 +247,11 @@
     </section>
   </main>
 
+  <script src="js/i18n.js"></script>
   <script src="js/api.js"></script>
   <script>
-
+    // "Empezar" arranca un caso desde cero
     document.getElementById("btn-empezar").addEventListener("click", Api.reiniciarSesion);
-
-
-    const info = document.getElementById("info-rinon");
-    document.querySelectorAll(".zona").forEach((z) => {
-      const mostrar = () => {
-        document.querySelectorAll(".zona").forEach((o) => o.classList.remove("activa"));
-        z.classList.add("activa");
-        info.replaceChildren();
-        const t = document.createElement("strong");
-        t.textContent = z.dataset.n;
-        info.append(t, z.dataset.t);
-      };
-      z.addEventListener("click", mostrar);
-      z.addEventListener("mouseenter", mostrar);
-    });
   </script>
-  <script src="js/ajustes.js"></script>
 </body>
 </html>
