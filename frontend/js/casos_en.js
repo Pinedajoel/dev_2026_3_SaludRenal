@@ -120,3 +120,8 @@ window.CASOS_EN = {
  "Cistatina C sérica": "Serum cystatin C",
  "Gammagrafía renal": "Renal scintigraphy"
 };
+Object.assign(window.CASOS_EN, {
+ "Caso reprobado: más del 30% de las respuestas fueron incorrectas.": "Case failed: more than 30% of the answers were incorrect.",
+ "La nefropatía hipertensiva produce típicamente un daño crónico, lento y simétrico en ambos riñones, con tamaño renal normal o simétricamente disminuido. Una asimetría renal significativa (más de 1.5 cm de diferencia entre ambos riñones) sugiere una causa renovascular, específicamente estenosis de la arteria renal, que causa atrofia solo del riñón afectado.": "Hypertensive nephropathy typically causes chronic, slow, symmetric damage to both kidneys, with normal or symmetrically reduced renal size. A significant renal asymmetry (more than 1.5 cm difference between both kidneys) suggests a renovascular cause, specifically renal artery stenosis, which causes atrophy of the affected kidney only.",
+ "Control estricto de la presión arterial con buen apego al tratamiento, restricción de sodio, actividad física, evitar AINEs y vigilancia periódica de creatinina y relación albúmina/creatinina.": "Strict blood pressure control with good adherence to treatment, sodium restriction, physical activity, avoiding NSAIDs and periodic monitoring of creatinine and albumin/creatinine ratio."
+});
