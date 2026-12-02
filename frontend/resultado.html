@@ -9,8 +9,7 @@
   <link rel="stylesheet" href="css/mejoras.css">
 
   <style>
-    /* Estilos propios de la página de Resultado */
-    .pregunta {
+ {
       margin-bottom: 1.25rem;
     }
 
@@ -147,13 +146,11 @@
 
       <div id="estado" class="mensaje-estado" role="status" aria-live="polite">Cargando el caso…</div>
 
-      <!-- Vista 1: preguntas del caso -->
       <form id="vista-preguntas" hidden>
         <div id="lista-preguntas"></div>
         <button type="submit" class="boton" id="btn-evaluar" disabled>Ver mi resultado</button>
       </form>
 
-      <!-- Vista 2: resultado de la evaluación -->
       <div id="vista-resultado" hidden>
         <div class="columns is-variable is-8">
           <div class="column is-4">
@@ -223,7 +220,6 @@
       }
     }
 
-    // ---------- Vista 1: preguntas ----------
     function mostrarPreguntas(caso) {
       listaPreguntas.replaceChildren();
 
@@ -235,7 +231,6 @@
         leyenda.textContent = p.orden + ". " + p.enunciado;
         grupo.appendChild(leyenda);
 
-        // Imagen de la pregunta (por ejemplo, una biopsia), si el caso la trae
         if (p.imagen) {
           const figura = document.createElement("figure");
           figura.className = "marco-imagen";
@@ -283,9 +278,9 @@
       botonEvaluar.disabled = respuestasElegidas().length < casoActual.preguntas.length;
     }
 
-    // ---------- Vista 2: resultado ----------
+
     function filaDetalle(r, indice) {
-      // Busca la pregunta del caso para poder mostrar la letra y el texto de cada opción
+
       const pregunta = casoActual.preguntas.find((p) => p.id === r.pregunta_id);
       const opcionPorId = (id) => (pregunta ? pregunta.opciones.find((o) => o.id === id) : null);
       const textoOpcion = (o) => (o ? o.letra + ". " + o.texto : "Sin responder");
@@ -305,7 +300,7 @@
       const elegida = opcionPorId(r.opcion_elegida_id);
       const correcta = opcionPorId(r.opcion_correcta_id);
 
-      // Si falló: qué eligió y por qué esa opción no era
+
       if (!r.es_correcta) {
         const p = document.createElement("p");
         p.textContent = "Tu respuesta: " + textoOpcion(elegida);
@@ -317,7 +312,7 @@
         }
       }
 
-      // Siempre: la respuesta correcta y la razón
+
       const resp = document.createElement("p");
       resp.textContent = "Respuesta correcta: " + textoOpcion(correcta);
       fila.appendChild(resp);
@@ -352,7 +347,7 @@
       vistaResultado.hidden = false;
     }
 
-    // ---------- Eventos ----------
+
     vistaPreguntas.addEventListener("submit", async (e) => {
       e.preventDefault();
       botonEvaluar.disabled = true;
@@ -366,7 +361,7 @@
       }
     });
 
-    // Reiniciar: mismo caso, desde el paciente y sin exámenes marcados
+
     document.getElementById("btn-reiniciar").addEventListener("click", () => {
       try {
         sessionStorage.removeItem("examenes_seleccionados");
@@ -374,7 +369,7 @@
       window.location.href = "paciente.html";
     });
 
-    // Siguiente caso: pide el siguiente al servidor y vuelve al paciente
+
     document.getElementById("btn-siguiente").addEventListener("click", async () => {
       try {
         const siguiente = await Api.siguienteCaso(casoActual.id);
